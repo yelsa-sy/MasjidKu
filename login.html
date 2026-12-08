@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Login Admin DKM - MASJIDKU</title>
+
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <style>
+            .font-serif-masjid {
+                font-family: 'Lora', serif;
+            }
+
+            body {
+                font-family: 'Inter', sans-serif;
+            }
+        </style>
+    </head>
+    
+    <body class="min-h-screen flex flex-col bg-[#F6F1E3]">
+        
+        <header class="bg-[#F6F1E3] w-full px-6 sm:px-12 py-4 shadow-sm z-20">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="text-[#004D7A]/70 group-hover:text-[#004D7A] transition">
+                        <i data-lucide="lamp-ceiling" class="w-8 h-8"></i>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:gap-4">
+                        <span class="font-serif-masjid text-2xl sm:text-3xl font-bold text-[#1D5B9E] tracking-wide leading-none">
+                            MASJIDKU
+                        </span>
+                        <span class="font-serif-masjid text-xs sm:text-sm font-semibold text-[#004D74] leading-none">
+                            Manajemen Sistem Informasi & Jadwal Masjid Terpadu
+                        </span>
+                    </div>
+                </a>
+
+                <a href="index.html" class="text-xs sm:text-sm font-medium text-[#004D74] hover:underline flex items-center gap-1">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Kembali ke Beranda</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="relative flex-1 flex items-center justify-center px-4 py-10 overflow-hidden bg-[#2C4B66]">
+
+            <img src="bg-masjidku.jpg"
+                 alt="Background Masjid"
+                 onerror="this.style.display='none'"
+                 class="absolute inset-0 w-full h-full object-cover object-center">
+
+            <div class="absolute inset-0 bg-[#4A6B88]/70"></div>
+            <div class="relative z-10 w-full max-w-[440px] bg-[#F6F1E3] rounded-3xl shadow-2xl px-8 sm:px-12 py-10">
+
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl sm:text-4xl font-bold text-slate-900">Log In</h1>
+                    <p class="text-sm sm:text-base text-slate-700 mt-2">Admin atau Pengurus DKM</p>
+                </div>
+
+                <div id="login-alert" class="hidden mb-4 p-3 rounded-xl text-xs font-medium text-center"></div>
+
+                <form onsubmit="handleLogin(event)" class="space-y-5">
+                    <div>
+                        <label for="username" class="block text-xs sm:text-sm font-medium text-slate-800 mb-1.5 ml-3">
+                            Username
+                        </label>
+                        <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="Enter your username"
+                           required
+                           class="w-full bg-white text-slate-800 placeholder-slate-400 text-sm px-5 py-3.5 rounded-full shadow-md focus:outline-none focus:ring-2 focus:ring-[#5B95B8]">
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-xs sm:text-sm font-medium text-slate-800 mb-1.5 ml-3">
+                            Password
+                        </label>
+                        <div class="relative">
+                            <input type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                required
+                                class="w-full bg-white text-slate-800 placeholder-slate-400 text-sm px-5 py-3.5 pr-12 rounded-full shadow-md focus:outline-none focus:ring-2 focus:ring-[#5B95B8]">
+
+                            <button type="button" onclick="togglePassword()" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                                <i id="eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <div class="text-right mt-2 pr-2">
+                            <a href="#" onclick="alert('Silakan hubungi Super Admin untuk reset password.')" class="text-xs text-slate-700 hover:text-[#004D7A] hover:underline">
+                                Forgot your password?
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit"
+                            class="w-full bg-[#6199BA] hover:bg-[#4E85A6] text-white font-semibold text-sm sm:text-base py-3.5 rounded-full shadow-md transition">
+                            Log In
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <script>
+            lucide.createIcons();
+
+            function togglePassword() {
+                const passInput = document.getElementById('password');
+                const eyeIcon = document.getElementById('eye-icon');
+                if (passInput.type === 'password') {
+                    passInput.type = 'text';
+                    eyeIcon.setAttribute('data-lucide', 'eye-off');
+                } else {
+                    passInput.type = 'password';
+                    eyeIcon.setAttribute('data-lucide', 'eye');
+                }
+                lucide.createIcons();
+            }
+
+            function handleLogin(event) {
+                event.preventDefault();
+                const username = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value.trim();
+                const alertBox = document.getElementById('login-alert');
+
+                if (username === 'admin' && password === 'admin123') {
+                    alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-medium text-center bg-emerald-100 text-emerald-800 border border-emerald-300';
+                    alertBox.textContent = 'Login berhasil! Mengalihkan ke Dashboard DKM...';
+                    alertBox.classList.remove('hidden');
+
+                    setTimeout(() => {
+                        window.location.href = 'admin-dashboard.html';
+                    }, 1000);
+                } else {
+                    alertBox.className = 'mb-4 p-3 rounded-xl test-xs font-medium text-center bg-rose-100 text-rose-800 border border-rose-300'
+                    alertBox.textContent = 'username atau password salah! (Coba: admin / admin123)';
+                    alertBox.classList.remove('hidden');
+                }
+            }
+        </script>
+    </body>
+</html>

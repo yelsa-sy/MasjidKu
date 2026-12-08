@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Keuangan - MASJIDKU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Load Chart.js untuk Grafik Interaktif -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .font-serif-masjid {
+      font-family: 'Lora', serif;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#004D7A] min-h-screen flex flex-col text-slate-800">
+
+  <!-- 1. NAVBAR (UKURAN IDENTIK DENGAN HALAMAN LAIN) -->
+  <header class="sticky top-0 z-50 bg-[#004D7A]/95 backdrop-blur-sm">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 py-5 flex items-center justify-between gap-4">
+      
+      <!-- Logo Kiri -->
+      <a href="index.html" class="flex items-center gap-3.5 group shrink-0">
+        <div class="w-14 h-14 rounded-2xl border border-white/25 flex items-center justify-center bg-[#00436B] group-hover:border-white/50 transition shadow-inner">
+          <i data-lucide="lamp-ceiling" class="w-7 h-7 text-[#F6F1E3]"></i>
+        </div>
+        <div>
+          <span class="font-serif-masjid text-3xl sm:text-[32px] font-bold tracking-wider text-white block leading-none">MASJIDKU</span>
+          <span class="font-serif-masjid text-xs sm:text-[13px] text-sky-100/90 block mt-1.5">Manajemen Sistem Informasi & Jadwal Masjid Terpadu</span>
+        </div>
+      </a>
+
+      <!-- Kapsul Menu Kanan -->
+      <nav class="hidden lg:flex items-center bg-[#F6F1E3] rounded-full px-8 py-3 shadow-xl gap-9 text-[15px] font-serif-masjid">
+        <a href="index.html" class="text-slate-900 hover:text-[#004D7A] transition">Beranda</a>
+        
+        <!-- Dropdown Informasi (Aktif) -->
+        <div class="relative">
+          <button id="info-btn" onclick="toggleDropdown()" class="flex items-center gap-1.5 text-[#004D7A] font-bold focus:outline-none">
+            <span>Informasi</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" id="info-chevron"></i>
+          </button>
+          
+          <div id="info-menu" class="hidden absolute left-0 mt-4 w-52 bg-[#F6F1E3] rounded-2xl shadow-xl border border-[#004D7A]/15 py-2.5 z-50 overflow-hidden">
+            <a href="jadwal-sholat.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Jadwal sholat</a>
+            <a href="jadwal-marbot.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Jadwal Marbot</a>
+            <a href="keuangan.html" class="block px-5 py-2.5 text-[15px] bg-[#B5C4CC]/70 text-[#004D7A] font-bold">Keuangan</a>
+            <a href="inventaris.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Inventaris</a>
+          </div>
+        </div>
+
+        <a href="edukasi.html" class="text-slate-900 hover:text-[#004D7A] transition">Edukasi</a>
+        <a href="zakat.html" class="text-slate-900 hover:text-[#004D7A] transition text-center leading-tight">Kalkulator<br>Zakat</a>
+        <a href="galeri.html" class="text-slate-900 hover:text-[#004D7A] transition">Galeri</a>
+        
+        <a href="login.html" class="bg-[#004D7A] hover:bg-[#003859] text-white font-sans font-bold text-base px-8 py-2.5 rounded-2xl shadow transition">
+          Login
+        </a>
+      </nav>
+
+      <!-- Tombol Menu Mobile -->
+      <button onclick="toggleMobileMenu()" class="lg:hidden bg-[#F6F1E3] text-[#004D7A] p-3 rounded-xl">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#F6F1E3] mx-6 mb-4 rounded-2xl p-4 shadow-xl space-y-2 font-serif-masjid text-[#004D7A]">
+      <a href="index.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Beranda</a>
+      <a href="jadwal-sholat.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Jadwal Sholat</a>
+      <a href="jadwal-marbot.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Jadwal Marbot</a>
+      <a href="keuangan.html" class="block py-2 px-3 rounded-lg bg-[#004D7A]/10 font-bold">Keuangan</a>
+      <a href="inventaris.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Inventaris</a>
+      <a href="edukasi.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Edukasi</a>
+      <a href="zakat.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Kalkulator Zakat</a>
+      <a href="galeri.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Galeri</a>
+      <a href="login.html" class="block text-center bg-[#004D7A] text-white font-sans font-semibold py-2.5 rounded-xl mt-2">Login</a>
+    </div>
+  </header>
+
+  <!-- 2. KONTEN UTAMA -->
+  <main class="max-w-6xl w-full mx-auto px-6 sm:px-10 py-4 space-y-7 flex-1">
+    
+    <!-- Judul Halaman & Baris Filter Tanggal / Periode -->
+    <div class="space-y-4">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Keuangan</h1>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <!-- Pemilih Tanggal -->
+        <div class="bg-[#F6F1E3] rounded-2xl px-4 py-2.5 shadow-lg flex items-center gap-3 text-[#004D7A] font-serif-masjid text-sm sm:text-base font-semibold">
+          <i data-lucide="calendar" class="w-5 h-5 text-slate-600"></i>
+          <input type="date" id="filter-date" value="2026-12-08" onchange="updateDashboardData()" class="bg-transparent focus:outline-none cursor-pointer text-[#004D7A]">
+        </div>
+
+        <!-- Pemilih Periode (Minggu ini / Bulan ini / Tahun ini) -->
+        <div class="bg-[#F6F1E3] rounded-2xl px-5 py-2.5 shadow-lg flex items-center gap-2 text-[#004D7A] font-serif-masjid text-sm sm:text-base font-semibold">
+          <select id="filter-period" onchange="updateDashboardData()" class="bg-transparent focus:outline-none cursor-pointer pr-2">
+            <option value="minggu" selected>Minggu ini</option>
+            <option value="bulan">Bulan ini</option>
+            <option value="tahun">Tahun ini</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. BARIS 4 KARTU RINGKASAN ANGKA KAS -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+      
+      <!-- Kartu 1: Jumlah Pemasukan -->
+      <div class="bg-[#F6F1E3] rounded-3xl p-4 sm:p-5 text-center shadow-xl flex flex-col justify-center">
+        <p class="text-sm sm:text-base font-bold text-[#004D7A]">Jumlah Pemasukan</p>
+        <p id="stat-pemasukan" class="text-xl sm:text-2xl font-extrabold text-[#6192B5] mt-3 tracking-tight">
+          Rp 8.450.000
+        </p>
+      </div>
+
+      <!-- Kartu 2: Jumlah Pengeluaran -->
+      <div class="bg-[#F6F1E3] rounded-3xl p-4 sm:p-5 text-center shadow-xl flex flex-col justify-center">
+        <p class="text-sm sm:text-base font-bold text-[#004D7A]">Jumlah Pengeluaran</p>
+        <p id="stat-pengeluaran" class="text-xl sm:text-2xl font-extrabold text-[#6192B5] mt-3 tracking-tight">
+          Rp 1.850.000
+        </p>
+      </div>
+
+      <!-- Kartu 3: Saldo Kas -->
+      <div class="bg-[#F6F1E3] rounded-3xl p-4 sm:p-5 text-center shadow-xl flex flex-col justify-center">
+        <p class="text-sm sm:text-base font-bold text-[#004D7A]">Saldo Kas</p>
+        <p id="stat-saldo" class="text-xl sm:text-2xl font-extrabold text-[#6192B5] mt-3 tracking-tight">
+          Rp 6.600.000
+        </p>
+      </div>
+
+      <!-- Kartu 4: Rasio Pengeluaran -->
+      <div class="bg-[#F6F1E3] rounded-3xl p-4 sm:p-5 text-center shadow-xl flex flex-col justify-center">
+        <p class="text-sm sm:text-base font-bold text-[#004D7A]">Rasio Pengeluaran</p>
+        <p id="stat-rasio" class="text-xl sm:text-2xl font-extrabold text-[#6192B5] mt-3 tracking-tight">
+          21.9%
+        </p>
+      </div>
+
+    </section>
+
+    <!-- 4. BARIS GRAFIK 1: TREN PEMASUKAN & PENGELUARAN (KIRI) + SUMBER PEMASUKAN (KANAN) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7">
+      
+      <!-- Grafik Garis: Tren Pemasukan dan Pengeluaran (8 Kolom) -->
+      <div class="lg:col-span-8 bg-[#F6F1E3] rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#004D7A]">Tren Pemasukan dan Pengeluaran</h2>
+          <div class="flex items-center gap-4 text-xs font-medium text-slate-600">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#3B76F6] inline-block"></span> Pemasukan
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#A78BFA] inline-block"></span> Pengeluaran
+            </span>
+          </div>
+        </div>
+
+        <div class="relative w-full h-[270px] sm:h-[300px]">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Grafik Donat: Sumber Pemasukan (4 Kolom) -->
+      <div class="lg:col-span-4 bg-[#F6F1E3] rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col items-center justify-between">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 text-center leading-snug">
+          Sumber Pemasukan
+        </h2>
+
+        <div class="relative w-full max-w-[230px] h-[220px] my-2">
+          <canvas id="sourceChart"></canvas>
+        </div>
+
+        <!-- Legenda Persentase Sumber Pemasukan -->
+        <div class="w-full grid grid-cols-3 gap-2 text-center text-xs font-semibold text-slate-800 pt-2 border-t border-slate-300/60">
+          <div>
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#3B76F6] mr-1"></span>Kotak amal
+            <p class="font-extrabold text-[#004D7A] text-sm mt-0.5" id="pct-kotak">45%</p>
+          </div>
+          <div>
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#A78BFA] mr-1"></span>Infak & Sedekah
+            <p class="font-extrabold text-[#004D7A] text-sm mt-0.5" id="pct-infak">30%</p>
+          </div>
+          <div>
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#F5B056] mr-1"></span>Donasi Program
+            <p class="font-extrabold text-[#004D7A] text-sm mt-0.5" id="pct-donasi">25%</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 5. BARIS GRAFIK 2: ANGGARAN VS REALISASI (KIRI) + WAWASAN OTOMATIS (KANAN) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7">
+      
+      <!-- Grafik Batang Horizontal: Anggaran VS Realisasi (7 Kolom) -->
+      <div class="lg:col-span-7 bg-[#F6F1E3] rounded-2xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+        <div class="bg-[#004D7A] text-white text-center font-bold text-base sm:text-lg py-3 px-6 rounded-2xl shadow mb-6">
+          Anggaran VS Realisasi
+        </div>
+
+        <div class="relative w-full h-[250px] sm:h-[270px]">
+          <canvas id="budgetChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Kotak Wawasan Otomatis (5 Kolom) -->
+      <div class="lg:col-span-5 bg-[#F6F1E3] rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col">
+        <div class="bg-[#004D7A] text-white text-center font-bold text-base sm:text-lg py-3 px-6 rounded-2xl shadow mb-4">
+          Wawasan Otomatis
+        </div>
+
+        <div id="insights-list" class="divide-y divide-slate-400/50 flex-1 flex flex-col justify-around text-sm sm:text-base font-medium text-slate-900">
+          <div class="py-4 px-2">
+            Kotak amal Jumat naik 20% dibanding rata-rata 3 bulan terakhir.
+          </div>
+          <div class="py-4 px-2">
+            Biaya listrik tertinggi pada tanggal 25 bulan lalu, periksa pemakaian AC utama.
+          </div>
+          <div class="py-4 px-2">
+            Kategori perawatan mendekati batas anggaran (98%), pertimbangkan penyesuaian.
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center text-sky-100/70 text-xs sm:text-sm py-8">
+    &copy; 2026 MASJIDKU - Manajemen Sistem Informasi & Jadwal Masjid Terpadu
+  </footer>
+
+  <!-- JAVASCRIPT CHART.JS & SIMULASI DATA KEUANGAN -->
+  <script>
+    lucide.createIcons();
+
+    function toggleDropdown() {
+      document.getElementById('info-menu').classList.toggle('hidden');
+      document.getElementById('info-chevron').classList.toggle('rotate-180');
+    }
+
+    window.addEventListener('click', function(e) {
+      const btn = document.getElementById('info-btn');
+      const menu = document.getElementById('info-menu');
+      if (btn && !btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+        document.getElementById('info-chevron').classList.remove('rotate-180');
+      }
+    });
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // Dataset Simulasi (Nanti bisa langsung diganti dari API Backend temanmu)
+    const financialDatasets = {
+      minggu: {
+        pemasukan: "Rp 8.450.000",
+        pengeluaran: "Rp 1.850.000",
+        saldo: "Rp 6.600.000",
+        rasio: "21.9%",
+        labels: ["Kamis", "Jumat", "Sabtu", "Minggu", "Senin", "Selasa", "Rabu"],
+        trendIn: [950000, 3600000, 500000, 1800000, 450000, 850000, 300000],
+        trendOut: [450000, 0, 150000, 200000, 250000, 600000, 200000],
+        sources: [45, 30, 25],
+        budget: [68, 20, 98],
+        insights: [
+          "Kotak amal Jumat naik 20% dibanding rata-rata 3 bulan terakhir.",
+          "Biaya listrik tertinggi pada minggu ke-4 bulan lalu, periksa pemakaian AC utama.",
+          "Kategori perawatan mendekati batas anggaran (98%), pertimbangkan penyesuaian."
+        ]
+      },
+      bulan: {
+        pemasukan: "Rp 32.500.000",
+        pengeluaran: "Rp 9.750.000",
+        saldo: "Rp 22.750.000",
+        rasio: "30.0%",
+        labels: ["Minggu 1", "Minggu 2", "Minggu 3", "Minggu 4"],
+        trendIn: [7800000, 8900000, 7350000, 8450000],
+        trendOut: [2100000, 3200000, 2600000, 1850000],
+        sources: [50, 32, 18],
+        budget: [75, 45, 92],
+        insights: [
+          "Total infak dan sedekah bulan ini melampaui target bulanan sebesar 15%.",
+          "Pengeluaran operasional air dan kebersihan stabil di bawah 40% anggaran.",
+          "Dana donasi program santunan yatim sudah terkumpul Rp 5.850.000."
+        ]
+      },
+      tahun: {
+        pemasukan: "Rp 384.000.000",
+        pengeluaran: "Rp 142.000.000",
+        saldo: "Rp 242.000.000",
+        rasio: "36.9%",
+        labels: ["Jul", "Agt", "Sep", "Okt", "Nov", "Des"],
+        trendIn: [54000000, 62000000, 58000000, 65000000, 71000000, 74000000],
+        trendOut: [22000000, 25000000, 21000000, 24000000, 26000000, 24000000],
+        sources: [48, 27, 25],
+        budget: [82, 65, 95],
+        insights: [
+          "Pertumbuhan kas masjid semester ini meningkat 18% dibanding periode sebelumnya.",
+          "Puncak pemasukan terjadi pada bulan Maulid & kegiatan pengajian akbar.",
+          "Saldo kas cadangan mencukupi untuk rencana renovasi tempat wudhu."
+        ]
+      }
+    };
+
+    // Inisialisasi 3 Grafik Chart.js
+    const ctxTrend = document.getElementById('trendChart').getContext('2d');
+    const trendChart = new Chart(ctxTrend, {
+      type: 'line',
+      data: {
+        labels: financialDatasets.minggu.labels,
+        datasets: [
+          {
+            label: 'Pemasukan',
+            data: financialDatasets.minggu.trendIn,
+            borderColor: '#3B76F6',
+            backgroundColor: '#3B76F6',
+            borderWidth: 4,
+            tension: 0.4,
+            pointRadius: 5,
+            pointHoverRadius: 7
+          },
+          {
+            label: 'Pengeluaran',
+            data: financialDatasets.minggu.trendOut,
+            borderColor: '#A78BFA',
+            backgroundColor: '#A78BFA',
+            borderWidth: 4,
+            tension: 0.4,
+            pointRadius: 5,
+            pointHoverRadius: 7
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: Rp ${ctx.raw.toLocaleString('id-ID')}`
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              callback: (val) => val >= 1000000 ? (val / 1000000) + ' Jt' : (val / 1000) + ' rb',
+              font: { family: 'Lora', size: 13 }
+            },
+            grid: { color: 'rgba(0,0,0,0.08)' }
+          },
+          x: {
+            ticks: { font: { family: 'Lora', size: 14 } },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+
+    const ctxSource = document.getElementById('sourceChart').getContext('2d');
+    const sourceChart = new Chart(ctxSource, {
+      type: 'doughnut',
+      data: {
+        labels: ['Kotak amal', 'Infak dan sedekah', 'Donasi Program'],
+        datasets: [{
+          data: financialDatasets.minggu.sources,
+          backgroundColor: ['#3B76F6', '#A78BFA', '#F5B056'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '52%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.label}: ${ctx.raw}%`
+            }
+          }
+        }
+      }
+    });
+
+    const ctxBudget = document.getElementById('budgetChart').getContext('2d');
+    const budgetChart = new Chart(ctxBudget, {
+      type: 'bar',
+      data: {
+        labels: ['Operasional', 'Kegiatan', 'Perawatan'],
+        datasets: [{
+          label: 'Realisasi Anggaran (%)',
+          data: financialDatasets.minggu.budget,
+          backgroundColor: ['#F5B056', '#A78BFA', '#CC0000'],
+          borderRadius: 8,
+          barThickness: 28
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: {
+            padding: {
+                left: 20,
+                right: 10
+            }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `Realisasi: ${ctx.raw}% dari anggaran`
+            }
+          }
+        },
+        scales: {
+          x: {
+            min: 0,
+            max: 100,
+            ticks: {
+              callback: (val) => val + '%',
+              font: { family: 'Lora', size: 13 }
+            },
+            grid: { color: 'rgba(0,0,0,0.07)' }
+          },
+          y: {
+            afterFit: function(scale) {
+                scale.width = 95;
+            },
+            ticks: { font: { family: 'Inter', weight: '600', size: 13 } },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+
+    // Fungsi Update Angka & Grafik saat Filter Periode / Tanggal Diganti
+    function updateDashboardData() {
+      const period = document.getElementById('filter-period').value;
+      const data = financialDatasets[period];
+
+      document.getElementById('stat-pemasukan').textContent = data.pemasukan;
+      document.getElementById('stat-pengeluaran').textContent = data.pengeluaran;
+      document.getElementById('stat-saldo').textContent = data.saldo;
+      document.getElementById('stat-rasio').textContent = data.rasio;
+
+      // Update Grafik Garis
+      trendChart.data.labels = data.labels;
+      trendChart.data.datasets[0].data = data.trendIn;
+      trendChart.data.datasets[1].data = data.trendOut;
+      trendChart.update();
+
+      // Update Grafik Donat & Persentase
+      sourceChart.data.datasets[0].data = data.sources;
+      sourceChart.update();
+      document.getElementById('pct-kotak').textContent = data.sources[0] + '%';
+      document.getElementById('pct-infak').textContent = data.sources[1] + '%';
+      document.getElementById('pct-donasi').textContent = data.sources[2] + '%';
+
+      // Update Grafik Batang Anggaran
+      budgetChart.data.datasets[0].data = data.budget;
+      budgetChart.update();
+
+      // Update Wawasan Otomatis
+      const insightsContainer = document.getElementById('insights-list');
+      insightsContainer.innerHTML = data.insights
+        .map(item => `<div class="py-4 px-2">${item}</div>`)
+        .join('');
+    }
+  </script>
+</body>
+</html>

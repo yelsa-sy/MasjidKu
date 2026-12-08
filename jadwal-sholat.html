@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Sholat - MASJIDKU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .font-serif-masjid {
+      font-family: 'Lora', serif;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#004D7A] min-h-screen flex flex-col text-slate-800">
+
+  <!-- 1. NAVBAR (DISAMAKAN PERSIS UKURANNYA DENGAN INDEX.HTML) -->
+  <header class="sticky top-0 z-50 bg-[#004D7A]/95 backdrop-blur-sm">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 py-5 flex items-center justify-between gap-4">
+      
+      <!-- Logo Kiri (Ukuran Besar sesuai Beranda) -->
+      <a href="index.html" class="flex items-center gap-3.5 group shrink-0">
+        <div class="w-14 h-14 rounded-2xl border border-white/25 flex items-center justify-center bg-[#00436B] group-hover:border-white/50 transition shadow-inner">
+          <i data-lucide="lamp-ceiling" class="w-7 h-7 text-[#F6F1E3]"></i>
+        </div>
+        <div>
+          <span class="font-serif-masjid text-3xl sm:text-[32px] font-bold tracking-wider text-white block leading-none">MASJIDKU</span>
+          <span class="font-serif-masjid text-xs sm:text-[13px] text-sky-100/90 block mt-1.5">Manajemen Sistem Informasi & Jadwal Masjid Terpadu</span>
+        </div>
+      </a>
+
+      <!-- Kapsul Menu Kanan (Ukuran Besar sesuai Beranda) -->
+      <nav class="hidden lg:flex items-center bg-[#F6F1E3] rounded-2xl px-8 py-3 shadow-xl gap-9 text-[15px] font-serif-masjid">
+        <a href="index.html" class="text-slate-900 hover:text-[#004D7A] transition">Beranda</a>
+        
+        <!-- Dropdown Informasi (Aktif) -->
+        <div class="relative">
+          <button id="info-btn" onclick="toggleDropdown()" class="flex items-center gap-1.5 text-[#004D7A] font-bold focus:outline-none">
+            <span>Informasi</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" id="info-chevron"></i>
+          </button>
+          
+          <div id="info-menu" class="hidden absolute left-0 mt-4 w-52 bg-[#F6F1E3] rounded-2xl shadow-xl border border-[#004D7A]/15 py-2.5 z-50 overflow-hidden">
+            <a href="jadwal-sholat.html" class="block px-5 py-2.5 text-[15px] bg-[#B5C4CC]/70 text-[#004D7A] font-bold">Jadwal Sholat</a>
+            <a href="jadwal-marbot.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Jadwal Marbot</a>
+            <a href="keuangan.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Keuangan</a>
+            <a href="inventaris.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Inventaris</a>
+          </div>
+        </div>
+
+        <a href="edukasi.html" class="text-slate-900 hover:text-[#004D7A] transition">Edukasi</a>
+        <a href="zakat.html" class="text-slate-900 hover:text-[#004D7A] transition text-center leading-tight">Kalkulator<br>Zakat</a>
+        <a href="galeri.html" class="text-slate-900 hover:text-[#004D7A] transition">Galeri</a>
+        
+        <a href="login.html" class="bg-[#004D7A] hover:bg-[#003859] text-white font-sans font-bold text-base px-8 py-2.5 rounded-2xl shadow transition">
+          Login
+        </a>
+      </nav>
+
+      <!-- Tombol Menu Mobile -->
+      <button onclick="toggleMobileMenu()" class="lg:hidden bg-[#F6F1E3] text-[#004D7A] p-3 rounded-xl">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#F6F1E3] mx-6 mb-4 rounded-2xl p-4 shadow-xl space-y-2 font-serif-masjid text-[#004D7A]">
+      <a href="index.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Beranda</a>
+      <a href="jadwal-sholat.html" class="block py-2 px-3 rounded-lg bg-[#004D7A]/10 font-bold">Jadwal Sholat</a>
+      <a href="jadwal-marbot.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Jadwal Marbot</a>
+      <a href="keuangan.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Keuangan</a>
+      <a href="inventaris.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Inventaris</a>
+      <a href="edukasi.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Edukasi</a>
+      <a href="zakat.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Kalkulator Zakat</a>
+      <a href="galeri.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Galeri</a>
+      <a href="login.html" class="block text-center bg-[#004D7A] text-white font-sans font-semibold py-2.5 rounded-xl mt-2">Login</a>
+    </div>
+  </header>
+
+  <!-- 2. KONTEN UTAMA (LEBAR MAX-W-[1380PX] SEJAJAR DENGAN BERANDA) -->
+  <main class="max-w-[1380px] w-full mx-auto px-6 sm:px-10 py-4 space-y-7 flex-1">
+    
+    <!-- Judul Halaman & Pilihan Bulan -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Jadwal sholat</h1>
+        <p id="current-date-label" class="text-sm text-sky-100/85 mt-1">Wilayah Bandung & Sekitarnya</p>
+      </div>
+
+      <!-- Filter Bulan & Tahun -->
+      <div class="flex items-center gap-2 bg-[#F6F1E3] px-3 py-2 rounded-2xl shadow-lg">
+        <select id="select-month" onchange="fetchMonthlySchedule()" class="bg-transparent text-sm sm:text-base font-bold text-[#004D7A] px-3 py-1 rounded-lg focus:outline-none cursor-pointer">
+          <option value="1">Januari</option>
+          <option value="2">Februari</option>
+          <option value="3">Maret</option>
+          <option value="4">April</option>
+          <option value="5">Mei</option>
+          <option value="6">Juni</option>
+          <option value="7">Juli</option>
+          <option value="8">Agustus</option>
+          <option value="9">September</option>
+          <option value="10">Oktober</option>
+          <option value="11">November</option>
+          <option value="12">Desember</option>
+        </select>
+        <select id="select-year" onchange="fetchMonthlySchedule()" class="bg-transparent text-sm sm:text-base font-bold text-[#004D7A] px-3 py-1 rounded-lg border-l border-[#004D7A]/20 focus:outline-none cursor-pointer">
+          <option value="2025">2025</option>
+          <option value="2026" selected>2026</option>
+          <option value="2027">2027</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- KARTU ATAS: JADWAL SHOLAT HARI INI (UKURAN & PROPORSI DISAMAKAN DENGAN BERANDA) -->
+    <section class="bg-[#F6F1E3] rounded-3xl shadow-2xl p-7 sm:p-9 flex flex-col lg:flex-row items-center justify-between gap-8">
+      
+      <!-- Kiri: Sholat Berikutnya & Hitung Mundur -->
+      <div class="w-full lg:w-[28%] lg:border-r lg:border-[#004D7A]/20 lg:pr-8 text-center lg:text-left">
+        <p class="font-serif-masjid text-sm sm:text-base text-slate-600">Sholat Berikutnya</p>
+        <h2 id="next-prayer-name" class="text-4xl sm:text-[42px] font-extrabold text-slate-800 mt-1 tracking-tight leading-tight">
+          Ashar 15:08
+        </h2>
+        <p class="font-serif-masjid text-sm sm:text-base text-slate-600 mt-3">
+          Adzan dalam <span id="countdown-timer" class="font-sans font-bold text-[#004D7A]">01:16:51</span>
+        </p>
+        <button onclick="scrollToToday()" class="mt-5 inline-flex items-center gap-2 bg-white hover:bg-sky-50 text-[#004D7A] font-serif-masjid text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm border border-[#004D7A]/15 transition">
+          <span>Lihat Jadwal lengkap</span>
+          <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Kanan: 5 Kartu Waktu Sholat Hari Ini -->
+      <div class="w-full lg:w-[72%] grid grid-cols-2 sm:grid-cols-5 gap-4 sm:gap-5">
+        
+        <div id="card-Subuh" class="bg-[#004D7A] text-white rounded-2xl py-6 px-4 text-center shadow-lg transition-all">
+          <p class="font-serif-masjid text-lg sm:text-xl font-semibold border-b border-white/40 pb-3">Subuh</p>
+          <p id="time-Subuh" class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-wide">04:01</p>
+        </div>
+
+        <div id="card-Dzuhur" class="bg-[#004D7A] text-white rounded-2xl py-6 px-4 text-center shadow-lg transition-all">
+          <p class="font-serif-masjid text-lg sm:text-xl font-semibold border-b border-white/40 pb-3">Dzuhur</p>
+          <p id="time-Dzuhur" class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-wide">11:41</p>
+        </div>
+
+        <div id="card-Ashar" class="bg-[#004D7A] text-white rounded-2xl py-6 px-4 text-center shadow-lg transition-all">
+          <p class="font-serif-masjid text-lg sm:text-xl font-semibold border-b border-white/40 pb-3">Ashar</p>
+          <p id="time-Ashar" class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-wide">15:08</p>
+        </div>
+
+        <div id="card-Maghrib" class="bg-[#004D7A] text-white rounded-2xl py-6 px-4 text-center shadow-lg transition-all">
+          <p class="font-serif-masjid text-lg sm:text-xl font-semibold border-b border-white/40 pb-3">Maghrib</p>
+          <p id="time-Maghrib" class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-wide">17:57</p>
+        </div>
+
+        <div id="card-Isya" class="col-span-2 sm:col-span-1 bg-[#004D7A] text-white rounded-2xl py-6 px-4 text-center shadow-lg transition-all">
+          <p class="font-serif-masjid text-lg sm:text-xl font-semibold border-b border-white/40 pb-3">Isya</p>
+          <p id="time-Isya" class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-wide">19:13</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- KARTU BAWAH: TABEL JADWAL IMSAKIYAH / SHOLAT 1 BULAN PENUH -->
+    <section id="tabel-jadwal-section" class="bg-[#F6F1E3] rounded-3xl shadow-2xl p-6 sm:p-8">
+      
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 px-1">
+        <h3 id="table-month-title" class="font-serif-masjid text-xl sm:text-2xl font-bold text-[#004D7A]">
+          Jadwal Sholat & Imsakiyah - Desember 2026
+        </h3>
+        <span class="text-xs sm:text-sm text-slate-600 flex items-center gap-2">
+          <span class="w-3.5 h-3.5 rounded-sm bg-[#004D7A] inline-block"></span>
+          Baris biru menandakan tanggal hari ini
+        </span>
+      </div>
+
+      <!-- Wrapper Tabel Responsif -->
+      <div class="overflow-x-auto rounded-2xl border-2 border-slate-800">
+        <table class="w-full text-center border-collapse text-sm sm:text-base">
+          <thead>
+            <tr class="bg-[#004D7A] text-white font-bold">
+              <th class="border border-slate-800 py-3.5 px-4 text-left sm:text-center">Tanggal</th>
+              <th class="border border-slate-800 py-3.5 px-4">Imsak</th>
+              <th class="border border-slate-800 py-3.5 px-4">Subuh</th>
+              <th class="border border-slate-800 py-3.5 px-4">Dzuhur</th>
+              <th class="border border-slate-800 py-3.5 px-4">Ashar</th>
+              <th class="border border-slate-800 py-3.5 px-4">Maghrib</th>
+              <th class="border border-slate-800 py-3.5 px-4">Isya</th>
+            </tr>
+          </thead>
+          <tbody id="monthly-table-body" class="bg-[#F6F1E3] text-slate-900 font-medium">
+            <tr>
+              <td colspan="7" class="py-8 text-center text-slate-500">Memuat jadwal sholat dari server...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER SINGKAT -->
+  <footer class="text-center text-sky-100/70 text-xs sm:text-sm py-8">
+    &copy; 2026 MASJIDKU - Manajemen Sistem Informasi & Jadwal Masjid Terpadu
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    lucide.createIcons();
+
+    function toggleDropdown() {
+      document.getElementById('info-menu').classList.toggle('hidden');
+      document.getElementById('info-chevron').classList.toggle('rotate-180');
+    }
+
+    window.addEventListener('click', function(e) {
+      const btn = document.getElementById('info-btn');
+      const menu = document.getElementById('info-menu');
+      if (btn && !btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+        document.getElementById('info-chevron').classList.remove('rotate-180');
+      }
+    });
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function scrollToToday() {
+      const todayRow = document.getElementById('today-row');
+      if (todayRow) {
+        todayRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        document.getElementById('tabel-jadwal-section').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    const namaBulan = ["", "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const namaHari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+
+    const today = new Date();
+    const currentDay = today.getDate();
+    const currentMonth = today.getMonth() + 1;
+    const currentYear = today.getFullYear();
+
+    document.getElementById('select-month').value = currentMonth;
+    document.getElementById('select-year').value = currentYear;
+    document.getElementById('current-date-label').textContent = 
+      `${namaHari[today.getDay()]}, ${currentDay} ${namaBulan[currentMonth]} ${currentYear} • Wilayah Bandung & Sekitarnya`;
+
+    let todayTimings = null;
+
+    function cleanTime(str) {
+      return str.split(' ')[0];
+    }
+
+    async function fetchMonthlySchedule() {
+      const month = document.getElementById('select-month').value;
+      const year = document.getElementById('select-year').value;
+      const tbody = document.getElementById('monthly-table-body');
+      
+      document.getElementById('table-month-title').textContent = `Jadwal Sholat & Imsakiyah - ${namaBulan[month]} ${year}`;
+      tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-600">Sedang mengambil data jadwal...</td></tr>`;
+
+      try {
+        const response = await fetch(`https://api.aladhan.com/v1/calendarByCity/${year}/${month}?city=Bandung&country=Indonesia&method=20`);
+        const result = await response.json();
+
+        if (result.code === 200) {
+          tbody.innerHTML = '';
+          result.data.forEach((item, index) => {
+            const dayNum = index + 1;
+            const t = item.timings;
+            const dateReadable = `${dayNum} ${namaBulan[month]} ${year}`;
+            const isToday = (dayNum === currentDay && parseInt(month) === currentMonth && parseInt(year) === currentYear);
+
+            if (isToday) {
+              todayTimings = {
+                Subuh: cleanTime(t.Fajr),
+                Dzuhur: cleanTime(t.Dhuhr),
+                Ashar: cleanTime(t.Asr),
+                Maghrib: cleanTime(t.Maghrib),
+                Isya: cleanTime(t.Isha)
+              };
+              updateTopCards(todayTimings);
+            }
+
+            const tr = document.createElement('tr');
+            if (isToday) {
+              tr.id = 'today-row';
+              tr.className = 'bg-[#004D7A] text-white font-bold';
+            } else {
+              tr.className = 'hover:bg-[#004D7A]/10 transition';
+            }
+
+            tr.innerHTML = `
+              <td class="border border-slate-800 py-3 px-4 text-left sm:text-center whitespace-nowrap">
+                ${dateReadable} ${isToday ? '<span class="ml-1.5 text-xs bg-[#F6F1E3] text-[#004D7A] px-2 py-0.5 rounded font-bold">Hari Ini</span>' : ''}
+              </td>
+              <td class="border border-slate-800 py-3 px-4">${cleanTime(t.Imsak)}</td>
+              <td class="border border-slate-800 py-3 px-4">${cleanTime(t.Fajr)}</td>
+              <td class="border border-slate-800 py-3 px-4">${cleanTime(t.Dhuhr)}</td>
+              <td class="border border-slate-800 py-3 px-4">${cleanTime(t.Asr)}</td>
+              <td class="border border-slate-800 py-3 px-4">${cleanTime(t.Maghrib)}</td>
+              <td class="border border-slate-800 py-3 px-4">${cleanTime(t.Isha)}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      } catch (error) {
+        tbody.innerHTML = `
+          <tr class="bg-[#004D7A] text-white font-bold">
+            <td class="border border-slate-800 py-3 px-4">${currentDay} ${namaBulan[month]} ${year} (Offline Mode)</td>
+            <td class="border border-slate-800 py-3 px-4">03:51</td>
+            <td class="border border-slate-800 py-3 px-4">04:01</td>
+            <td class="border border-slate-800 py-3 px-4">11:41</td>
+            <td class="border border-slate-800 py-3 px-4">15:08</td>
+            <td class="border border-slate-800 py-3 px-4">17:57</td>
+            <td class="border border-slate-800 py-3 px-4">19:13</td>
+          </tr>
+        `;
+      }
+    }
+
+    function updateTopCards(timings) {
+      document.getElementById('time-Subuh').textContent = timings.Subuh;
+      document.getElementById('time-Dzuhur').textContent = timings.Dzuhur;
+      document.getElementById('time-Ashar').textContent = timings.Ashar;
+      document.getElementById('time-Maghrib').textContent = timings.Maghrib;
+      document.getElementById('time-Isya').textContent = timings.Isya;
+    }
+
+    function updateCountdown() {
+      const timings = todayTimings || {
+        Subuh: "04:01",
+        Dzuhur: "11:41",
+        Ashar: "15:08",
+        Maghrib: "17:57",
+        Isya: "19:13"
+      };
+
+      const now = new Date();
+      const prayerOrder = ["Subuh", "Dzuhur", "Ashar", "Maghrib", "Isya"];
+      let nextPrayer = null;
+      let nextTimeObj = null;
+
+      for (let name of prayerOrder) {
+        const [hh, mm] = timings[name].split(':').map(Number);
+        const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0);
+        if (target > now) {
+          nextPrayer = name;
+          nextTimeObj = target;
+          break;
+        }
+      }
+
+      if (!nextPrayer) {
+        nextPrayer = "Subuh";
+        const [hh, mm] = timings["Subuh"].split(':').map(Number);
+        nextTimeObj = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, hh, mm, 0);
+      }
+
+      prayerOrder.forEach(p => {
+        const card = document.getElementById(`card-${p}`);
+        if (p === nextPrayer) {
+          card.classList.add('ring-4', 'ring-amber-400', 'scale-[1.03]');
+        } else {
+          card.classList.remove('ring-4', 'ring-amber-400', 'scale-[1.03]');
+        }
+      });
+
+      const diff = Math.max(0, Math.floor((nextTimeObj - now) / 1000));
+      const hrs = String(Math.floor(diff / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+      const secs = String(diff % 60).padStart(2, '0');
+
+      document.getElementById('next-prayer-name').textContent = `${nextPrayer} ${timings[nextPrayer]}`;
+      document.getElementById('countdown-timer').textContent = `${hrs}:${mins}:${secs}`;
+    }
+
+    fetchMonthlySchedule();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>

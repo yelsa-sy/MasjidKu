@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Marbot - MASJIDKU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .font-serif-masjid {
+      font-family: 'Lora', serif;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#004D7A] min-h-screen flex flex-col text-slate-800">
+
+  <!-- 1. NAVBAR (UKURAN IDENTIK DENGAN BERANDA & JADWAL SHOLAT) -->
+  <header class="sticky top-0 z-50 bg-[#004D7A]/95 backdrop-blur-sm">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 py-5 flex items-center justify-between gap-4">
+      
+      <!-- Logo Kiri -->
+      <a href="index.html" class="flex items-center gap-3.5 group shrink-0">
+        <div class="w-14 h-14 rounded-2xl border border-white/25 flex items-center justify-center bg-[#00436B] group-hover:border-white/50 transition shadow-inner">
+          <i data-lucide="lamp-ceiling" class="w-7 h-7 text-[#F6F1E3]"></i>
+        </div>
+        <div>
+          <span class="font-serif-masjid text-3xl sm:text-[32px] font-bold tracking-wider text-white block leading-none">MASJIDKU</span>
+          <span class="font-serif-masjid text-xs sm:text-[13px] text-sky-100/90 block mt-1.5">Manajemen Sistem Informasi & Jadwal Masjid Terpadu</span>
+        </div>
+      </a>
+
+      <!-- Kapsul Menu Kanan -->
+      <nav class="hidden lg:flex items-center bg-[#F6F1E3] rounded-full px-8 py-3 shadow-xl gap-9 text-[15px] font-serif-masjid">
+        <a href="index.html" class="text-slate-900 hover:text-[#004D7A] transition">Beranda</a>
+        
+        <!-- Dropdown Informasi (Aktif) -->
+        <div class="relative">
+          <button id="info-btn" onclick="toggleDropdown()" class="flex items-center gap-1.5 text-[#004D7A] font-bold focus:outline-none">
+            <span>Informasi</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" id="info-chevron"></i>
+          </button>
+          
+          <div id="info-menu" class="hidden absolute left-0 mt-4 w-52 bg-[#F6F1E3] rounded-2xl shadow-xl border border-[#004D7A]/15 py-2.5 z-50 overflow-hidden">
+            <a href="jadwal-sholat.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Jadwal Sholat</a>
+            <a href="jadwal-marbot.html" class="block px-5 py-2.5 text-[15px] bg-[#B5C4CC]/70 text-[#004D7A] font-bold">Jadwal Marbot</a>
+            <a href="keuangan.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Keuangan</a>
+            <a href="inventaris.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Inventaris</a>
+          </div>
+        </div>
+
+        <a href="edukasi.html" class="text-slate-900 hover:text-[#004D7A] transition">Edukasi</a>
+        <a href="zakat.html" class="text-slate-900 hover:text-[#004D7A] transition text-center leading-tight">Kalkulator<br>Zakat</a>
+        <a href="galeri.html" class="text-slate-900 hover:text-[#004D7A] transition">Galeri</a>
+        
+        <a href="login.html" class="bg-[#004D7A] hover:bg-[#003859] text-white font-sans font-bold text-base px-8 py-2.5 rounded-2xl shadow transition">
+          Login
+        </a>
+      </nav>
+
+      <!-- Tombol Menu Mobile -->
+      <button onclick="toggleMobileMenu()" class="lg:hidden bg-[#F6F1E3] text-[#004D7A] p-3 rounded-xl">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#F6F1E3] mx-6 mb-4 rounded-2xl p-4 shadow-xl space-y-2 font-serif-masjid text-[#004D7A]">
+      <a href="index.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Beranda</a>
+      <a href="jadwal-sholat.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Jadwal Sholat</a>
+      <a href="jadwal-marbot.html" class="block py-2 px-3 rounded-lg bg-[#004D7A]/10 font-bold">Jadwal Marbot</a>
+      <a href="keuangan.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Keuangan</a>
+      <a href="inventaris.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Inventaris</a>
+      <a href="edukasi.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Edukasi</a>
+      <a href="zakat.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Kalkulator Zakat</a>
+      <a href="galeri.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Galeri</a>
+      <a href="login.html" class="block text-center bg-[#004D7A] text-white font-sans font-semibold py-2.5 rounded-xl mt-2">Login</a>
+    </div>
+  </header>
+
+  <!-- 2. KONTEN UTAMA -->
+  <main class="max-w-[1380px] w-full mx-auto px-6 sm:px-10 py-4 space-y-6 flex-1">
+    
+    <!-- Judul Halaman -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Jadwal marbot</h1>
+      <p id="marbot-status-info" class="text-xs sm:text-sm text-sky-100/85">
+        Klik nama petugas pada tabel untuk melihat detail & kontak WhatsApp
+      </p>
+    </div>
+
+    <!-- GRID 2 KOLOM: KARTU PROFIL MARBOT (KIRI) + TABEL JADWAL MINGGUAN (KANAN) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+      
+      <!-- KOLOM KIRI (4 Kolom): KARTU MARBOT YANG BERTUGAS -->
+      <section class="lg:col-span-4 bg-[#F6F1E3] rounded-3xl shadow-2xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="card-heading" class="font-serif-masjid text-lg sm:text-xl font-semibold text-[#004D7A]">
+              Marbot Yang Bertugas
+            </h2>
+            <span id="badge-status" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">
+              Sedang Piket
+            </span>
+          </div>
+
+          <!-- Kotak Biru Profil Marbot -->
+          <div class="bg-[#004D7A] rounded-3xl p-7 text-center text-white shadow-lg flex flex-col items-center">
+            <!-- Foto Profil Lingkaran -->
+            <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-white/25 bg-sky-100 shadow-inner mb-5 flex items-center justify-center">
+              <img id="marbot-photo" 
+                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" 
+                   alt="Foto Marbot" 
+                   class="w-full h-full object-cover">
+            </div>
+
+            <!-- Nama Marbot -->
+            <h3 id="marbot-name" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Ustadz Ahmad Fauzi
+            </h3>
+
+            <!-- Kapsul Shift & Jam -->
+            <div class="mt-3 bg-[#F6F1E3] text-[#004D7A] font-serif-masjid text-xs sm:text-sm font-semibold px-5 py-1.5 rounded-full shadow">
+              <span id="marbot-shift">Shift siang . 11:00 sampai 17:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Hubungi via WhatsApp -->
+        <div class="mt-6">
+          <a id="marbot-wa-link" 
+             href="https://wa.me/6281234567890?text=Assalamu'alaikum%20Pak%20Marbot,%20saya%20ingin%20bertanya%20terkait%20fasilitas%20masjid." 
+             target="_blank"
+             class="w-full bg-[#004D7A] hover:bg-[#003859] text-white font-semibold text-base sm:text-lg py-3.5 px-6 rounded-full shadow-lg flex items-center justify-center gap-3 transition transform hover:-translate-y-0.5">
+            <!-- Ikon WhatsApp SVG -->
+            <svg class="w-6 h-6 fill-current text-emerald-400" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span>Hubungi via Whatsapp</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- KOLOM KANAN (8 Kolom): TABEL JADWAL PIKET MARBOT MINGGUAN -->
+      <section class="lg:col-span-8 bg-[#F6F1E3] rounded-3xl shadow-2xl p-6 sm:p-8 flex flex-col justify-between">
+        
+        <div class="overflow-x-auto rounded-2xl border-2 border-slate-800 my-auto">
+          <table class="w-full text-center border-collapse text-sm sm:text-base">
+            <thead>
+              <tr class="bg-[#F6F1E3] text-slate-900 font-extrabold text-base sm:text-lg">
+                <th class="border-2 border-slate-800 py-4 px-4 w-1/4">Hari</th>
+                <th class="border-2 border-slate-800 py-4 px-4 w-1/4">
+                  Subuh
+                  <span class="block text-[11px] font-normal text-slate-600">03:30 - 11:00</span>
+                </th>
+                <th class="border-2 border-slate-800 py-4 px-4 w-1/4">
+                  Siang
+                  <span class="block text-[11px] font-normal text-slate-600">11:00 - 17:00</span>
+                </th>
+                <th class="border-2 border-slate-800 py-4 px-4 w-1/4">
+                  Malam
+                  <span class="block text-[11px] font-normal text-slate-600">17:00 - 22:00</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="marbot-table-body" class="font-medium text-slate-900">
+              <!-- Baris jadwal mingguan otomatis diisi dari JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Keterangan Warna di Bawah Tabel -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 px-1">
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded-sm bg-[#004D7A] inline-block"></span>
+            <span>Hari & Shift yang sedang bertugas saat ini</span>
+          </div>
+          <span>* Data jadwal terintegrasi dengan Admin DKM</span>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center text-sky-100/70 text-xs sm:text-sm py-8">
+    &copy; 2026 MASJIDKU - Manajemen Sistem Informasi & Jadwal Masjid Terpadu
+  </footer>
+
+  <!-- JAVASCRIPT DATA MARBOT & DETEKSI SHIFT OTOMATIS -->
+  <script>
+    lucide.createIcons();
+
+    function toggleDropdown() {
+      document.getElementById('info-menu').classList.toggle('hidden');
+      document.getElementById('info-chevron').classList.toggle('rotate-180');
+    }
+
+    window.addEventListener('click', function(e) {
+      const btn = document.getElementById('info-btn');
+      const menu = document.getElementById('info-menu');
+      if (btn && !btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+        document.getElementById('info-chevron').classList.remove('rotate-180');
+      }
+    });
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // 1. Database Profil Marbot (Nanti bisa ditarik dari API Backend temanmu)
+    const marbotProfiles = {
+      "Hasan": {
+        nama: "Bapak Hasan Basri",
+        wa: "6281211112222",
+        foto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
+      },
+      "Rizki": {
+        nama: "Kang Rizki Ramadhan",
+        wa: "6281233334444",
+        foto: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80"
+      },
+      "Dedi": {
+        nama: "Pak Dedi Kurniawan",
+        wa: "6281255556666",
+        foto: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80"
+      },
+      "Fauzi": {
+        nama: "Ustadz Ahmad Fauzi",
+        wa: "6281277778888",
+        foto: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80"
+      }
+    };
+
+    // 2. Jadwal Mingguan (Senin - Minggu)
+    const jadwalMingguan = [
+      { hari: "Senin",  subuh: "Hasan", siang: "Rizki", malam: "Dedi" },
+      { hari: "Selasa", subuh: "Rizki", siang: "Dedi",  malam: "Fauzi" },
+      { hari: "Rabu",   subuh: "Dedi",  siang: "Hasan", malam: "Rizki" },
+      { hari: "Kamis",  subuh: "Fauzi", siang: "Hasan", malam: "Dedi" },
+      { hari: "Jumat",  subuh: "Hasan", siang: "Fauzi", malam: "Rizki" },
+      { hari: "Sabtu",  subuh: "Rizki", siang: "Dedi",  malam: "Hasan" },
+      { hari: "Minggu", subuh: "Dedi",  siang: "Fauzi", malam: "Hasan" }
+    ];
+
+    const jamShift = {
+      subuh: "Shift subuh . 03:30 sampai 11:00",
+      siang: "Shift siang . 11:00 sampai 17:00",
+      malam: "Shift malam . 17:00 sampai 22:00"
+    };
+
+    // Deteksi Hari & Shift Saat Ini secara Otomatis
+    const namaHariList = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const now = new Date();
+    const hariIni = namaHariList[now.getDay()];
+    const jamSekarang = now.getHours();
+
+    let shiftAktif = "siang";
+    if (jamSekarang >= 3 && jamSekarang < 11) {
+      shiftAktif = "subuh";
+    } else if (jamSekarang >= 11 && jamSekarang < 17) {
+      shiftAktif = "siang";
+    } else {
+      shiftAktif = "malam";
+    }
+
+    // Fungsi Update Kartu Profil di Sebelah Kiri
+    function selectMarbot(shortName, hari, shiftKey, isCurrentActive = false) {
+      const profil = marbotProfiles[shortName];
+      if (!profil) return;
+
+      document.getElementById('marbot-name').textContent = profil.nama;
+      document.getElementById('marbot-photo').src = profil.foto;
+      document.getElementById('marbot-shift').textContent = jamShift[shiftKey];
+
+      const pesanWA = encodeURIComponent(`Assalamu'alaikum ${profil.nama}, saya jamaah Masjidku ingin menghubungi terkait jadwal piket hari ${hari} (${jamShift[shiftKey]}).`);
+      document.getElementById('marbot-wa-link').href = `https://wa.me/${profil.wa}?text=${pesanWA}`;
+
+      const badge = document.getElementById('badge-status');
+      const heading = document.getElementById('card-heading');
+      if (isCurrentActive) {
+        heading.textContent = "Marbot Yang Bertugas";
+        badge.textContent = "Sedang Piket";
+        badge.className = "text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full";
+      } else {
+        heading.textContent = `Jadwal Hari ${hari}`;
+        badge.textContent = "Info Petugas";
+        badge.className = "text-xs font-bold bg-sky-100 text-[#004D7A] px-2.5 py-1 rounded-full";
+      }
+    }
+
+    // Render Tabel Jadwal Mingguan
+    function renderTable() {
+      const tbody = document.getElementById('marbot-table-body');
+      tbody.innerHTML = '';
+
+      jadwalMingguan.forEach(row => {
+        const isToday = (row.hari === hariIni);
+        const tr = document.createElement('tr');
+
+        // Kolom Hari (disorot biru tua jika hari ini, sesuai desain)
+        const tdHariClass = isToday 
+          ? "border-2 border-slate-800 py-4 px-4 font-extrabold bg-[#004D7A] text-white" 
+          : "border-2 border-slate-800 py-4 px-4 font-extrabold text-slate-900";
+
+        // Fungsi pembentuk sel shift
+        const createShiftCell = (shiftKey, petugasName) => {
+          const isActiveCell = isToday && (shiftKey === shiftAktif);
+          if (isActiveCell) {
+            selectMarbot(petugasName, row.hari, shiftKey, true);
+          }
+          const cellClass = isActiveCell
+            ? "border-2 border-slate-800 py-4 px-4 bg-[#004D7A] text-white font-bold cursor-pointer transition"
+            : "border-2 border-slate-800 py-4 px-4 hover:bg-[#004D7A]/15 cursor-pointer transition";
+
+          return `<td onclick="selectMarbot('${petugasName}', '${row.hari}', '${shiftKey}', ${isActiveCell})" class="${cellClass}">${petugasName}</td>`;
+        };
+
+        tr.innerHTML = `
+          <td class="${tdHariClass}">${row.hari}</td>
+          ${createShiftCell('subuh', row.subuh)}
+          ${createShiftCell('siang', row.siang)}
+          ${createShiftCell('malam', row.malam)}
+        `;
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>
