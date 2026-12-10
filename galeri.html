@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Kegiatan - MASJIDKU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .font-serif-masjid {
+      font-family: 'Lora', serif;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#004D7A] min-h-screen flex flex-col text-slate-800">
+
+  <!-- 1. NAVBAR (KONSISTEN DENGAN SELURUH HALAMAN) -->
+  <header class="sticky top-0 z-50 bg-[#004D7A]/95 backdrop-blur-sm">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 py-5 flex items-center justify-between gap-4">
+      
+      <!-- Logo Kiri -->
+      <a href="index.html" class="flex items-center gap-3.5 group shrink-0">
+        <div class="w-14 h-14 rounded-2xl border border-white/25 flex items-center justify-center bg-[#00436B] group-hover:border-white/50 transition shadow-inner">
+          <i data-lucide="lamp-ceiling" class="w-7 h-7 text-[#F6F1E3]"></i>
+        </div>
+        <div>
+          <span class="font-serif-masjid text-3xl sm:text-[32px] font-bold tracking-wider text-white block leading-none">MASJIDKU</span>
+          <span class="font-serif-masjid text-xs sm:text-[13px] text-sky-100/90 block mt-1.5">Manajemen Sistem Informasi & Jadwal Masjid Terpadu</span>
+        </div>
+      </a>
+
+      <!-- Kapsul Menu Kanan -->
+      <nav class="hidden lg:flex items-center bg-[#F6F1E3] rounded-full px-8 py-3 shadow-xl gap-9 text-[15px] font-serif-masjid">
+        <a href="index.html" class="text-slate-900 hover:text-[#004D7A] transition">Beranda</a>
+        
+        <!-- Dropdown Informasi -->
+        <div class="relative">
+          <button id="info-btn" onclick="toggleDropdown()" class="flex items-center gap-1.5 text-slate-900 hover:text-[#004D7A] transition focus:outline-none">
+            <span>Informasi</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" id="info-chevron"></i>
+          </button>
+          
+          <div id="info-menu" class="hidden absolute left-0 mt-4 w-52 bg-[#F6F1E3] rounded-2xl shadow-xl border border-[#004D7A]/15 py-2.5 z-50 overflow-hidden">
+            <a href="jadwal-sholat.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Jadwal sholat</a>
+            <a href="jadwal-marbot.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Jadwal Marbot</a>
+            <a href="keuangan.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Keuangan</a>
+            <a href="inventaris.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Inventaris</a>
+          </div>
+        </div>
+
+        <a href="edukasi.html" class="text-slate-900 hover:text-[#004D7A] transition">Edukasi</a>
+        <a href="zakat.html" class="text-slate-900 hover:text-[#004D7A] transition text-center leading-tight">Kalkulator<br>Zakat</a>
+        <a href="galeri.html" class="text-[#004D7A] font-bold">Galeri</a>
+        
+        <a href="login.html" class="bg-[#004D7A] hover:bg-[#003859] text-white font-sans font-bold text-base px-8 py-2.5 rounded-2xl shadow transition">
+          Login
+        </a>
+      </nav>
+
+      <!-- Tombol Menu Mobile -->
+      <button onclick="toggleMobileMenu()" class="lg:hidden bg-[#F6F1E3] text-[#004D7A] p-3 rounded-xl">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#F6F1E3] mx-6 mb-4 rounded-2xl p-4 shadow-xl space-y-2 font-serif-masjid text-[#004D7A]">
+      <a href="index.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Beranda</a>
+      <a href="jadwal-sholat.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Jadwal Sholat</a>
+      <a href="jadwal-marbot.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Jadwal Marbot</a>
+      <a href="keuangan.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Keuangan</a>
+      <a href="inventaris.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Inventaris</a>
+      <a href="edukasi.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Edukasi</a>
+      <a href="zakat.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Kalkulator Zakat</a>
+      <a href="galeri.html" class="block py-2 px-3 rounded-lg bg-[#004D7A]/10 font-bold">Galeri</a>
+      <a href="login.html" class="block text-center bg-[#004D7A] text-white font-sans font-semibold py-2.5 rounded-xl mt-2">Login</a>
+    </div>
+  </header>
+
+  <!-- 2. KONTEN UTAMA (LEBAR MAX-W-6XL AGAR RAMPING & PROPORSIONAL) -->
+  <main class="max-w-7xl w-full mx-auto px-6 sm:px-10 py-4 space-y-7 flex-1">
+    
+    <!-- Judul Halaman -->
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Galeri</h1>
+    </div>
+
+    <!-- 3. BARIS FILTER KATEGORI & DROPDOWN TANGGAL KEGIATAN -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      
+      <!-- 5 Tombol Pil Kategori (Sesuai Desain) -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button onclick="setGalleryCategory('Semua')" id="gal-Semua" class="px-6 py-2 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#004D7A] text-white ring-2 ring-[#F6F1E3]">
+          Semua
+        </button>
+        <button onclick="setGalleryCategory('Kegiatan')" id="gal-Kegiatan" class="px-6 py-2 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#F6F1E3] text-[#004D7A] hover:bg-white">
+          Kegiatan
+        </button>
+        <button onclick="setGalleryCategory('Kajian')" id="gal-Kajian" class="px-6 py-2 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#F6F1E3] text-[#004D7A] hover:bg-white">
+          Kajian
+        </button>
+        <button onclick="setGalleryCategory('Sosial')" id="gal-Sosial" class="px-6 py-2 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#F6F1E3] text-[#004D7A] hover:bg-white">
+          Sosial
+        </button>
+        <button onclick="setGalleryCategory('Fasilitas')" id="gal-Fasilitas" class="px-6 py-2 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#F6F1E3] text-[#004D7A] hover:bg-white">
+          Fasilitas
+        </button>
+      </div>
+
+      <!-- Filter Tanggal Kegiatan -->
+      <div class="bg-[#F6F1E3] rounded-xl px-4 py-2.5 shadow-lg w-full sm:w-64">
+        <select id="date-filter" onchange="renderGalleryGrid()" class="w-full bg-transparent text-[#004D7A] font-serif-masjid text-sm sm:text-base font-medium focus:outline-none cursor-pointer">
+          <option value="semua" selected>Tanggal kegiatan (Semua)</option>
+          <option value="2026">Tahun 2026</option>
+          <option value="2025">Tahun 2025</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- 4. HERO CAROUSEL DOKUMENTASI UTAMA -->
+    <section class="bg-[#F6F1E3] rounded-3xl overflow-hidden shadow-2xl relative group">
+      
+      <!-- Area Gambar Utama -->
+      <div class="relative h-72 sm:h-[380px] bg-slate-900 overflow-hidden">
+        <img id="hero-img" src="" alt="Foto Kegiatan Utama" class="w-full h-full object-cover transition duration-500">
+        
+        <!-- Gradasi halus dari gambar ke panel keterangan bawah -->
+        <div class="absolute inset-0 bg-gradient-to-t from-[#F6F1E3] via-transparent to-black/20"></div>
+
+        <!-- Tombol Panah Kiri -->
+        <button onclick="prevHeroSlide()" aria-label="Slide Sebelumnya" class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/40 hover:bg-[#004D7A] text-white flex items-center justify-center backdrop-blur-sm transition shadow-lg">
+          <i data-lucide="chevron-left" class="w-7 h-7"></i>
+        </button>
+
+        <!-- Tombol Panah Kanan -->
+        <button onclick="nextHeroSlide()" aria-label="Slide Berikutnya" class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/40 hover:bg-[#004D7A] text-white flex items-center justify-center backdrop-blur-sm transition shadow-lg">
+          <i data-lucide="chevron-right" class="w-7 h-7"></i>
+        </button>
+
+        <!-- Badge Kategori di Pojok Kanan Atas -->
+        <span id="hero-badge" class="absolute top-4 right-5 bg-[#004D7A] text-white text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full shadow-md">
+          Kegiatan
+        </span>
+      </div>
+
+      <!-- Panel Info Bawah (Judul Kegiatan, Tanggal, Deskripsi & 3 Titik Indikator) -->
+      <div class="px-6 sm:px-9 pb-5 pt-2 bg-[#F6F1E3] relative">
+        <h2 id="hero-title" class="text-2xl sm:text-4xl font-extrabold text-[#004D7A] tracking-tight">
+          Kajian Akbar & Santunan Anak Yatim
+        </h2>
+        <p id="hero-date" class="text-xs sm:text-sm font-medium text-slate-700 mt-1">
+          Senin, 15 November 2026
+        </p>
+        <p id="hero-desc" class="text-sm sm:text-base text-slate-800 mt-2 max-w-3xl leading-relaxed">
+          Dokumentasi kegiatan kajian rutin bulanan sekaligus penyaluran santunan kepada 50 anak yatim di lingkungan sekitar masjid bersama pengurus DKM dan jamaah.
+        </p>
+
+        <!-- 3 Titik Indikator Slide -->
+        <div class="flex items-center justify-center gap-2.5 mt-4">
+          <button onclick="goToHeroSlide(0)" id="hero-dot-0" class="w-3 h-3 rounded-full bg-slate-800 transition"></button>
+          <button onclick="goToHeroSlide(1)" id="hero-dot-1" class="w-3 h-3 rounded-full bg-slate-400 hover:bg-slate-600 transition"></button>
+          <button onclick="goToHeroSlide(2)" id="hero-dot-2" class="w-3 h-3 rounded-full bg-slate-400 hover:bg-slate-600 transition"></button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 5. GRID KARTU GALERI KEGIATAN (2 KOLOM) -->
+    <section id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7 pb-4">
+      <!-- Kartu dokumentasi dirender otomatis dari JavaScript -->
+    </section>
+
+    <!-- Pesan Jika Tidak Ada Foto Sesuai Filter -->
+    <div id="empty-gallery" class="hidden bg-[#F6F1E3] rounded-2xl p-8 text-center shadow-xl">
+      <p class="text-lg font-bold text-[#004D7A]">Belum ada dokumentasi untuk filter ini</p>
+      <p class="text-sm text-slate-600 mt-1">Pilih kategori "Semua" atau ubah pilihan tahun kegiatan.</p>
+    </div>
+
+  </main>
+
+  <!-- MODAL LIGHTBOX (LIHAT FOTO & DETAIL PENUH SAAT KARTU DIKLIK) -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+    <div class="bg-[#F6F1E3] max-w-3xl w-full rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+      <div class="relative h-64 sm:h-96 bg-slate-900">
+        <img id="lb-img" src="" alt="Preview Galeri" class="w-full h-full object-cover">
+        <button onclick="closeLightbox()" class="absolute top-4 right-4 bg-black/60 hover:bg-black text-white p-2.5 rounded-full transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <span id="lb-cat" class="absolute bottom-4 left-6 bg-[#004D7A] text-white text-xs font-bold px-4 py-1.5 rounded-full shadow">
+          Kegiatan
+        </span>
+      </div>
+      <div class="p-6 sm:p-7 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="lb-title" class="text-xl sm:text-2xl font-extrabold text-[#004D7A]">Judul Kegiatan</h3>
+          <span id="lb-date" class="text-xs sm:text-sm font-semibold text-slate-600">15 November 2026</span>
+        </div>
+        <p id="lb-desc" class="text-sm sm:text-base text-slate-700 leading-relaxed pt-1">
+          Deskripsi lengkap kegiatan masjid.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="text-center text-sky-100/70 text-xs sm:text-sm py-8">
+    &copy; 2026 MASJIDKU - Manajemen Sistem Informasi & Jadwal Masjid Terpadu
+  </footer>
+
+  <!-- JAVASCRIPT DATA GALERI, CAROUSEL & LIGHTBOX -->
+  <script>
+    lucide.createIcons();
+
+    function toggleDropdown() {
+      document.getElementById('info-menu').classList.toggle('hidden');
+      document.getElementById('info-chevron').classList.toggle('rotate-180');
+    }
+
+    window.addEventListener('click', function(e) {
+      const btn = document.getElementById('info-btn');
+      const menu = document.getElementById('info-menu');
+      if (btn && !btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+        document.getElementById('info-chevron').classList.remove('rotate-180');
+      }
+    });
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // 1. Database Dokumentasi Galeri Masjid
+    const galleryData = [
+      {
+        id: 1,
+        kategori: "Kegiatan",
+        tahun: "2026",
+        judul: "Kajian Akbar & Santunan Yatim",
+        tanggalHari: "Senin, 15 November 2026",
+        tanggalSingkat: "15 November 2026",
+        deskripsi: "Penyaluran santunan dan kajian bulanan bersama pengurus DKM serta jamaah sekitar masjid.",
+        gambar: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: 2,
+        kategori: "Kajian",
+        tahun: "2026",
+        judul: "Tabligh Akbar Menyambut Ramadhan",
+        tanggalHari: "Ahad, 12 November 2026",
+        tanggalSingkat: "12 November 2026",
+        deskripsi: "Pengajian umum membahas persiapan ibadah dan fikih puasa bagi seluruh warga.",
+        gambar: "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: 3,
+        kategori: "Sosial",
+        tahun: "2025",
+        judul: "Bakti Sosial & Jumat Berkah",
+        tanggalHari: "Jumat, 15 Februari 2025",
+        tanggalSingkat: "15 Februari 2025",
+        deskripsi: "Pembagian 250 paket makanan siap saji selepas pelaksanaan sholat Jumat berjamaah.",
+        gambar: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: 4,
+        kategori: "Fasilitas",
+        tahun: "2025",
+        judul: "Peremajaan Ruang Utama & Karpet Masjid",
+        tanggalHari: "Rabu, 12 November 2025",
+        tanggalSingkat: "12 November 2025",
+        deskripsi: "Pemasangan karpet baru dan pembersihan menyeluruh area tempat wudhu serta serambi.",
+        gambar: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1000&q=80"
+      }
+    ];
+
+    let heroIndex = 0;
+    let activeCategory = "Semua";
+
+    // 2. Fungsi Hero Carousel Atas
+    function renderHeroSlide() {
+      const item = galleryData[heroIndex];
+      document.getElementById('hero-img').src = item.gambar;
+      document.getElementById('hero-badge').textContent = item.kategori;
+      document.getElementById('hero-title').textContent = item.judul;
+      document.getElementById('hero-date').textContent = item.tanggalHari;
+      document.getElementById('hero-desc').textContent = item.deskripsi;
+
+      [0, 1, 2].forEach(i => {
+        const dot = document.getElementById(`hero-dot-${i}`);
+        dot.className = (i === heroIndex)
+          ? "w-3 h-3 rounded-full bg-slate-800 scale-110 transition"
+          : "w-3 h-3 rounded-full bg-slate-400 hover:bg-slate-600 transition";
+      });
+    }
+
+    function nextHeroSlide() {
+      heroIndex = (heroIndex + 1) % 3;
+      renderHeroSlide();
+    }
+
+    function prevHeroSlide() {
+      heroIndex = (heroIndex - 1 + 3) % 3;
+      renderHeroSlide();
+    }
+
+    function goToHeroSlide(index) {
+      heroIndex = index;
+      renderHeroSlide();
+    }
+
+    // 3. Render Grid Kartu Galeri Bawah (2 Kolom)
+    function renderGalleryGrid() {
+      const selectedYear = document.getElementById('date-filter').value;
+      const grid = document.getElementById('gallery-grid');
+      const emptyBox = document.getElementById('empty-gallery');
+
+      const filtered = galleryData.filter(item => {
+        const matchCat = (activeCategory === "Semua") || (item.kategori === activeCategory);
+        const matchYear = (selectedYear === "semua") || (item.tahun === selectedYear);
+        return matchCat && matchYear;
+      });
+
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+
+      filtered.forEach(item => {
+        const card = document.createElement('article');
+        card.onclick = () => openLightbox(item.id);
+        card.className = "bg-[#F6F1E3] rounded-3xl p-4 sm:p-5 shadow-2xl cursor-pointer group hover:-translate-y-1 transition flex flex-col justify-between";
+
+        card.innerHTML = `
+          <!-- Kotak Foto dengan Judul Putih di Bawah (Sesuai Desain) -->
+          <div class="relative h-52 sm:h-60 rounded-2xl overflow-hidden bg-slate-800 shadow-inner">
+            <img src="${item.gambar}" alt="${item.judul}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+            <h3 class="absolute bottom-4 left-5 right-5 text-2xl sm:text-[26px] font-extrabold text-white leading-tight drop-shadow">
+              ${item.judul}
+            </h3>
+          </div>
+
+          <!-- Baris Deskripsi & Tanggal di Bawah Kartu -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3.5 px-2 text-xs sm:text-sm font-bold text-[#004D7A]">
+            <span class="truncate max-w-[60%]">${item.deskripsi}</span>
+            <span class="shrink-0">• ${item.tanggalSingkat}</span>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    // 4. Filter Pil Kategori
+    function setGalleryCategory(cat) {
+      activeCategory = cat;
+      const list = ["Semua", "Kegiatan", "Kajian", "Sosial", "Fasilitas"];
+
+      list.forEach(c => {
+        const btn = document.getElementById(`gal-${c}`);
+        btn.className = (c === cat)
+          ? "px-6 py-2 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#004D7A] text-white ring-2 ring-[#F6F1E3]"
+          : "px-6 py-2 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#F6F1E3] text-[#004D7A] hover:bg-white";
+      });
+
+      renderGalleryGrid();
+    }
+
+    // 5. Lightbox Modal Preview
+    function openLightbox(id) {
+      const item = galleryData.find(g => g.id === id);
+      if (!item) return;
+
+      document.getElementById('lb-img').src = item.gambar;
+      document.getElementById('lb-cat').textContent = item.kategori;
+      document.getElementById('lb-title').textContent = item.judul;
+      document.getElementById('lb-date').textContent = item.tanggalHari;
+      document.getElementById('lb-desc').textContent = item.deskripsi;
+
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    document.getElementById('lightbox-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+
+    // Jalankan saat halaman dimuat
+    renderHeroSlide();
+    renderGalleryGrid();
+  </script>
+</body>
+</html>

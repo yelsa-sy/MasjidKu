@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventaris Masjid - MASJIDKU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .font-serif-masjid {
+      font-family: 'Lora', serif;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#004D7A] min-h-screen flex flex-col text-slate-800">
+
+  <!-- 1. NAVBAR (KONSISTEN DENGAN HALAMAN LAIN) -->
+  <header class="sticky top-0 z-50 bg-[#004D7A]/95 backdrop-blur-sm">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 py-5 flex items-center justify-between gap-4">
+      
+      <!-- Logo Kiri -->
+      <a href="index.html" class="flex items-center gap-3.5 group shrink-0">
+        <div class="w-14 h-14 rounded-2xl border border-white/25 flex items-center justify-center bg-[#00436B] group-hover:border-white/50 transition shadow-inner">
+          <i data-lucide="lamp-ceiling" class="w-7 h-7 text-[#F6F1E3]"></i>
+        </div>
+        <div>
+          <span class="font-serif-masjid text-3xl sm:text-[32px] font-bold tracking-wider text-white block leading-none">MASJIDKU</span>
+          <span class="font-serif-masjid text-xs sm:text-[13px] text-sky-100/90 block mt-1.5">Manajemen Sistem Informasi & Jadwal Masjid Terpadu</span>
+        </div>
+      </a>
+
+      <!-- Kapsul Menu Kanan -->
+      <nav class="hidden lg:flex items-center bg-[#F6F1E3] rounded-full px-8 py-3 shadow-xl gap-9 text-[15px] font-serif-masjid">
+        <a href="index.html" class="text-slate-900 hover:text-[#004D7A] transition">Beranda</a>
+        
+        <!-- Dropdown Informasi (Aktif) -->
+        <div class="relative">
+          <button id="info-btn" onclick="toggleDropdown()" class="flex items-center gap-1.5 text-[#004D7A] font-bold focus:outline-none">
+            <span>Informasi</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" id="info-chevron"></i>
+          </button>
+          
+          <div id="info-menu" class="hidden absolute left-0 mt-4 w-52 bg-[#F6F1E3] rounded-2xl shadow-xl border border-[#004D7A]/15 py-2.5 z-50 overflow-hidden">
+            <a href="jadwal-sholat.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Jadwal sholat</a>
+            <a href="jadwal-marbot.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Jadwal Marbot</a>
+            <a href="keuangan.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Keuangan</a>
+            <a href="inventaris.html" class="block px-5 py-2.5 text-[15px] bg-[#B5C4CC]/70 text-[#004D7A] font-bold">Inventaris</a>
+          </div>
+        </div>
+
+        <a href="edukasi.html" class="text-slate-900 hover:text-[#004D7A] transition">Edukasi</a>
+        <a href="zakat.html" class="text-slate-900 hover:text-[#004D7A] transition text-center leading-tight">Kalkulator<br>Zakat</a>
+        <a href="galeri.html" class="text-slate-900 hover:text-[#004D7A] transition">Galeri</a>
+        
+        <a href="login.html" class="bg-[#004D7A] hover:bg-[#003859] text-white font-sans font-bold text-base px-8 py-2.5 rounded-2xl shadow transition">
+          Login
+        </a>
+      </nav>
+
+      <!-- Tombol Menu Mobile -->
+      <button onclick="toggleMobileMenu()" class="lg:hidden bg-[#F6F1E3] text-[#004D7A] p-3 rounded-xl">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#F6F1E3] mx-6 mb-4 rounded-2xl p-4 shadow-xl space-y-2 font-serif-masjid text-[#004D7A]">
+      <a href="index.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Beranda</a>
+      <a href="jadwal-sholat.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Jadwal Sholat</a>
+      <a href="jadwal-marbot.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Jadwal Marbot</a>
+      <a href="keuangan.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Keuangan</a>
+      <a href="inventaris.html" class="block py-2 px-3 rounded-lg bg-[#004D7A]/10 font-bold">Inventaris</a>
+      <a href="edukasi.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Edukasi</a>
+      <a href="zakat.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Kalkulator Zakat</a>
+      <a href="galeri.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Galeri</a>
+      <a href="login.html" class="block text-center bg-[#004D7A] text-white font-sans font-semibold py-2.5 rounded-xl mt-2">Login</a>
+    </div>
+  </header>
+
+  <!-- 2. KONTEN UTAMA (LEBAR MAX-W-6XL AGAR RAMPING & PROPORSIONAL) -->
+  <main class="max-w-7xl w-full mx-auto px-6 sm:px-10 py-4 space-y-6 flex-1">
+    
+    <!-- Judul Halaman & Baris Pencarian + Dropdown Kondisi -->
+    <div class="space-y-4">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Inventaris</h1>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <!-- Input Cari Nama atau Kode -->
+        <div class="relative w-full sm:w-80">
+          <i data-lucide="search" class="w-4 h-4 text-[#004D7A]/60 absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input 
+            type="text" 
+            id="search-input" 
+            oninput="filterInventory()"
+            placeholder="Cari nama atau kode..." 
+            class="w-full bg-[#F6F1E3] text-[#004D7A] placeholder-[#6192B5] font-serif-masjid text-sm sm:text-base pl-10 pr-4 py-2.5 rounded-xl shadow-lg focus:outline-none focus:ring-2 focus:ring-amber-300"
+          >
+        </div>
+
+        <!-- Dropdown Semua Kondisi -->
+        <div class="bg-[#F6F1E3] rounded-xl px-4 py-2.5 shadow-lg">
+          <select id="condition-select" onchange="syncConditionFromSelect()" class="bg-transparent text-slate-900 font-serif-masjid text-sm sm:text-base font-medium focus:outline-none cursor-pointer pr-2">
+            <option value="semua" selected>Semua kondisi</option>
+            <option value="Baik">Baik</option>
+            <option value="Perbaikan">Perbaikan</option>
+            <option value="Rusak">Rusak</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. BARIS 3 KARTU RINGKASAN INVENTARIS -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
+      
+      <!-- Kartu 1: Jumlah Barang -->
+      <div class="bg-[#F6F1E3] rounded-2xl p-5 sm:p-6 text-center shadow-xl flex flex-col justify-center">
+        <p class="text-base sm:text-lg font-bold text-[#004D7A]">Jumlah Barang</p>
+        <p id="stat-total" class="text-3xl sm:text-4xl font-extrabold text-[#6192B5] mt-2">45</p>
+      </div>
+
+      <!-- Kartu 2: Perlu Perbaikan -->
+      <div class="bg-[#F6F1E3] rounded-2xl p-5 sm:p-6 text-center shadow-xl flex flex-col justify-center">
+        <p class="text-base sm:text-lg font-bold text-[#004D7A]">Perlu Perbaikan</p>
+        <p id="stat-perbaikan" class="text-3xl sm:text-4xl font-extrabold text-[#6192B5] mt-2">3</p>
+      </div>
+
+      <!-- Kartu 3: Rusak -->
+      <div class="bg-[#F6F1E3] rounded-2xl p-5 sm:p-6 text-center shadow-xl flex flex-col justify-center">
+        <p class="text-base sm:text-lg font-bold text-[#004D7A]">Rusak</p>
+        <p id="stat-rusak" class="text-3xl sm:text-4xl font-extrabold text-[#DC2626] mt-2">1</p>
+      </div>
+
+    </section>
+
+    <!-- 4. BARIS TOMBOL PIL FILTER KONDISI -->
+    <section class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
+      <button onclick="setConditionFilter('semua')" id="pill-semua" class="px-7 py-2.5 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#004D7A] text-white ring-2 ring-[#F6F1E3]">
+        Semua
+      </button>
+      <button onclick="setConditionFilter('Baik')" id="pill-Baik" class="px-7 py-2.5 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#F6F1E3] text-[#004D7A] hover:bg-white">
+        Baik
+      </button>
+      <button onclick="setConditionFilter('Perbaikan')" id="pill-Perbaikan" class="px-7 py-2.5 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#F5B763] text-[#004D7A] hover:brightness-105">
+        Perbaikan
+      </button>
+      <button onclick="setConditionFilter('Rusak')" id="pill-Rusak" class="px-7 py-2.5 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#FF4B4B] text-[#7A0000] hover:brightness-105">
+        Rusak
+      </button>
+    </section>
+
+    <!-- 5. GRID DAFTAR KARTU BARANG INVENTARIS (2 KOLOM) -->
+    <section id="inventory-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 pb-4">
+      <!-- Kartu barang akan dirender otomatis oleh JavaScript -->
+    </section>
+
+    <!-- Pesan Jika Pencarian Tidak Ditemukan -->
+    <div id="empty-state" class="hidden bg-[#F6F1E3] rounded-2xl p-8 text-center shadow-xl">
+      <p class="text-lg font-bold text-[#004D7A]">Barang tidak ditemukan</p>
+      <p class="text-sm text-slate-600 mt-1">Coba kata kunci lain atau pilih filter "semua" kondisi.</p>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center text-sky-100/70 text-xs sm:text-sm py-8">
+    &copy; 2026 MASJIDKU - Manajemen Sistem Informasi & Jadwal Masjid Terpadu
+  </footer>
+
+  <!-- JAVASCRIPT DATA & FILTER INVENTARIS -->
+  <script>
+    lucide.createIcons();
+
+    function toggleDropdown() {
+      document.getElementById('info-menu').classList.toggle('hidden');
+      document.getElementById('info-chevron').classList.toggle('rotate-180');
+    }
+
+    window.addEventListener('click', function(e) {
+      const btn = document.getElementById('info-btn');
+      const menu = document.getElementById('info-menu');
+      if (btn && !btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+        document.getElementById('info-chevron').classList.remove('rotate-180');
+      }
+    });
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // 1. Data Inventaris Masjid (Bisa langsung diganti endpoint API Backend nanti)
+    const inventoryData = [
+      { id: 1, kode: "INV-001", nama: "Karpet Sholat", tersedia: 10, total: 10, lokasi: "Gudang Belakang", kondisi: "Baik" },
+      { id: 2, kode: "INV-002", nama: "Pengeras Suara", tersedia: 3, total: 3, lokasi: "Gudang Belakang", kondisi: "Perbaikan" },
+      { id: 3, kode: "INV-003", nama: "Kipas Angin", tersedia: 1, total: 2, lokasi: "Gudang Belakang", kondisi: "Rusak" },
+      { id: 4, kode: "INV-004", nama: "Mukena", tersedia: 8, total: 15, lokasi: "Lemari Akhwat", kondisi: "Baik" },
+      { id: 5, kode: "INV-005", nama: "Al-Qur'an", tersedia: 12, total: 12, lokasi: "Rak Utama Masjid", kondisi: "Baik" },
+      { id: 6, kode: "INV-006", nama: "Mic Wireless Imam", tersedia: 2, total: 3, lokasi: "Lemari Sound System", kondisi: "Perbaikan" }
+    ];
+
+    let activeCondition = "semua";
+
+    // Hitung total ringkasan atas secara otomatis dari data
+    function updateSummaryStats() {
+      const totalUnit = inventoryData.reduce((sum, item) => sum + item.total, 0);
+      const countPerbaikan = inventoryData.filter(item => item.kondisi === "Perbaikan").length;
+      const countRusak = inventoryData.filter(item => item.kondisi === "Rusak").length;
+
+      document.getElementById('stat-total').textContent = totalUnit;
+      document.getElementById('stat-perbaikan').textContent = countPerbaikan;
+      document.getElementById('stat-rusak').textContent = countRusak;
+    }
+
+    // Styling badge kondisi di kanan atas tiap kartu
+    function getConditionBadge(kondisi) {
+      if (kondisi === "Baik") {
+        return `<span class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#FAF6EC] text-[#004D7A] shadow-sm border border-[#004D7A]/10">Baik</span>`;
+      }
+      if (kondisi === "Perbaikan") {
+        return `<span class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#F5B763] text-[#004D7A] shadow-sm">Perbaikan</span>`;
+      }
+      if (kondisi === "Rusak") {
+        return `<span class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#FF4B4B] text-[#7A0000] shadow-sm">Rusak</span>`;
+      }
+      return "";
+    }
+
+    // Render kartu inventaris sesuai filter pencarian & kondisi
+    function filterInventory() {
+      const keyword = document.getElementById('search-input').value.toLowerCase().trim();
+      const grid = document.getElementById('inventory-grid');
+      const emptyState = document.getElementById('empty-state');
+
+      const filtered = inventoryData.filter(item => {
+        const matchCondition = (activeCondition === "semua") || (item.kondisi === activeCondition);
+        const matchKeyword = item.nama.toLowerCase().includes(keyword) || item.kode.toLowerCase().includes(keyword) || item.lokasi.toLowerCase().includes(keyword);
+        return matchCondition && matchKeyword;
+      });
+
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "bg-[#F6F1E3] rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition";
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-4">
+              <!-- Nomor Urut Bulat Putih -->
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white flex items-center justify-center shadow-sm shrink-0">
+                <span class="text-xl sm:text-2xl font-extrabold text-[#6192B5]">${item.id}</span>
+              </div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-[#004D7A] leading-snug">${item.nama}</h3>
+                <span class="text-xs font-medium text-slate-500">${item.kode}</span>
+              </div>
+            </div>
+
+            <!-- Badge Status Kondisi -->
+            ${getConditionBadge(item.kondisi)}
+          </div>
+
+          <!-- Info Ketersediaan & Lokasi -->
+          <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-bold text-[#004D7A] pt-1 pl-1">
+            <span>Tersedia ${item.tersedia} dari ${item.total}</span>
+            <span class="text-[#004D7A]">•</span>
+            <span>${item.lokasi}</span>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    // Sinkronisasi Tombol Pil Kondisi & Dropdown
+    function setConditionFilter(condition) {
+      activeCondition = condition;
+      document.getElementById('condition-select').value = condition;
+
+      const pills = ["semua", "Baik", "Perbaikan", "Rusak"];
+      pills.forEach(p => {
+        const el = document.getElementById(`pill-${p}`);
+        if (p === condition) {
+          el.classList.add('ring-4', 'ring-white', 'scale-[1.03]');
+        } else {
+          el.classList.remove('ring-4', 'ring-white', 'scale-[1.03]');
+        }
+      });
+
+      filterInventory();
+    }
+
+    function syncConditionFromSelect() {
+      const selected = document.getElementById('condition-select').value;
+      setConditionFilter(selected);
+    }
+
+    // Jalankan pertama kali
+    updateSummaryStats();
+    setConditionFilter('semua');
+  </script>
+</body>
+</html>

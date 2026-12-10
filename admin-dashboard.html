@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - MASJIDKU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .font-serif-masjid {
+      font-family: 'Lora', serif;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF5E6] min-h-screen flex text-slate-800">
+
+  <!-- 1. SIDEBAR KIRI (BIRU TUA MASJIDKU) -->
+  <aside class="w-64 lg:w-72 bg-[#004D7A] text-white flex flex-col justify-between shrink-0 min-h-screen sticky top-0 select-none shadow-2xl z-30">
+    
+    <div>
+      <!-- Logo Atas -->
+      <div class="px-6 py-7 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl border border-white/25 flex items-center justify-center bg-[#00436B] shrink-0">
+          <i data-lucide="lamp-ceiling" class="w-6 h-6 text-[#F6F1E3]"></i>
+        </div>
+        <span class="font-serif-masjid text-2xl lg:text-[26px] font-bold tracking-wider text-white">MASJIDKU</span>
+      </div>
+
+      <!-- Menu Navigasi Sidebar (Tab Aktif Putih Menempel ke Kanan Sesuai Desain) -->
+      <nav class="mt-4 space-y-2 pl-3 font-serif-masjid text-lg">
+        <button onclick="switchAdminTab('dashboard')" id="nav-dashboard" class="admin-nav-btn w-full text-left px-6 py-3 rounded-l-full font-bold transition bg-[#FAF5E6] text-[#004D7A] shadow-md">
+          Dashboard
+        </button>
+        <button onclick="switchAdminTab('jadwal')" id="nav-jadwal" class="admin-nav-btn w-full text-left px-6 py-3 rounded-l-full font-bold transition text-white hover:bg-white/10">
+          Jadwal
+        </button>
+        <button onclick="switchAdminTab('transaksi')" id="nav-transaksi" class="admin-nav-btn w-full text-left px-6 py-3 rounded-l-full font-bold transition text-white hover:bg-white/10">
+          Transaksi
+        </button>
+        <button onclick="switchAdminTab('edukasi')" id="nav-edukasi" class="admin-nav-btn w-full text-left px-6 py-3 rounded-l-full font-bold transition text-white hover:bg-white/10">
+          Edukasi
+        </button>
+        <button onclick="switchAdminTab('inventaris')" id="nav-inventaris" class="admin-nav-btn w-full text-left px-6 py-3 rounded-l-full font-bold transition text-white hover:bg-white/10">
+          Inventaris
+        </button>
+        <button onclick="switchAdminTab('dokumentasi')" id="nav-dokumentasi" class="admin-nav-btn w-full text-left px-6 py-3 rounded-l-full font-bold transition text-white hover:bg-white/10">
+          Dokumentasi
+        </button>
+      </nav>
+    </div>
+
+    <!-- Tombol Log Out Bawah -->
+    <div class="border-t border-white/25 py-5 px-6 text-center">
+      <a href="index.html" class="font-serif-masjid text-base font-bold text-white hover:text-amber-300 transition inline-flex items-center gap-2">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+        <span>Log out</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- 2. AREA KONTEN KANAN -->
+  <main class="flex-1 p-6 sm:p-9 lg:p-10 max-w-[1280px] mx-auto overflow-x-hidden">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: DASHBOARD UTAMA                                   -->
+    <!-- ========================================================= -->
+    <section id="view-dashboard" class="admin-view space-y-6">
+      
+      <!-- Header Sapaan -->
+      <div>
+        <h1 class="font-serif-masjid text-2xl sm:text-3xl font-bold text-[#004D7A]">
+          Assalamualaikum, Pengurus DKM
+        </h1>
+        <p class="font-serif-masjid text-xs sm:text-sm font-bold text-slate-800 mt-1.5 flex items-center gap-2">
+          <span>Kamis, 10 Desember 2026</span>
+          <span>•</span>
+          <span>Ringkasan hari ini</span>
+        </p>
+      </div>
+
+      <!-- Baris 5 Tombol Fast Track -->
+      <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+        <button onclick="switchAdminTab('transaksi')" class="px-5 py-2 rounded-xl bg-[#486284] text-white font-serif-masjid text-xs sm:text-sm font-bold shadow hover:bg-[#004D7A] transition flex items-center gap-2">
+          <span>•</span> Catat Transaksi
+        </button>
+        <button onclick="switchAdminTab('jadwal')" class="px-5 py-2 rounded-xl bg-transparent border border-[#004D7A] text-[#004D7A] font-serif-masjid text-xs sm:text-sm font-bold hover:bg-[#004D7A] hover:text-white transition flex items-center gap-2">
+          <span>•</span> Jadwal
+        </button>
+        <button onclick="switchAdminTab('inventaris')" class="px-5 py-2 rounded-xl bg-transparent border border-slate-700 text-slate-900 font-serif-masjid text-xs sm:text-sm font-bold hover:bg-[#004D7A] hover:text-white transition flex items-center gap-2">
+          <span>•</span> Inventaris
+        </button>
+        <button onclick="switchAdminTab('edukasi')" class="px-5 py-2 rounded-xl bg-transparent border border-slate-700 text-slate-900 font-serif-masjid text-xs sm:text-sm font-bold hover:bg-[#004D7A] hover:text-white transition flex items-center gap-2">
+          <span>•</span> Tulis Artikel
+        </button>
+        <button onclick="switchAdminTab('dokumentasi')" class="px-5 py-2 rounded-xl bg-transparent border border-slate-700 text-slate-900 font-serif-masjid text-xs sm:text-sm font-bold hover:bg-[#004D7A] hover:text-white transition flex items-center gap-2">
+          <span>•</span> Unggah Foto
+        </button>
+      </div>
+
+      <!-- Baris Kartu Ringkasan Kas (Total Kas + Pemasukan & Pengeluaran) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Kartu Kiri: Total Kas Masjid -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/60 flex flex-col justify-between">
+          <div class="border-b border-[#FAF5E6] pb-2.5">
+            <h2 class="font-serif-masjid text-sm sm:text-base font-bold text-slate-500">Total Kas Masjid</h2>
+          </div>
+          <div class="py-4 text-center">
+            <p class="font-serif-masjid text-3xl sm:text-4xl font-bold text-slate-600 tracking-tight">
+              Rp 30.000.000
+            </p>
+          </div>
+        </div>
+
+        <!-- Kartu Kanan: Pemasukan & Pengeluaran Bulan Ini -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/60 grid grid-cols-2 gap-6">
+          <!-- Pemasukan -->
+          <div>
+            <div class="border-b border-[#FAF5E6] pb-2.5">
+              <h2 class="font-serif-masjid text-sm sm:text-base font-bold text-slate-500">Pemasukan</h2>
+            </div>
+            <p class="font-serif-masjid text-xl sm:text-2xl font-bold text-[#004D7A] mt-3">
+              Rp 18.000.000
+            </p>
+            <p class="font-serif-masjid text-xs text-slate-500 mt-1">Desember 2026</p>
+          </div>
+
+          <!-- Pengeluaran -->
+          <div>
+            <div class="border-b border-[#FAF5E6] pb-2.5">
+              <h2 class="font-serif-masjid text-sm sm:text-base font-bold text-slate-500">Pengeluaran</h2>
+            </div>
+            <p class="font-serif-masjid text-xl sm:text-2xl font-bold text-[#CC0000] mt-3">
+              Rp 1.000.000
+            </p>
+            <p class="font-serif-masjid text-xs text-slate-500 mt-1">Desember 2026</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Baris Bawah: Grafik Pemasukan vs Pengeluaran + Kartu Jadwal Sholat -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Grafik Garis (Kiri - 7 Kolom) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/60 flex flex-col justify-between">
+          <div class="flex items-center justify-center gap-6 mb-4 text-sm sm:text-base font-medium text-slate-800">
+            <span class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#3B76F6] inline-block"></span> Pemasukan
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#A78BFA] inline-block"></span> Pengeluaran
+            </span>
+          </div>
+          <div class="relative w-full h-[230px]">
+            <canvas id="adminTrendChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Jadwal Sholat Hari Ini (Kanan - 5 Kolom) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/60 flex flex-col justify-between">
+          <div class="border-b border-[#FAF5E6] pb-2.5 mb-2">
+            <h2 class="font-serif-masjid text-sm sm:text-base font-bold text-slate-500">Jadwal Sholat</h2>
+          </div>
+          <div class="divide-y divide-[#FAF5E6] font-serif-masjid text-sm sm:text-base">
+            <div class="py-2.5 flex justify-between items-center">
+              <span class="font-bold text-slate-500">Subuh</span>
+              <span class="text-slate-600">03:58</span>
+            </div>
+            <div class="py-2.5 flex justify-between items-center">
+              <span class="font-bold text-slate-500">Dzuhur</span>
+              <span class="text-slate-600">11:35</span>
+            </div>
+            <div class="py-2.5 flex justify-between items-center">
+              <span class="font-bold text-slate-500">Ashar</span>
+              <span class="font-bold text-slate-600">14:59</span>
+            </div>
+            <div class="py-2.5 flex justify-between items-center">
+              <span class="font-bold text-slate-500">Magrib</span>
+              <span class="font-bold text-slate-600">17:49</span>
+            </div>
+            <div class="py-2.5 flex justify-between items-center">
+              <span class="font-bold text-slate-500">Isya</span>
+              <span class="font-bold text-slate-600">19:04</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: ATUR JADWAL (MARBOT & SHOLAT)                     -->
+    <!-- ========================================================= -->
+    <section id="view-jadwal" class="admin-view hidden space-y-6">
+      
+      <!-- Header & Tombol Simpan Jadwal di Kanan -->
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 id="jadwal-page-title" class="font-serif-masjid text-2xl sm:text-3xl font-bold text-[#004D7A]">
+            Atur Jadwal Marbot
+          </h1>
+          <p class="font-serif-masjid text-xs sm:text-sm font-bold text-slate-800 mt-1.5 flex items-center gap-2">
+            <span>Kamis, 10 Desember 2026</span>
+            <span>•</span>
+            <span>Ringkasan hari ini</span>
+          </p>
+        </div>
+
+        <button onclick="showToast('Perubahan jadwal berhasil disimpan & dipublikasikan!')" class="bg-[#486284] hover:bg-[#004D7A] text-white font-serif-masjid text-xs sm:text-sm font-bold px-7 py-2.5 rounded-xl shadow transition">
+          Simpan Jadwal
+        </button>
+      </div>
+
+      <!-- 2 Tombol Pil Sub-Tab: marbot & sholat + Tombol Bulan, Tahun -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <button onclick="switchJadwalSubTab('marbot')" id="subtab-marbot" class="px-7 py-2 rounded-xl bg-[#486284] text-white font-serif-masjid text-xs sm:text-sm font-bold shadow transition flex items-center gap-2">
+            <span>•</span> marbot
+          </button>
+          <button onclick="switchJadwalSubTab('sholat')" id="subtab-sholat" class="px-7 py-2 rounded-xl bg-transparent border border-[#004D7A] text-[#004D7A] font-serif-masjid text-xs sm:text-sm font-bold hover:bg-[#004D7A] hover:text-white transition flex items-center gap-2">
+            <span>•</span> sholat
+          </button>
+        </div>
+
+        <!-- Dropdown Bulan, Tahun (Muncul saat sub-tab sholat aktif) -->
+        <div id="sholat-month-picker" class="hidden">
+          <select id="select-bulan-tahun" onchange="fetchAdminPrayerTable()" class="bg-[#486284] hover:bg-[#004D7A] text-white font-serif-masjid text-xs sm:text-sm font-bold px-6 py-2.5 rounded-xl shadow cursor-pointer focus:outline-none">
+            <option value="12-2026" selected>Desember, 2026</option>
+            <option value="1-2027">Januari, 2027</option>
+            <option value="2-2027">Februari, 2027</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- KONTEN SUB-TAB 1: KELOLA JADWAL MARBOT -->
+      <div id="panel-jadwal-marbot" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start relative">
+        
+        <!-- Tabel Jadwal Marbot (Kiri - 8 Kolom) -->
+        <div class="lg:col-span-8 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/60 overflow-x-auto relative">
+          <table class="w-full text-center font-serif-masjid text-sm sm:text-base border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-3 px-3 text-left font-bold">Hari</th>
+                <th class="py-3 px-3 font-bold">Subuh</th>
+                <th class="py-3 px-3 font-bold">Siang</th>
+                <th class="py-3 px-3 font-bold">Malam</th>
+              </tr>
+            </thead>
+            <tbody id="marbot-admin-tbody" class="divide-y divide-slate-200">
+              <!-- Baris jadwal dirender otomatis oleh JavaScript -->
+            </tbody>
+          </table>
+
+          <!-- Legenda Status Bawah -->
+          <div class="flex flex-wrap items-center gap-8 mt-6 pt-2 text-xs font-serif-masjid">
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full bg-[#CBD5E1] inline-block"></span>
+              <span class="text-slate-600 font-bold leading-tight">Sedang<br>bertugas</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full bg-[#F5B7B7] inline-block"></span>
+              <span class="text-[#CC0000] font-bold">perlu diisi</span>
+            </div>
+          </div>
+
+          <!-- Popover Cepat Saat Klik Kotak "Kosong +" -->
+          <div id="quick-fill-popover" class="hidden fixed sm:absolute z-40 right-6 top-1/2 -translate-y-1/2 bg-white rounded-2xl p-4 shadow-2xl border border-slate-200 w-52 text-center space-y-3">
+            <p id="popover-label" class="font-serif-masjid text-sm font-bold text-[#004D7A]">Rabu - Malam</p>
+            <input type="text" id="popover-input" placeholder="Masukan Nama" class="w-full bg-[#FAF5E6] text-slate-800 placeholder-slate-400 font-serif-masjid text-xs px-3 py-2 rounded-lg text-center focus:outline-none focus:ring-2 focus:ring-[#004D7A]">
+            <div class="flex justify-center gap-2">
+              <button onclick="saveQuickPopover()" class="bg-[#64748B] hover:bg-[#004D7A] text-white font-sans text-xs font-semibold px-4 py-1 rounded-full transition">
+                Simpan
+              </button>
+              <button onclick="closeQuickPopover()" class="text-slate-400 hover:text-slate-600 text-xs px-2 py-1">
+                Batal
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Ubah Jadwal (Kanan - 4 Kolom) -->
+        <div class="lg:col-span-4 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/60 flex flex-col justify-between space-y-5">
+          <h2 class="font-serif-masjid text-xl font-bold text-[#004D7A]">Ubah Jadwal</h2>
+
+          <div class="space-y-4 font-serif-masjid">
+            <div>
+              <label class="block text-xs font-bold text-[#004D7A] mb-1.5">Hari</label>
+              <select id="edit-hari" class="w-full bg-[#FAF5E6] text-slate-700 text-xs sm:text-sm px-4 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A]">
+                <option value="Senin">Senin</option>
+                <option value="Selasa">Selasa</option>
+                <option value="Rabu">Rabu</option>
+                <option value="Kamis">Kamis</option>
+                <option value="Jumat">Jumat</option>
+                <option value="Sabtu">Sabtu</option>
+                <option value="Minggu">Minggu</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-[#004D7A] mb-1.5">Shift</label>
+              <select id="edit-shift" class="w-full bg-[#FAF5E6] text-slate-700 text-xs sm:text-sm px-4 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A]">
+                <option value="subuh">Subuh</option>
+                <option value="siang">Siang</option>
+                <option value="malam">Malam</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-[#004D7A] mb-1.5">Nama</label>
+              <input type="text" id="edit-nama" placeholder="Masukan Nama Petugas" class="w-full bg-[#FAF5E6] text-slate-800 placeholder-slate-400 text-xs sm:text-sm px-4 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A]">
+            </div>
+          </div>
+
+          <div class="pt-4 flex justify-center">
+            <button onclick="applySideFormSchedule()" class="bg-[#64748B] hover:bg-[#004D7A] text-white font-sans text-xs font-semibold px-7 py-2 rounded-full shadow transition">
+              Simpan
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- KONTEN SUB-TAB 2: KELOLA JADWAL SHOLAT (SESUAI DESAIN BARU) -->
+      <div id="panel-jadwal-sholat" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Tabel Jadwal Sholat 7 Hari (Kiri - 8 Kolom) -->
+        <div class="lg:col-span-8 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/60 overflow-x-auto">
+          <table class="w-full text-center font-serif-masjid text-sm sm:text-base border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-3 px-3 text-left font-bold">Tanggal</th>
+                <th class="py-3 px-2 font-bold">Subuh</th>
+                <th class="py-3 px-2 font-bold">Dzuhur</th>
+                <th class="py-3 px-2 font-bold">Ashar</th>
+                <th class="py-3 px-2 font-bold">Magrib</th>
+                <th class="py-3 px-2 font-bold">Isya</th>
+              </tr>
+            </thead>
+            <tbody id="sholat-admin-tbody" class="divide-y divide-slate-200 text-slate-700">
+              <!-- Baris jadwal sholat 7 hari dirender otomatis -->
+            </tbody>
+          </table>
+          <p class="font-serif-masjid text-[11px] text-slate-400 mt-4">
+            *Klik jam pada tabel jika ingin melakukan koreksi manual waktu sholat/iqamah.
+          </p>
+        </div>
+
+        <!-- Kartu Perhitungan (Kanan - 4 Kolom) -->
+        <div class="lg:col-span-4 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/60 flex flex-col justify-between space-y-5">
+          <h2 class="font-serif-masjid text-xl font-bold text-[#004D7A]">Perhitungan</h2>
+
+          <div class="space-y-4 font-serif-masjid">
+            <div>
+              <label class="block text-xs font-bold text-[#004D7A] mb-1.5">Lokasi Masjid</label>
+              <input type="text" id="sholat-city-input" value="Bandung" placeholder="Masukan kota atau Kabupaten" class="w-full bg-[#FAF5E6] text-slate-800 placeholder-slate-400 text-xs sm:text-sm px-4 py-2.5 rounded-xl text-center focus:outline-none focus:ring-2 focus:ring-[#004D7A]">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-[#004D7A] mb-1.5">Metode</label>
+              <select id="sholat-method-select" class="w-full bg-[#FAF5E6] text-slate-700 text-xs sm:text-sm px-4 py-2.5 rounded-xl text-center focus:outline-none focus:ring-2 focus:ring-[#004D7A]">
+                <option value="20" selected>Kemenag RI</option>
+                <option value="3">Muslim World League (MWL)</option>
+                <option value="2">ISNA</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-[#004D7A] mb-1.5">Pengingat Sebelum Adzan</label>
+              <select id="sholat-reminder-select" class="w-full bg-[#FAF5E6] text-slate-700 text-xs sm:text-sm px-4 py-2.5 rounded-xl text-center focus:outline-none focus:ring-2 focus:ring-[#004D7A]">
+                <option value="5">5 menit</option>
+                <option value="10" selected>10 menit</option>
+                <option value="15">15 menit</option>
+                <option value="20">20 menit</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-4 flex justify-center">
+            <button onclick="fetchAdminPrayerTable(true)" class="bg-[#64748B] hover:bg-[#004D7A] text-white font-sans text-xs font-semibold px-7 py-2 rounded-full shadow transition">
+              Simpan
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PLACEHOLDER TAB LAINNYA (SIAP DIISI SCREENSHOT BERIKUTNYA)-->
+    <!-- ========================================================= -->
+    <section id="view-transaksi" class="admin-view hidden bg-white rounded-2xl p-8 shadow-sm text-center">
+      <h2 class="font-serif-masjid text-2xl font-bold text-[#004D7A]">Kelola Transaksi Keuangan</h2>
+      <p class="text-sm text-slate-500 mt-1">Panel siap diisi dengan desain halaman Transaksi.</p>
+    </section>
+
+    <section id="view-edukasi" class="admin-view hidden bg-white rounded-2xl p-8 shadow-sm text-center">
+      <h2 class="font-serif-masjid text-2xl font-bold text-[#004D7A]">Kelola Artikel Edukasi</h2>
+      <p class="text-sm text-slate-500 mt-1">Panel siap diisi dengan desain halaman Edukasi.</p>
+    </section>
+
+    <section id="view-inventaris" class="admin-view hidden bg-white rounded-2xl p-8 shadow-sm text-center">
+      <h2 class="font-serif-masjid text-2xl font-bold text-[#004D7A]">Kelola Inventaris Masjid</h2>
+      <p class="text-sm text-slate-500 mt-1">Panel siap diisi dengan desain halaman Inventaris.</p>
+    </section>
+
+    <section id="view-dokumentasi" class="admin-view hidden bg-white rounded-2xl p-8 shadow-sm text-center">
+      <h2 class="font-serif-masjid text-2xl font-bold text-[#004D7A]">Kelola Dokumentasi Galeri</h2>
+      <p class="text-sm text-slate-500 mt-1">Panel siap diisi dengan desain halaman Dokumentasi.</p>
+    </section>
+
+  </main>
+
+  <!-- NOTIFIKASI TOAST SINGKAT -->
+  <div id="admin-toast" class="hidden fixed bottom-6 right-6 z-50 bg-[#004D7A] text-white font-serif-masjid text-sm px-6 py-3.5 rounded-2xl shadow-2xl border border-white/20">
+    Berhasil disimpan!
+  </div>
+
+  <!-- JAVASCRIPT ADMIN PANEL -->
+  <script>
+    lucide.createIcons();
+
+    // 1. Navigasi Tab Sidebar Admin
+    function switchAdminTab(tabName) {
+      // Sembunyikan semua view
+      document.querySelectorAll('.admin-view').forEach(el => el.classList.add('hidden'));
+      // Tampilkan view yang dipilih
+      const targetView = document.getElementById(`view-${tabName}`);
+      if (targetView) targetView.classList.remove('hidden');
+
+      // Update style tombol sidebar
+      document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+        btn.className = "admin-nav-btn w-full text-left px-6 py-3 rounded-l-full font-bold transition text-white hover:bg-white/10";
+      });
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      if (activeBtn) {
+        activeBtn.className = "admin-nav-btn w-full text-left px-6 py-3 rounded-l-full font-bold transition bg-[#FAF5E6] text-[#004D7A] shadow-md";
+      }
+    }
+
+    // 2. Grafik Garis di Dashboard Utama
+    const ctxAdminTrend = document.getElementById('adminTrendChart').getContext('2d');
+    new Chart(ctxAdminTrend, {
+      type: 'line',
+      data: {
+        labels: ['Kamis', 'Jumat', 'Sabtu', 'Minggu', 'Senin', 'Selasa', 'Rabu'],
+        datasets: [
+          {
+            label: 'Pemasukan',
+            data: [100, 350, 50, 180, 50, 100, 40],
+            borderColor: '#3B76F6',
+            backgroundColor: '#3B76F6',
+            borderWidth: 4,
+            tension: 0.45,
+            pointRadius: 0,
+            pointHoverRadius: 5
+          },
+          {
+            label: 'Pengeluaran',
+            data: [50, 10, 20, 20, 20, 55, 10],
+            borderColor: '#A78BFA',
+            backgroundColor: '#A78BFA',
+            borderWidth: 4,
+            tension: 0.45,
+            pointRadius: 0,
+            pointHoverRadius: 5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: {
+            min: 0,
+            max: 350,
+            ticks: {
+              stepSize: 100,
+              font: { family: 'Lora', size: 14 }
+            },
+            grid: { color: 'rgba(0,0,0,0.1)' }
+          },
+          x: {
+            ticks: { font: { family: 'Lora', size: 13 } },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+
+    // 3. Data & Logika Kelola Jadwal Marbot
+    const marbotSchedule = [
+      { hari: "Senin",  subuh: "Ustadz Ahmad", siang: "Kang Ridwan", malam: "Pak Hasan",   activeShift: "subuh" },
+      { hari: "Selasa", subuh: "Kang Yusuf",   siang: "Pak Dedi",    malam: "Ustadz Budi", activeShift: null },
+      { hari: "Rabu",   subuh: "Pak Hasan",    siang: "Kang Ridwan", malam: "",            activeShift: null },
+      { hari: "Kamis",  subuh: "Ustadz Ahmad", siang: "Pak Dedi",    malam: "Kang Yusuf",  activeShift: null },
+      { hari: "Jumat",  subuh: "",             siang: "Ustadz Budi", malam: "Pak Hasan",   activeShift: null },
+      { hari: "Sabtu",  subuh: "Kang Yusuf",   siang: "",            malam: "Kang Ridwan", activeShift: null },
+      { hari: "Minggu", subuh: "Pak Dedi",     siang: "Ustadz Ahmad",malam: "Ustadz Budi", activeShift: null }
+    ];
+
+    let activePopoverTarget = { rowIndex: null, shift: null };
+
+    function renderMarbotAdminTable() {
+      const tbody = document.getElementById('marbot-admin-tbody');
+      tbody.innerHTML = "";
+
+      marbotSchedule.forEach((row, index) => {
+        const tr = document.createElement('tr');
+
+        const renderCell = (shiftKey) => {
+          const nama = row[shiftKey];
+          const isActiveDuty = row.activeShift === shiftKey;
+
+          if (!nama) {
+            return `
+              <td class="py-2.5 px-2">
+                <button onclick="openQuickPopover(${index}, '${shiftKey}')" class="bg-[#F5B7B7] hover:bg-[#f29d9d] text-[#CC0000] font-bold text-xs sm:text-sm px-4 py-1.5 rounded-xl transition inline-flex items-center gap-1">
+                  <span>Kosong</span> <span>+</span>
+                </button>
+              </td>
+            `;
+          }
+
+          if (isActiveDuty) {
+            return `
+              <td class="py-2.5 px-2">
+                <button onclick="fillFormFromCell('${row.hari}', '${shiftKey}', '${nama}')" class="bg-[#CBD5E1] text-[#004D7A] font-bold text-xs sm:text-sm px-4 py-1.5 rounded-xl">
+                  ${nama}
+                </button>
+              </td>
+            `;
+          }
+
+          return `
+            <td class="py-2.5 px-2">
+              <button onclick="fillFormFromCell('${row.hari}', '${shiftKey}', '${nama}')" class="text-[#004D7A] hover:underline font-bold text-xs sm:text-sm px-2 py-1">
+                ${nama}
+              </button>
+            </td>
+          `;
+        };
+
+        tr.innerHTML = `
+          <td class="py-3 px-3 text-left font-bold text-slate-500">${row.hari}</td>
+          ${renderCell('subuh')}
+          ${renderCell('siang')}
+          ${renderCell('malam')}
+        `;
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Popover cepat saat klik "Kosong +"
+    function openQuickPopover(rowIndex, shiftKey) {
+      activePopoverTarget = { rowIndex, shift: shiftKey };
+      const hari = marbotSchedule[rowIndex].hari;
+      const shiftLabel = shiftKey.charAt(0).toUpperCase() + shiftKey.slice(1);
+
+      document.getElementById('popover-label').textContent = `${hari} - ${shiftLabel}`;
+      document.getElementById('popover-input').value = "";
+      document.getElementById('quick-fill-popover').classList.remove('hidden');
+      document.getElementById('popover-input').focus();
+    }
+
+    function closeQuickPopover() {
+      document.getElementById('quick-fill-popover').classList.add('hidden');
+    }
+
+    function saveQuickPopover() {
+      const namaBaru = document.getElementById('popover-input').value.trim();
+      if (!namaBaru) return;
+
+      const { rowIndex, shift } = activePopoverTarget;
+      marbotSchedule[rowIndex][shift] = namaBaru;
+      closeQuickPopover();
+      renderMarbotAdminTable();
+      showToast(`Petugas ${namaBaru} ditambahkan ke jadwal!`);
+    }
+
+    // Isi otomatis form kanan saat klik nama di tabel
+    function fillFormFromCell(hari, shift, nama) {
+      document.getElementById('edit-hari').value = hari;
+      document.getElementById('edit-shift').value = shift;
+      document.getElementById('edit-nama').value = nama;
+    }
+
+    // Simpan perubahan dari form kanan "Ubah Jadwal"
+    function applySideFormSchedule() {
+      const hari = document.getElementById('edit-hari').value;
+      const shift = document.getElementById('edit-shift').value;
+      const nama = document.getElementById('edit-nama').value.trim();
+
+      const row = marbotSchedule.find(r => r.hari === hari);
+      if (row) {
+        row[shift] = nama;
+        renderMarbotAdminTable();
+        showToast(`Jadwal ${hari} (${shift}) berhasil diperbarui!`);
+      }
+    }
+
+    // Sub-tab Marbot vs Sholat
+    function switchJadwalSubTab(sub) {
+      const btnMarbot = document.getElementById('subtab-marbot');
+      const btnSholat = document.getElementById('subtab-sholat');
+      const panelMarbot = document.getElementById('panel-jadwal-marbot');
+      const panelSholat = document.getElementById('panel-jadwal-sholat');
+      const monthPicker = document.getElementById('sholat-month-picker');
+      const title = document.getElementById('jadwal-page-title');
+
+      if (sub === 'marbot') {
+        btnMarbot.className = "px-7 py-2 rounded-xl bg-[#486284] text-white font-serif-masjid text-xs sm:text-sm font-bold shadow transition flex items-center gap-2";
+        btnSholat.className = "px-7 py-2 rounded-xl bg-transparent border border-[#004D7A] text-[#004D7A] font-serif-masjid text-xs sm:text-sm font-bold hover:bg-[#004D7A] hover:text-white transition flex items-center gap-2";
+        panelMarbot.classList.remove('hidden');
+        panelSholat.classList.add('hidden');
+        monthPicker.classList.add('hidden');
+        title.textContent = "Atur Jadwal Marbot";
+      } else {
+        btnSholat.className = "px-7 py-2 rounded-xl bg-[#486284] text-white font-serif-masjid text-xs sm:text-sm font-bold shadow transition flex items-center gap-2";
+        btnMarbot.className = "px-7 py-2 rounded-xl bg-transparent border border-[#004D7A] text-[#004D7A] font-serif-masjid text-xs sm:text-sm font-bold hover:bg-[#004D7A] hover:text-white transition flex items-center gap-2";
+        panelSholat.classList.remove('hidden');
+        panelMarbot.classList.add('hidden');
+        monthPicker.classList.remove('hidden');
+        title.textContent = "Atur Jadwal Sholat";
+        fetchAdminPrayerTable(false);
+      }
+    }
+
+    // Ambil & Render Tabel Jadwal Sholat 7 Hari (Aladhan API + Fallback)
+    async function fetchAdminPrayerTable(showNotif = false) {
+      const city = document.getElementById('sholat-city-input').value.trim() || "Bandung";
+      const method = document.getElementById('sholat-method-select').value;
+      const reminder = document.getElementById('sholat-reminder-select').value;
+      const [month, year] = document.getElementById('select-bulan-tahun').value.split('-');
+      const tbody = document.getElementById('sholat-admin-tbody');
+
+      const dayNamesIndo = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+      const monthNamesShort = ["", "Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+
+      try {
+        const res = await fetch(`https://api.aladhan.com/v1/calendarByCity/${year}/${month}?city=${encodeURIComponent(city)}&country=Indonesia&method=${method}`);
+        const json = await res.json();
+
+        if (json.code === 200 && json.data) {
+          // Ambil 7 hari (tanggal 7 - 13 sesuai desain)
+          const weekSlice = json.data.slice(6, 13);
+          tbody.innerHTML = "";
+
+          weekSlice.forEach(item => {
+            const parts = item.date.gregorian.date.split('-'); // DD-MM-YYYY
+            const dObj = new Date(parts[2], parts[1] - 1, parts[0]);
+            const labelTanggal = `${dayNamesIndo[dObj.getDay()]}, ${parseInt(parts[0])} ${monthNamesShort[parseInt(parts[1])]}`;
+            const t = item.timings;
+            const clean = (str) => str.split(' ')[0];
+
+            const isToday = parseInt(parts[0]) === 10 && parseInt(parts[1]) === 12;
+
+            const tr = document.createElement('tr');
+            tr.className = isToday ? "bg-[#FAF5E6]/70 font-bold" : "hover:bg-slate-50";
+            tr.innerHTML = `
+              <td class="py-3.5 px-3 text-left font-bold text-slate-500">${labelTanggal}</td>
+              <td class="py-3.5 px-2 text-[#004D7A]" contenteditable="true">${clean(t.Fajr)}</td>
+              <td class="py-3.5 px-2 text-[#004D7A]" contenteditable="true">${clean(t.Dhuhr)}</td>
+              <td class="py-3.5 px-2 text-[#004D7A]" contenteditable="true">${clean(t.Asr)}</td>
+              <td class="py-3.5 px-2 text-[#004D7A]" contenteditable="true">${clean(t.Maghrib)}</td>
+              <td class="py-3.5 px-2 text-[#004D7A]" contenteditable="true">${clean(t.Isha)}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+
+          if (showNotif) {
+            showToast(`Jadwal sholat ${city} diperbarui (Pengingat ${reminder} menit sebelum adzan)!`);
+          }
+          return;
+        }
+      } catch (e) {
+        // Fallback jika offline
+      }
+
+      // Data fallback jika tidak ada koneksi internet
+      const fallbackRows = [
+        { tgl: "Sen, 7 Des",  s: "03:58", d: "11:35", a: "14:59", m: "17:49", i: "19:04" },
+        { tgl: "Sel, 8 Des",  s: "03:58", d: "11:35", a: "15:00", m: "17:50", i: "19:05" },
+        { tgl: "Rab, 9 Des",  s: "03:59", d: "11:36", a: "15:00", m: "17:50", i: "19:05" },
+        { tgl: "Kam, 10 Des", s: "03:59", d: "11:36", a: "15:01", m: "17:51", i: "19:06" },
+        { tgl: "Jum, 11 Des", s: "04:00", d: "11:37", a: "15:01", m: "17:51", i: "19:06" },
+        { tgl: "Sab, 12 Des", s: "04:00", d: "11:37", a: "15:02", m: "17:52", i: "19:07" },
+        { tgl: "Min, 13 Des", s: "04:01", d: "11:38", a: "15:02", m: "17:52", i: "19:07" }
+      ];
+
+      tbody.innerHTML = fallbackRows.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3.5 px-3 text-left font-bold text-slate-500">${r.tgl}</td>
+          <td class="py-3.5 px-2 text-[#004D7A]" contenteditable="true">${r.s}</td>
+          <td class="py-3.5 px-2 text-[#004D7A]" contenteditable="true">${r.d}</td>
+          <td class="py-3.5 px-2 text-[#004D7A]" contenteditable="true">${r.a}</td>
+          <td class="py-3.5 px-2 text-[#004D7A]" contenteditable="true">${r.m}</td>
+          <td class="py-3.5 px-2 text-[#004D7A]" contenteditable="true">${r.i}</td>
+        </tr>
+      `).join('');
+
+      if (showNotif) {
+        showToast(`Pengaturan lokasi ${city} & pengingat ${reminder} menit tersimpan!`);
+      }
+    }
+
+    // Notifikasi Toast
+    function showToast(msg) {
+      const toast = document.getElementById('admin-toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    // Render awal tabel jadwal marbot
+    renderMarbotAdminTable();
+  </script>
+</body>
+</html>

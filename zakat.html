@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Zakat Fitrah - MASJIDKU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .font-serif-masjid {
+      font-family: 'Lora', serif;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#004D7A] min-h-screen flex flex-col text-slate-800">
+
+  <!-- 1. NAVBAR (KONSISTEN DENGAN SELURUH HALAMAN) -->
+  <header class="sticky top-0 z-50 bg-[#004D7A]/95 backdrop-blur-sm">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 py-5 flex items-center justify-between gap-4">
+      
+      <!-- Logo Kiri -->
+      <a href="index.html" class="flex items-center gap-3.5 group shrink-0">
+        <div class="w-14 h-14 rounded-2xl border border-white/25 flex items-center justify-center bg-[#00436B] group-hover:border-white/50 transition shadow-inner">
+          <i data-lucide="lamp-ceiling" class="w-7 h-7 text-[#F6F1E3]"></i>
+        </div>
+        <div>
+          <span class="font-serif-masjid text-3xl sm:text-[32px] font-bold tracking-wider text-white block leading-none">MASJIDKU</span>
+          <span class="font-serif-masjid text-xs sm:text-[13px] text-sky-100/90 block mt-1.5">Manajemen Sistem Informasi & Jadwal Masjid Terpadu</span>
+        </div>
+      </a>
+
+      <!-- Kapsul Menu Kanan -->
+      <nav class="hidden lg:flex items-center bg-[#F6F1E3] rounded-full px-8 py-3 shadow-xl gap-9 text-[15px] font-serif-masjid">
+        <a href="index.html" class="text-slate-900 hover:text-[#004D7A] transition">Beranda</a>
+        
+        <!-- Dropdown Informasi -->
+        <div class="relative">
+          <button id="info-btn" onclick="toggleDropdown()" class="flex items-center gap-1.5 text-slate-900 hover:text-[#004D7A] transition focus:outline-none">
+            <span>Informasi</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" id="info-chevron"></i>
+          </button>
+          
+          <div id="info-menu" class="hidden absolute left-0 mt-4 w-52 bg-[#F6F1E3] rounded-2xl shadow-xl border border-[#004D7A]/15 py-2.5 z-50 overflow-hidden">
+            <a href="jadwal-sholat.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Jadwal sholat</a>
+            <a href="jadwal-marbot.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Jadwal Marbot</a>
+            <a href="keuangan.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Keuangan</a>
+            <a href="inventaris.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Inventaris</a>
+          </div>
+        </div>
+
+        <a href="edukasi.html" class="text-slate-900 hover:text-[#004D7A] transition">Edukasi</a>
+        <a href="zakat.html" class="text-[#004D7A] font-bold text-center leading-tight">Kalkulator<br>Zakat</a>
+        <a href="galeri.html" class="text-slate-900 hover:text-[#004D7A] transition">Galeri</a>
+        
+        <a href="login.html" class="bg-[#004D7A] hover:bg-[#003859] text-white font-sans font-bold text-base px-8 py-2.5 rounded-2xl shadow transition">
+          Login
+        </a>
+      </nav>
+
+      <!-- Tombol Menu Mobile -->
+      <button onclick="toggleMobileMenu()" class="lg:hidden bg-[#F6F1E3] text-[#004D7A] p-3 rounded-xl">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#F6F1E3] mx-6 mb-4 rounded-2xl p-4 shadow-xl space-y-2 font-serif-masjid text-[#004D7A]">
+      <a href="index.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Beranda</a>
+      <a href="jadwal-sholat.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Jadwal Sholat</a>
+      <a href="jadwal-marbot.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Jadwal Marbot</a>
+      <a href="keuangan.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Keuangan</a>
+      <a href="inventaris.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Inventaris</a>
+      <a href="edukasi.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Edukasi</a>
+      <a href="zakat.html" class="block py-2 px-3 rounded-lg bg-[#004D7A]/10 font-bold">Kalkulator Zakat</a>
+      <a href="galeri.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Galeri</a>
+      <a href="login.html" class="block text-center bg-[#004D7A] text-white font-sans font-semibold py-2.5 rounded-xl mt-2">Login</a>
+    </div>
+  </header>
+
+  <!-- 2. KONTEN UTAMA (LEBAR MAX-W-5XL AGAR RAMPING & FOKUS DI TENGAH) -->
+  <main class="max-w-7xl w-full mx-auto px-6 sm:px-10 py-4 space-y-6 flex-1">
+    
+    <!-- Judul Halaman -->
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+        Kalkulator Zakat Fitrah
+      </h1>
+    </div>
+
+    <!-- 3. GRID 2 KOLOM: KARTU KALKULATOR (KIRI) + CARA MEMBAYAR (KANAN) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+      
+      <!-- KOLOM KIRI (7 Kolom): FORM KALKULATOR ZAKAT -->
+      <section class="lg:col-span-7 bg-[#F6F1E3] rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between space-y-6">
+        
+        <div class="space-y-6">
+          <!-- Pilihan Bentuk Pembayaran -->
+          <div>
+            <label class="block font-serif-masjid text-sm sm:text-base font-bold text-slate-600 mb-3">
+              Bayar dalam Bentuk
+            </label>
+            <div class="grid grid-cols-2 gap-4">
+              <button 
+                type="button" 
+                id="btn-beras" 
+                onclick="setPaymentType('beras')" 
+                class="py-3.5 px-6 rounded-2xl font-serif-masjid text-lg sm:text-xl font-bold transition shadow-md bg-[#004D7A] text-white border-2 border-[#004D7A]">
+                Beras
+              </button>
+              <button 
+                type="button" 
+                id="btn-uang" 
+                onclick="setPaymentType('uang')" 
+                class="py-3.5 px-6 rounded-2xl font-serif-masjid text-lg sm:text-xl font-bold transition shadow-sm bg-white text-slate-700 border-2 border-[#004D7A]/60 hover:bg-sky-50">
+                Uang
+              </button>
+            </div>
+          </div>
+
+          <!-- Jumlah Jiwa Yang Dizakati -->
+          <div>
+            <label class="block font-serif-masjid text-sm sm:text-base font-bold text-slate-600 mb-3">
+              Jumlah Jiwa yang Dizakati
+            </label>
+            
+            <div class="flex items-center justify-center gap-8 sm:gap-10 py-2">
+              <button 
+                type="button" 
+                onclick="changeJiwa(-1)" 
+                aria-label="Kurangi jumlah jiwa"
+                class="w-14 h-14 rounded-full bg-white hover:bg-sky-50 active:scale-95 text-slate-900 font-extrabold text-2xl shadow-md border border-slate-200 flex items-center justify-center transition">
+                -
+              </button>
+
+              <span id="jiwa-count" class="text-4xl sm:text-5xl font-extrabold text-slate-900 min-w-[3rem] text-center select-none">
+                4
+              </span>
+
+              <button 
+                type="button" 
+                onclick="changeJiwa(1)" 
+                aria-label="Tambah jumlah jiwa"
+                class="w-14 h-14 rounded-full bg-white hover:bg-sky-50 active:scale-95 text-slate-900 font-extrabold text-2xl shadow-md border border-slate-200 flex items-center justify-center transition">
+                +
+              </button>
+            </div>
+          </div>
+
+          <!-- Tombol Hitung Zakat -->
+          <div class="flex justify-center">
+            <button 
+              type="button" 
+              onclick="calculateZakat(true)" 
+              class="bg-white hover:bg-[#004D7A] text-slate-800 hover:text-white font-serif-masjid text-base font-semibold px-8 py-2.5 rounded-2xl border-2 border-[#004D7A]/70 shadow-sm transition">
+              Hitung Zakat
+            </button>
+          </div>
+        </div>
+
+        <!-- Kotak Hasil Perhitungan Biru Tua -->
+        <div id="result-box" class="bg-[#004D7A] rounded-2xl p-6 text-white shadow-xl transition-all">
+          <p class="font-serif-masjid text-xs sm:text-sm text-sky-100/90">
+            Zakat fitrah yang harus dibayar
+          </p>
+          <p id="zakat-result" class="text-3xl sm:text-4xl font-extrabold text-white text-center my-3 tracking-tight">
+            10 kg beras
+          </p>
+          <p id="zakat-note" class="text-[11px] sm:text-xs text-sky-100/85 text-center">
+            Ukuran per jiwa 2,5 kg beras mengikuti ketetapan BAZNAS / Kemenag setempat
+          </p>
+        </div>
+
+      </section>
+
+      <!-- KOLOM KANAN (5 Kolom): PANDUAN CARA MEMBAYAR LEWAT MASJID -->
+      <section class="lg:col-span-5 bg-[#F6F1E3] rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between">
+        
+        <h2 class="font-serif-masjid text-2xl sm:text-[26px] font-bold text-slate-800 text-center leading-snug mb-5">
+          Cara membayar<br>lewat masjid
+        </h2>
+
+        <!-- Kotak Biru Informasi Layanan Panitia Zakat -->
+        <div class="bg-[#004D7A] rounded-2xl p-6 sm:p-8 text-white flex-1 flex flex-col justify-center items-center text-center shadow-inner space-y-5">
+          <p class="text-lg sm:text-xl font-medium leading-relaxed">
+            Serahkan langsung ke panitia zakat di <span class="font-bold text-amber-300">Sekretariat DKM / Serambi Utama Masjid</span>, pada pukul <span class="font-bold text-amber-300">08.00 – 21.00 WIB</span>.
+          </p>
+          <p class="text-base sm:text-lg text-sky-100/90 leading-relaxed">
+            Pengurus akan mencatat nama, jumlah jiwa, dan menyalurkan amanah zakat Anda kepada mustahik yang berhak.
+          </p>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center text-sky-100/70 text-xs sm:text-sm py-8">
+    &copy; 2026 MASJIDKU - Manajemen Sistem Informasi & Jadwal Masjid Terpadu
+  </footer>
+
+  <!-- JAVASCRIPT PERHITUNGAN ZAKAT FITRAH -->
+  <script>
+    lucide.createIcons();
+
+    function toggleDropdown() {
+      document.getElementById('info-menu').classList.toggle('hidden');
+      document.getElementById('info-chevron').classList.toggle('rotate-180');
+    }
+
+    window.addEventListener('click', function(e) {
+      const btn = document.getElementById('info-btn');
+      const menu = document.getElementById('info-menu');
+      if (btn && !btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+        document.getElementById('info-chevron').classList.remove('rotate-180');
+      }
+    });
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // Konfigurasi Standar Zakat Fitrah per Jiwa
+    const BERAS_PER_JIWA = 2.5;     // 2,5 kg beras per orang
+    const UANG_PER_JIWA = 40000;    // Rp 40.000 per orang (standar BAZNAS Jawa Barat)
+
+    let paymentType = 'beras';
+    let jumlahJiwa = 4;
+
+    function setPaymentType(type) {
+      paymentType = type;
+
+      const btnBeras = document.getElementById('btn-beras');
+      const btnUang = document.getElementById('btn-uang');
+
+      if (type === 'beras') {
+        btnBeras.className = "py-3.5 px-6 rounded-2xl font-serif-masjid text-lg sm:text-xl font-bold transition shadow-md bg-[#004D7A] text-white border-2 border-[#004D7A]";
+        btnUang.className = "py-3.5 px-6 rounded-2xl font-serif-masjid text-lg sm:text-xl font-bold transition shadow-sm bg-white text-slate-700 border-2 border-[#004D7A]/60 hover:bg-sky-50";
+      } else {
+        btnUang.className = "py-3.5 px-6 rounded-2xl font-serif-masjid text-lg sm:text-xl font-bold transition shadow-md bg-[#004D7A] text-white border-2 border-[#004D7A]";
+        btnBeras.className = "py-3.5 px-6 rounded-2xl font-serif-masjid text-lg sm:text-xl font-bold transition shadow-sm bg-white text-slate-700 border-2 border-[#004D7A]/60 hover:bg-sky-50";
+      }
+
+      calculateZakat(false);
+    }
+
+    function changeJiwa(delta) {
+      jumlahJiwa = Math.max(1, jumlahJiwa + delta); // Minimal 1 jiwa
+      document.getElementById('jiwa-count').textContent = jumlahJiwa;
+      calculateZakat(false);
+    }
+
+    function calculateZakat(animate = false) {
+      const resultEl = document.getElementById('zakat-result');
+      const noteEl = document.getElementById('zakat-note');
+      const boxEl = document.getElementById('result-box');
+
+      if (paymentType === 'beras') {
+        const totalKg = jumlahJiwa * BERAS_PER_JIWA;
+        // Format koma Indonesia jika desimal (misal 2,5 kg atau 10 kg)
+        const formattedKg = Number.isInteger(totalKg) ? totalKg : totalKg.toString().replace('.', ',');
+        resultEl.textContent = `${formattedKg} kg beras`;
+        noteEl.textContent = "Ukuran per jiwa 2,5 kg beras mengikuti ketetapan BAZNAS / Kemenag setempat";
+      } else {
+        const totalUang = jumlahJiwa * UANG_PER_JIWA;
+        resultEl.textContent = `Rp ${totalUang.toLocaleString('id-ID')}`;
+        noteEl.textContent = "Setara Rp 40.000 / jiwa mengikuti ketetapan BAZNAS Wilayah Bandung & Jawa Barat";
+      }
+
+      // Efek sorot singkat saat tombol "Hitung Zakat" diklik
+      if (animate) {
+        boxEl.classList.add('ring-4', 'ring-amber-400', 'scale-[1.01]');
+        setTimeout(() => {
+          boxEl.classList.remove('ring-4', 'ring-amber-400', 'scale-[1.01]');
+        }, 350);
+      }
+    }
+
+    // Hitung otomatis saat halaman dibuka
+    calculateZakat(false);
+  </script>
+</body>
+</html>

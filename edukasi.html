@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edukasi Islam - MASJIDKU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .font-serif-masjid {
+      font-family: 'Lora', serif;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#004D7A] min-h-screen flex flex-col text-slate-800">
+
+  <!-- 1. NAVBAR (KONSISTEN DENGAN HALAMAN LAIN) -->
+  <header class="sticky top-0 z-50 bg-[#004D7A]/95 backdrop-blur-sm">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 py-5 flex items-center justify-between gap-4">
+      
+      <!-- Logo Kiri -->
+      <a href="index.html" class="flex items-center gap-3.5 group shrink-0">
+        <div class="w-14 h-14 rounded-2xl border border-white/25 flex items-center justify-center bg-[#00436B] group-hover:border-white/50 transition shadow-inner">
+          <i data-lucide="lamp-ceiling" class="w-7 h-7 text-[#F6F1E3]"></i>
+        </div>
+        <div>
+          <span class="font-serif-masjid text-3xl sm:text-[32px] font-bold tracking-wider text-white block leading-none">MASJIDKU</span>
+          <span class="font-serif-masjid text-xs sm:text-[13px] text-sky-100/90 block mt-1.5">Manajemen Sistem Informasi & Jadwal Masjid Terpadu</span>
+        </div>
+      </a>
+
+      <!-- Kapsul Menu Kanan -->
+      <nav class="hidden lg:flex items-center bg-[#F6F1E3] rounded-full px-8 py-3 shadow-xl gap-9 text-[15px] font-serif-masjid">
+        <a href="index.html" class="text-slate-900 hover:text-[#004D7A] transition">Beranda</a>
+        
+        <!-- Dropdown Informasi -->
+        <div class="relative">
+          <button id="info-btn" onclick="toggleDropdown()" class="flex items-center gap-1.5 text-slate-900 hover:text-[#004D7A] transition focus:outline-none">
+            <span>Informasi</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" id="info-chevron"></i>
+          </button>
+          
+          <div id="info-menu" class="hidden absolute left-0 mt-4 w-52 bg-[#F6F1E3] rounded-2xl shadow-xl border border-[#004D7A]/15 py-2.5 z-50 overflow-hidden">
+            <a href="jadwal-sholat.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Jadwal sholat</a>
+            <a href="jadwal-marbot.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Jadwal Marbot</a>
+            <a href="keuangan.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Keuangan</a>
+            <a href="inventaris.html" class="block px-5 py-2.5 text-[15px] text-[#004D7A] hover:bg-[#B5C4CC]/60 transition">Inventaris</a>
+          </div>
+        </div>
+
+        <a href="edukasi.html" class="text-[#004D7A] font-bold">Edukasi</a>
+        <a href="zakat.html" class="text-slate-900 hover:text-[#004D7A] transition text-center leading-tight">Kalkulator<br>Zakat</a>
+        <a href="galeri.html" class="text-slate-900 hover:text-[#004D7A] transition">Galeri</a>
+        
+        <a href="login.html" class="bg-[#004D7A] hover:bg-[#003859] text-white font-sans font-bold text-base px-8 py-2.5 rounded-2xl shadow transition">
+          Login
+        </a>
+      </nav>
+
+      <!-- Tombol Menu Mobile -->
+      <button onclick="toggleMobileMenu()" class="lg:hidden bg-[#F6F1E3] text-[#004D7A] p-3 rounded-xl">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#F6F1E3] mx-6 mb-4 rounded-2xl p-4 shadow-xl space-y-2 font-serif-masjid text-[#004D7A]">
+      <a href="index.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Beranda</a>
+      <a href="jadwal-sholat.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Jadwal Sholat</a>
+      <a href="jadwal-marbot.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Jadwal Marbot</a>
+      <a href="keuangan.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Keuangan</a>
+      <a href="inventaris.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Inventaris</a>
+      <a href="edukasi.html" class="block py-2 px-3 rounded-lg bg-[#004D7A]/10 font-bold">Edukasi</a>
+      <a href="zakat.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Kalkulator Zakat</a>
+      <a href="galeri.html" class="block py-2 px-3 rounded-lg hover:bg-black/5">Galeri</a>
+      <a href="login.html" class="block text-center bg-[#004D7A] text-white font-sans font-semibold py-2.5 rounded-xl mt-2">Login</a>
+    </div>
+  </header>
+
+  <!-- 2. KONTEN UTAMA (LEBAR MAX-W-6XL) -->
+  <main class="max-w-7xl w-full mx-auto px-6 sm:px-10 py-4 space-y-7 flex-1">
+    
+    <!-- Judul & Subjudul -->
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Edukasi Islam</h1>
+      <p class="font-serif-masjid text-xs sm:text-sm text-sky-100/90 mt-1">
+        Artikel, Info kajian dan Pengetahuan seputar ibadah
+      </p>
+    </div>
+
+    <!-- 3. BARIS FILTER KATEGORI & KOTAK PENCARIAN -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      
+      <!-- 5 Tombol Pil Kategori -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button onclick="setCategory('semua')" id="cat-semua" class="px-6 py-2 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#004D7A] text-white ring-2 ring-[#F6F1E3]">
+          semua
+        </button>
+        <button onclick="setCategory('Fiqih')" id="cat-Fiqih" class="px-6 py-2 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#F6F1E3] text-[#004D7A] hover:bg-white">
+          Fiqih
+        </button>
+        <button onclick="setCategory('Aqidah')" id="cat-Aqidah" class="px-6 py-2 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#F6F1E3] text-[#004D7A] hover:bg-white">
+          Aqidah
+        </button>
+        <button onclick="setCategory('Akhlak')" id="cat-Akhlak" class="px-6 py-2 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#F6F1E3] text-[#004D7A] hover:bg-white">
+          Akhlak
+        </button>
+        <button onclick="setCategory('Muamalah')" id="cat-Muamalah" class="px-6 py-2 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#F6F1E3] text-[#004D7A] hover:bg-white">
+          Muamalah
+        </button>
+      </div>
+
+      <!-- Input Cari Judul atau Topik -->
+      <div class="relative w-full lg:w-80">
+        <i data-lucide="search" class="w-4 h-4 text-[#004D7A]/60 absolute left-4 top-1/2 -translate-y-1/2"></i>
+        <input 
+          type="text" 
+          id="search-edukasi" 
+          oninput="renderArticles()"
+          placeholder="Cari judul atau topik..." 
+          class="w-full bg-[#F6F1E3] text-[#004D7A] placeholder-[#6192B5] font-serif-masjid text-sm sm:text-base pl-10 pr-4 py-2.5 rounded-xl shadow-lg focus:outline-none focus:ring-2 focus:ring-amber-300"
+        >
+      </div>
+
+    </div>
+
+    <!-- 4. KARTU ARTIKEL UNGGULAN (FEATURED SLIDER) -->
+    <section id="featured-section" class="bg-[#F6F1E3] rounded-3xl p-5 sm:p-6 shadow-2xl relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        
+        <!-- Gambar Artikel Unggulan (Kiri - 6 Kolom) -->
+        <div class="lg:col-span-6 h-56 sm:h-64 rounded-2xl overflow-hidden bg-[#004D7A] shadow-md">
+          <img id="feat-img" src="" alt="Artikel Unggulan" class="w-full h-full object-cover transition duration-500">
+        </div>
+
+        <!-- Detail Artikel Unggulan (Kanan - 6 Kolom) -->
+        <div class="lg:col-span-6 flex flex-col justify-between space-y-4">
+          <div>
+            <!-- Badge Kategori -->
+            <span id="feat-cat" class="inline-block bg-[#004D7A] text-white text-xs sm:text-sm font-bold px-6 py-1.5 rounded-full border-2 border-white shadow">
+              Fiqih
+            </span>
+
+            <!-- Judul Artikel -->
+            <h2 id="feat-title" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-3 leading-snug">
+              Tata Cara Sholat Berjamaah & Keutamaan Shaf Pertama
+            </h2>
+
+            <!-- Ringkasan Artikel -->
+            <p id="feat-summary" class="font-serif-masjid text-sm sm:text-base text-slate-700 mt-2.5 leading-relaxed line-clamp-3">
+              Penjelasan lengkap mengenai adab menghadiri sholat berjamaah di masjid, meluruskan shaf, serta pahala berlipat bagi jamaah yang datang lebih awal.
+            </p>
+          </div>
+
+          <div class="pt-1">
+            <button id="feat-btn" onclick="openModalById(1)" class="bg-white hover:bg-sky-50 text-[#004D7A] font-serif-masjid text-sm font-bold px-6 py-2.5 rounded-xl shadow border border-[#004D7A]/15 transition">
+              Baca Selengkapnya
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 3 Titik Indikator Slider di Bawah -->
+      <div class="flex items-center justify-center gap-2.5 mt-4">
+        <button onclick="setFeaturedSlide(0)" id="dot-0" class="w-3 h-3 rounded-full bg-slate-800 transition"></button>
+        <button onclick="setFeaturedSlide(1)" id="dot-1" class="w-3 h-3 rounded-full bg-slate-400 hover:bg-slate-600 transition"></button>
+        <button onclick="setFeaturedSlide(2)" id="dot-2" class="w-3 h-3 rounded-full bg-slate-400 hover:bg-slate-600 transition"></button>
+      </div>
+    </section>
+
+    <!-- 5. GRID DAFTAR ARTIKEL EDUKASI (2 KOLOM) -->
+    <section id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7 pb-4">
+      <!-- Kartu artikel dirender otomatis via JavaScript -->
+    </section>
+
+    <!-- Pesan Jika Artikel Tidak Ditemukan -->
+    <div id="empty-edukasi" class="hidden bg-[#F6F1E3] rounded-2xl p-8 text-center shadow-xl">
+      <p class="text-lg font-bold text-[#004D7A]">Artikel atau topik tidak ditemukan</p>
+      <p class="text-sm text-slate-600 mt-1">Coba kata kunci lain atau pilih kategori "semua".</p>
+    </div>
+
+  </main>
+
+  <!-- MODAL BACA ARTIKEL LENGKAP -->
+  <div id="article-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+    <div class="bg-[#F6F1E3] max-w-2xl w-full rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      
+      <!-- Gambar Header Modal -->
+      <div class="relative h-52 sm:h-60 bg-[#004D7A] shrink-0">
+        <img id="modal-img" src="" alt="Header Artikel" class="w-full h-full object-cover">
+        <button onclick="closeModal()" class="absolute top-4 right-4 bg-black/60 hover:bg-black text-white p-2 rounded-full transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <span id="modal-cat" class="absolute bottom-4 left-6 bg-[#004D7A] text-white text-xs font-bold px-5 py-1.5 rounded-full border-2 border-white shadow">
+          Fiqih
+        </span>
+      </div>
+
+      <!-- Isi Artikel Lengkap -->
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
+        <div class="flex items-center gap-3 text-xs text-slate-500 font-medium">
+          <span id="modal-author">Oleh: Ustadz Ahmad Fauzi</span>
+          <span>•</span>
+          <span id="modal-date">8 Desember 2026</span>
+        </div>
+        <h3 id="modal-title" class="text-2xl sm:text-3xl font-extrabold text-[#004D7A] leading-snug">
+          Judul Artikel Lengkap
+        </h3>
+        <div id="modal-content" class="font-serif-masjid text-sm sm:text-base text-slate-800 leading-relaxed space-y-3">
+          <!-- Paragraf artikel -->
+        </div>
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="px-6 py-4 bg-white/60 border-t border-slate-300/60 flex justify-end shrink-0">
+        <button onclick="closeModal()" class="bg-[#004D7A] hover:bg-[#003859] text-white font-semibold text-sm px-6 py-2.5 rounded-xl transition">
+          Tutup Artikel
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="text-center text-sky-100/70 text-xs sm:text-sm py-8">
+    &copy; 2026 MASJIDKU - Manajemen Sistem Informasi & Jadwal Masjid Terpadu
+  </footer>
+
+  <!-- JAVASCRIPT DATA ARTIKEL, SLIDER & FILTER -->
+  <script>
+    lucide.createIcons();
+
+    function toggleDropdown() {
+      document.getElementById('info-menu').classList.toggle('hidden');
+      document.getElementById('info-chevron').classList.toggle('rotate-180');
+    }
+
+    window.addEventListener('click', function(e) {
+      const btn = document.getElementById('info-btn');
+      const menu = document.getElementById('info-menu');
+      if (btn && !btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+        document.getElementById('info-chevron').classList.remove('rotate-180');
+      }
+    });
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // 1. Database Artikel Edukasi (Nanti terhubung ke Admin DKM / Backend)
+    const articlesData = [
+      {
+        id: 1,
+        kategori: "Fiqih",
+        judul: "Tata Cara Sholat Berjamaah & Keutamaan Shaf Pertama",
+        ringkasan: "Penjelasan lengkap mengenai adab menghadiri sholat berjamaah di masjid, meluruskan shaf, serta pahala berlipat bagi jamaah yang datang lebih awal.",
+        penulis: "Ustadz Ahmad Fauzi",
+        tanggal: "8 Desember 2026",
+        gambar: "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=80",
+        isi: [
+          "Sholat berjamaah memiliki keutamaan dua puluh tujuh derajat dibandingkan sholat sendirian. Selain mempererat ukhuwah Islamiyah antarwarga sekitar masjid, sholat berjamaah melatih kedisiplinan waktu.",
+          "Sebelum takbiratul ihram dimulai, imam dianjurkan mengingatkan jamaah untuk meluruskan dan merapatkan shaf (barisan), karena lurusnya shaf merupakan bagian dari kesempurnaan sholat berjamaah.",
+          "Jamaah yang datang lebih awal juga mendapatkan keutamaan doa dari para malaikat selama ia menunggu waktu iqamah dengan berdzikir atau membaca Al-Qur'an."
+        ]
+      },
+      {
+        id: 2,
+        kategori: "Akhlak",
+        judul: "Menjaga Adab dan Kebersihan di Lingkungan Masjid",
+        ringkasan: "Panduan praktis memakmurkan rumah Allah dengan menjaga ketenangan, merapikan sandal, serta memelihara fasilitas wudhu dan tempat ibadah.",
+        penulis: "KH. Hasan Basri",
+        tanggal: "6 Desember 2026",
+        gambar: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80",
+        isi: [
+          "Masjid adalah rumah Allah yang wajib dimuliakan oleh setiap muslim yang memasukinya. Salah satu bentuk memuliakan masjid adalah masuk dengan mendahulukan kaki kanan sambil membaca doa masuk masjid.",
+          "Menjaga kebersihan area tempat wudhu, tidak membuang sampah sembarangan, serta memastikan alat sholat seperti mukena dan sarung terlipat rapi setelah digunakan adalah wujud nyata akhlak mulia.",
+          "Selain itu, jamaah hendaknya menonaktifkan nada dering ponsel agar kekhusyukan ibadah jamaah lain tidak terganggu."
+        ]
+      },
+      {
+        id: 3,
+        kategori: "Muamalah",
+        judul: "Keutamaan Zakat Mal dan Sedekah Jariyah untuk Umat",
+        ringkasan: "Memahami perbedaan zakat mal, infak, dan sedekah jariyah serta dampak nyatanya dalam membantu kesejahteraan masyarakat sekitar masjid.",
+        penulis: "Ustadz Ridwan Kamil, Lc.",
+        tanggal: "4 Desember 2026",
+        gambar: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=900&q=80",
+        isi: [
+          "Dalam Islam, harta yang kita miliki mengandung hak bagi saudara-saudara kita yang membutuhkan. Zakat mal wajib ditunaikan apabila harta telah mencapai nisab dan haul selama satu tahun hijriah.",
+          "Berbeda dengan zakat yang memiliki ketentuan kadar 2,5%, infak dan sedekah dapat dikeluarkan kapan saja tanpa batasan minimal, dan pahalanya terus mengalir apabila disalurkan untuk fasilitas ibadah dan pendidikan.",
+          "Anda dapat menghitung kewajiban zakat penghasilan maupun zakat mal secara mudah melalui fitur Kalkulator Zakat di website MASJIDKU."
+        ]
+      },
+      {
+        id: 4,
+        kategori: "Aqidah",
+        judul: "Memperkuat Tauhid dan Ketawakalan di Era Modern",
+        ringkasan: "Kajian tematik mengenai bagaimana menjaga ketenangan hati dengan menyandarkan setiap ikhtiar harian hanya kepada Allah SWT.",
+        penulis: "Ustadz Ahmad Fauzi",
+        tanggal: "1 Desember 2026",
+        gambar: "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80",
+        isi: [
+          "Tauhid merupakan pondasi utama seluruh amal ibadah seorang mukmin. Tanpa keyakinan yang lurus kepada Allah SWT, amal perbuatan tidak akan bernilai di sisi-Nya.",
+          "Tawakal bukan berarti berdiam diri tanpa usaha, melainkan mengerahkan ikhtiar terbaik secara maksimal lalu menyerahkan hasil akhirnya sepenuhnya kepada ketetapan Allah SWT.",
+          "Dengan tawakal yang benar, seorang muslim akan terhindar dari rasa cemas berlebihan saat menghadapi ujian hidup."
+        ]
+      }
+    ];
+
+    let activeCategory = "semua";
+    let currentSlide = 0;
+
+    // 2. Kontrol Slider Artikel Unggulan (3 Item Pertama)
+    function setFeaturedSlide(index) {
+      currentSlide = index;
+      const item = articlesData[index];
+      if (!item) return;
+
+      document.getElementById('feat-img').src = item.gambar;
+      document.getElementById('feat-cat').textContent = item.kategori;
+      document.getElementById('feat-title').textContent = item.judul;
+      document.getElementById('feat-summary').textContent = item.ringkasan;
+      document.getElementById('feat-btn').setAttribute('onclick', `openModalById(${item.id})`);
+
+      [0, 1, 2].forEach(i => {
+        const dot = document.getElementById(`dot-${i}`);
+        if (i === index) {
+          dot.className = "w-3 h-3 rounded-full bg-slate-800 scale-110 transition";
+        } else {
+          dot.className = "w-3 h-3 rounded-full bg-slate-400 hover:bg-slate-600 transition";
+        }
+      });
+    }
+
+    // Auto-slide setiap 6 detik
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % 3;
+      setFeaturedSlide(currentSlide);
+    }, 6000);
+
+    // 3. Render Grid Artikel Bawah Sesuai Kategori & Pencarian
+    function renderArticles() {
+      const keyword = document.getElementById('search-edukasi').value.toLowerCase().trim();
+      const grid = document.getElementById('articles-grid');
+      const emptyBox = document.getElementById('empty-edukasi');
+
+      const filtered = articlesData.filter(item => {
+        const matchCat = (activeCategory === "semua") || (item.kategori === activeCategory);
+        const matchKey = item.judul.toLowerCase().includes(keyword) || item.ringkasan.toLowerCase().includes(keyword) || item.kategori.toLowerCase().includes(keyword);
+        return matchCat && matchKey;
+      });
+
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+
+      filtered.forEach(item => {
+        const card = document.createElement('article');
+        card.className = "bg-[#F6F1E3] rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col justify-between relative hover:-translate-y-1 transition";
+
+        card.innerHTML = `
+          <div>
+            <!-- Badge Kategori Mengambang di Pojok Kiri Atas (Sesuai Desain) -->
+            <span class="absolute top-3 left-3 z-10 bg-[#004D7A] text-white text-xs sm:text-sm font-bold px-6 py-1.5 rounded-full border-2 border-white shadow-md">
+              ${item.kategori}
+            </span>
+
+            <!-- Gambar dengan Overlay Gelap & Judul di Dalamnya -->
+            <div class="relative h-48 sm:h-52 rounded-2xl overflow-hidden bg-[#004D7A] shadow-inner">
+              <img src="${item.gambar}" alt="${item.judul}" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#003352]/95 via-[#004D7A]/40 to-transparent"></div>
+              <h3 class="absolute bottom-4 left-5 right-5 text-xl sm:text-2xl font-extrabold text-white leading-snug line-clamp-2">
+                ${item.judul}
+              </h3>
+            </div>
+
+            <!-- Ringkasan Artikel -->
+            <p class="font-serif-masjid text-sm sm:text-base text-slate-700 mt-4 px-1 leading-relaxed line-clamp-2">
+              ${item.ringkasan}
+            </p>
+          </div>
+
+          <!-- Tombol Baca Selengkapnya di Kanan Bawah -->
+          <div class="flex justify-end mt-5">
+            <button onclick="openModalById(${item.id})" class="bg-white hover:bg-sky-50 text-[#004D7A] font-serif-masjid text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow border border-[#004D7A]/15 transition">
+              Baca Selengkapnya
+            </button>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    // 4. Filter Kategori Pil
+    function setCategory(category) {
+      activeCategory = category;
+      const categories = ["semua", "Fiqih", "Aqidah", "Akhlak", "Muamalah"];
+
+      categories.forEach(cat => {
+        const btn = document.getElementById(`cat-${cat}`);
+        if (cat === category) {
+          btn.className = "px-6 py-2 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#004D7A] text-white ring-2 ring-[#F6F1E3]";
+        } else {
+          btn.className = "px-6 py-2 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#F6F1E3] text-[#004D7A] hover:bg-white";
+        }
+      });
+
+      renderArticles();
+    }
+
+    // 5. Modal Baca Artikel Lengkap
+    function openModalById(id) {
+      const article = articlesData.find(a => a.id === id);
+      if (!article) return;
+
+      document.getElementById('modal-img').src = article.gambar;
+      document.getElementById('modal-cat').textContent = article.kategori;
+      document.getElementById('modal-author').textContent = `Oleh: ${article.penulis}`;
+      document.getElementById('modal-date').textContent = article.tanggal;
+      document.getElementById('modal-title').textContent = article.judul;
+      document.getElementById('modal-content').innerHTML = article.isi.map(p => `<p>${p}</p>`).join('');
+
+      document.getElementById('article-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('article-modal').classList.add('hidden');
+    }
+
+    // Tutup modal jika klik area gelap di luar kotak
+    document.getElementById('article-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    // Inisialisasi Awal
+    setFeaturedSlide(0);
+    renderArticles();
+  </script>
+</body>
+</html>

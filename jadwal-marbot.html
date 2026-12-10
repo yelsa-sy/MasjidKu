@@ -82,11 +82,11 @@
   </header>
 
   <!-- 2. KONTEN UTAMA -->
-  <main class="max-w-[1380px] w-full mx-auto px-6 sm:px-10 py-4 space-y-6 flex-1">
+  <main class="max-w-7xl w-full mx-auto px-6 sm:px-10 py-4 space-y-6 flex-1">
     
     <!-- Judul Halaman -->
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Jadwal marbot</h1>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Jadwal Marbot</h1>
       <p id="marbot-status-info" class="text-xs sm:text-sm text-sky-100/85">
         Klik nama petugas pada tabel untuk melihat detail & kontak WhatsApp
       </p>
@@ -100,7 +100,7 @@
         <div>
           <div class="flex items-center justify-between mb-4">
             <h2 id="card-heading" class="font-serif-masjid text-lg sm:text-xl font-semibold text-[#004D7A]">
-              Marbot Yang Bertugas
+              Marbot yang Bertugas
             </h2>
             <span id="badge-status" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">
               Sedang Piket
@@ -285,7 +285,7 @@
       const badge = document.getElementById('badge-status');
       const heading = document.getElementById('card-heading');
       if (isCurrentActive) {
-        heading.textContent = "Marbot Yang Bertugas";
+        heading.textContent = "Marbot yang Bertugas";
         badge.textContent = "Sedang Piket";
         badge.className = "text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full";
       } else {
