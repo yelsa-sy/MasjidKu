@@ -223,20 +223,21 @@
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-4">
           <button onclick="switchJadwalSubTab('marbot')" id="subtab-marbot" class="px-7 py-2 rounded-xl bg-[#486284] text-white font-serif-masjid text-xs sm:text-sm font-bold shadow transition flex items-center gap-2">
-            <span>•</span> marbot
+            <span>•</span> Marbot
           </button>
           <button onclick="switchJadwalSubTab('sholat')" id="subtab-sholat" class="px-7 py-2 rounded-xl bg-transparent border border-[#004D7A] text-[#004D7A] font-serif-masjid text-xs sm:text-sm font-bold hover:bg-[#004D7A] hover:text-white transition flex items-center gap-2">
-            <span>•</span> sholat
+            <span>•</span> Sholat
           </button>
         </div>
 
         <!-- Dropdown Bulan, Tahun (Muncul saat sub-tab sholat aktif) -->
-        <div id="sholat-month-picker" class="hidden">
-          <select id="select-bulan-tahun" onchange="fetchAdminPrayerTable()" class="bg-[#486284] hover:bg-[#004D7A] text-white font-serif-masjid text-xs sm:text-sm font-bold px-6 py-2.5 rounded-xl shadow cursor-pointer focus:outline-none">
+        <div id="sholat-month-picker" class="hidden relative inline-block">
+          <select id="select-bulan-tahun" onchange="fetchAdminPrayerTable()" class="appearance-none bg-[#486284] hover:bg-[#004D7A] text-white font-serif-masjid text-xs sm:text-sm font-bold pl-6 pr-11 py-2.5 rounded-xl shadow cursor-pointer focus:outline-none">
             <option value="12-2026" selected>Desember, 2026</option>
             <option value="1-2027">Januari, 2027</option>
             <option value="2-2027">Februari, 2027</option>
           </select>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-white pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"></i>
         </div>
       </div>
 
@@ -394,27 +395,577 @@
 
     </section>
 
+
     <!-- ========================================================= -->
-    <!-- PLACEHOLDER TAB LAINNYA (SIAP DIISI SCREENSHOT BERIKUTNYA)-->
+    <!-- VIEW 3: TRANSAKSI KEUANGAN (SESUAI DESAIN)                -->
     <!-- ========================================================= -->
-    <section id="view-transaksi" class="admin-view hidden bg-white rounded-2xl p-8 shadow-sm text-center">
-      <h2 class="font-serif-masjid text-2xl font-bold text-[#004D7A]">Kelola Transaksi Keuangan</h2>
-      <p class="text-sm text-slate-500 mt-1">Panel siap diisi dengan desain halaman Transaksi.</p>
+    <section id="view-transaksi" class="admin-view hidden space-y-6">
+      
+      <!-- Header & Tombol Catat Transaksi -->
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 class="font-serif-masjid text-2xl sm:text-3xl font-bold text-[#004D7A]">
+            Transaksi
+          </h1>
+          <p class="font-serif-masjid text-xs sm:text-sm font-bold text-slate-800 mt-1.5 flex items-center gap-2">
+            <span>Kamis, 10 Desember 2026</span>
+            <span>•</span>
+            <span>Ringkasan hari ini</span>
+          </p>
+        </div>
+
+        <button onclick="openTrxModal()" class="bg-[#486284] hover:bg-[#004D7A] text-white font-serif-masjid text-xs sm:text-sm font-bold px-7 py-2.5 rounded-xl shadow transition">
+          Catat Transaksi
+        </button>
+      </div>
+
+      <!-- Baris Pencarian & Filter Bulan, Tahun -->
+      <div class="flex flex-wrap items-center justify-end gap-3">
+        <input 
+          type="text" 
+          id="trx-search-input" 
+          oninput="renderAdminTransactions()" 
+          placeholder="Cari Keterangan Transaksi" 
+          class="bg-white text-slate-700 placeholder-slate-400 font-serif-masjid text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-sm border border-slate-200/70 w-full sm:w-72 text-center focus:outline-none focus:ring-2 focus:ring-[#004D7A]"
+        >
+
+        <div class="relative inline-block">
+          <select id="trx-month-filter" onchange="renderAdminTransactions()" class="appearance-none bg-white text-slate-700 font-serif-masjid text-xs sm:text-sm font-bold pl-6 pr-11 py-2.5 rounded-2xl shadow-sm border border-slate-200/70 cursor-pointer focus:outline-none">
+            <option value="semua" selected>Bulan, Tahun</option>
+            <option value="Juli">Juli 2026</option>
+            <option value="Desember">Desember 2026</option>
+          </select>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-slate-700 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"></i>
+        </div>
+      </div>
+
+      <!-- Tabel Daftar Transaksi -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/60 overflow-x-auto">
+        <table class="w-full text-center font-serif-masjid text-sm sm:text-base border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500">
+              <th class="py-3 px-3 text-left font-bold">Tanggal</th>
+              <th class="py-3 px-3 text-left font-bold">Keterangan</th>
+              <th class="py-3 px-3 font-bold">Jenis</th>
+              <th class="py-3 px-3 font-bold">Nominal</th>
+              <th class="py-3 px-3 font-bold">Bukti</th>
+            </tr>
+          </thead>
+          <tbody id="admin-trx-tbody" class="divide-y divide-slate-200">
+            <!-- Baris transaksi dirender otomatis dari JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
     </section>
 
-    <section id="view-edukasi" class="admin-view hidden bg-white rounded-2xl p-8 shadow-sm text-center">
-      <h2 class="font-serif-masjid text-2xl font-bold text-[#004D7A]">Kelola Artikel Edukasi</h2>
-      <p class="text-sm text-slate-500 mt-1">Panel siap diisi dengan desain halaman Edukasi.</p>
+    <!-- MODAL CATAT TRANSAKSI (SESUAI DESAIN GAMBAR 2) -->
+    <div id="trx-modal" class="hidden fixed inset-0 z-50 bg-white/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white max-w-md w-full rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200/80 space-y-5 font-serif-masjid">
+        
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Catat Transaksi</h2>
+
+        <!-- 2 Tombol Besar: Pemasukan (Hijau) & Pengeluaran (Merah) -->
+        <div class="grid grid-cols-2 gap-4">
+          <button 
+            type="button" 
+            id="btn-trx-masuk" 
+            onclick="setTrxFormType('masuk')" 
+            class="py-3 px-4 rounded-xl font-bold text-base sm:text-lg text-white bg-[#7ED957] ring-4 ring-[#7ED957]/40 shadow transition">
+            Pemasukan
+          </button>
+          <button 
+            type="button" 
+            id="btn-trx-keluar" 
+            onclick="setTrxFormType('keluar')" 
+            class="py-3 px-4 rounded-xl font-bold text-base sm:text-lg text-white bg-[#FF5757] opacity-65 hover:opacity-100 shadow transition">
+            Pengeluaran
+          </button>
+        </div>
+
+        <!-- Input Nominal -->
+        <div>
+          <input 
+            type="number" 
+            id="trx-input-nominal" 
+            placeholder="Masukan Nominal" 
+            class="w-full bg-[#FAF5E6] text-slate-800 placeholder-slate-400 font-bold text-sm sm:text-base px-4 py-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A]"
+          >
+        </div>
+
+        <!-- Baris Kategori & Masukan Tanggal -->
+        <div class="grid grid-cols-2 gap-4">
+          <select id="trx-input-kategori" class="w-full bg-[#FAF5E6] text-slate-600 font-bold text-xs sm:text-sm px-3.5 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A]">
+            <option value="">Kategori</option>
+            <option value="Infak & Sedekah">Infak & Sedekah</option>
+            <option value="Kotak Amal Jumat">Kotak Amal Jumat</option>
+            <option value="Zakat">Zakat</option>
+            <option value="Operasional">Operasional</option>
+            <option value="Perawatan">Perawatan</option>
+            <option value="Honor Marbot">Honor Marbot</option>
+          </select>
+
+          <input 
+            type="text" 
+            id="trx-input-tanggal" 
+            placeholder="Masukan tanggal" 
+            onfocus="(this.type='date')" 
+            onblur="if(!this.value)this.type='text'" 
+            class="w-full bg-[#FAF5E6] text-slate-600 placeholder-slate-400 font-bold text-xs sm:text-sm px-3.5 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A]"
+          >
+        </div>
+
+        <!-- Textarea Keterangan -->
+        <div>
+          <textarea 
+            id="trx-input-keterangan" 
+            rows="3" 
+            placeholder="Keterangan" 
+            class="w-full bg-[#FAF5E6] text-slate-800 placeholder-slate-400 font-bold text-sm px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A]"
+          ></textarea>
+        </div>
+
+        <!-- Kotak Besar Biru Tua: Unggah Nota -->
+        <div>
+          <input type="file" id="trx-input-nota" accept="image/*" onchange="handleNotaUpload(this)" class="hidden">
+          <button 
+            type="button" 
+            onclick="document.getElementById('trx-input-nota').click()" 
+            class="w-full h-32 bg-[#004D7A] hover:bg-[#003859] rounded-2xl flex flex-col items-center justify-center text-sky-200/80 hover:text-white transition shadow-inner px-4 text-center">
+            <span id="nota-upload-label" class="text-base sm:text-lg font-bold">Unggah Nota</span>
+            <span id="nota-file-sub" class="text-xs text-sky-200/70 mt-1">Klik untuk memilih foto struk/kwitansi (JPG/PNG)</span>
+          </button>
+        </div>
+
+        <!-- Tombol Bawah: Kembali & Simpan -->
+        <div class="flex items-center justify-center gap-4 pt-2">
+          <button 
+            type="button" 
+            onclick="closeTrxModal()" 
+            class="px-7 py-2 rounded-xl bg-[#FAF5E6] border-2 border-[#486284] text-slate-500 hover:text-slate-800 font-bold text-sm transition">
+            Kembali
+          </button>
+          <button 
+            type="button" 
+            onclick="saveNewTransaction()" 
+            class="px-8 py-2.5 rounded-xl bg-[#004D7A] hover:bg-[#003859] text-white font-bold text-sm shadow transition">
+            Simpan
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MODAL PREVIEW NOTA SAAT KLIK "LIHAT NOTA" -->
+    <div id="nota-preview-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white max-w-md w-full rounded-3xl p-6 shadow-2xl space-y-4 font-serif-masjid text-center">
+        <h3 id="preview-nota-title" class="text-xl font-bold text-[#004D7A]">Bukti Nota Transaksi</h3>
+        <div class="rounded-2xl overflow-hidden bg-[#FAF5E6] border border-slate-200 max-h-80 flex items-center justify-center">
+          <img id="preview-nota-img" src="" alt="Bukti Nota" class="w-full h-full object-contain">
+        </div>
+        <button onclick="document.getElementById('nota-preview-modal').classList.add('hidden')" class="bg-[#004D7A] text-white font-sans text-xs font-bold px-6 py-2.5 rounded-xl">
+          Tutup Nota
+        </button>
+      </div>
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: TULIS KONTEN EDUKASI (SESUAI DESAIN)              -->
+    <!-- ========================================================= -->
+    <section id="view-edukasi" class="admin-view hidden space-y-6">
+      
+      <!-- Baris Header: Judul Kiri + Kotak Cari & Tombol Unggah Konten Kanan -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-serif-masjid text-2xl sm:text-3xl font-bold text-[#004D7A]">
+            Tulis Konten Edukasi
+          </h1>
+          <p class="font-serif-masjid text-xs sm:text-sm font-bold text-slate-800 mt-1.5">
+            Kamis, 10 Desember 2026
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Kotak Cari Konten -->
+          <div class="relative w-full sm:w-72">
+            <input 
+              type="text" 
+              id="edukasi-search-input" 
+              oninput="renderAdminEdukasi()" 
+              placeholder="Cari konten" 
+              class="w-full bg-transparent text-slate-800 placeholder-slate-700 font-serif-masjid text-xs sm:text-sm font-bold pl-4 pr-10 py-2.5 rounded-xl border border-[#004D7A] focus:outline-none focus:ring-2 focus:ring-[#004D7A]"
+            >
+            <i data-lucide="search" class="w-4 h-4 text-slate-800 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+          </div>
+
+          <!-- Tombol Unggah Konten -->
+          <button 
+            type="button" 
+            id="btn-submit-edukasi" 
+            onclick="saveAdminEdukasi()" 
+            class="bg-[#486284] hover:bg-[#004D7A] text-white font-serif-masjid text-xs sm:text-sm font-bold px-7 py-2.5 rounded-xl shadow transition">
+            Unggah Konten
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid 2 Kolom Utama: Formulir Konten (Kiri) + Konten Anda (Kanan) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-2">
+        
+        <!-- KOLOM KIRI (6 Kolom): FORMULIR KONTEN -->
+        <div class="lg:col-span-6 space-y-4 font-serif-masjid">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Formulir Konten</h2>
+            <button type="button" id="btn-cancel-edit-edukasi" onclick="resetEdukasiForm()" class="hidden text-xs font-bold text-[#CC0000] underline">
+              Batal Edit
+            </button>
+          </div>
+
+          <!-- Judul Konten -->
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">Judul Konten</label>
+            <input 
+              type="text" 
+              id="edu-input-judul" 
+              placeholder="Masukkan judul artikel atau kajian..." 
+              class="w-full bg-[#DCDCDC] focus:bg-white text-slate-800 placeholder-slate-500 text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A] transition"
+            >
+          </div>
+
+          <!-- Baris URL & Kategori -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+            <div class="sm:col-span-7">
+              <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">URL</label>
+              <input 
+                type="url" 
+                id="edu-input-url" 
+                placeholder="https://..." 
+                class="w-full bg-[#DCDCDC] focus:bg-white text-slate-800 placeholder-slate-500 text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A] transition"
+              >
+            </div>
+
+            <div class="sm:col-span-5">
+              <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">Kategori</label>
+              <div class="relative">
+                <select id="edu-input-kategori" class="appearance-none w-full bg-[#DCDCDC] focus:bg-white text-slate-900 text-xs sm:text-sm font-bold pl-4 pr-10 py-3 rounded-xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#004D7A] transition">
+                  <option value="Fiqih" selected>Fiqih</option>
+                  <option value="Aqidah">Aqidah</option>
+                  <option value="Akhlak">Akhlak</option>
+                  <option value="Muamalah">Muamalah</option>
+                </select>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-800 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thumbnail (Upload Gambar / Drag & Drop) -->
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">Thumbnail (Upload Gambar)</label>
+            <input type="file" id="edu-input-thumb" accept="image/*" onchange="handleEduThumbUpload(this)" class="hidden">
+            <div 
+              id="edu-dropzone"
+              onclick="document.getElementById('edu-input-thumb').click()"
+              ondragover="event.preventDefault(); this.classList.add('ring-2', 'ring-[#004D7A]');"
+              ondragleave="this.classList.remove('ring-2', 'ring-[#004D7A]');"
+              ondrop="handleEduDrop(event)"
+              class="w-full bg-[#DCDCDC] hover:bg-slate-300/80 text-slate-800 text-xs sm:text-sm font-bold px-4 py-3 rounded-xl cursor-pointer transition flex items-center justify-between gap-2">
+              <span id="edu-thumb-label" class="truncate">Pilih File / Drag & Drop Gambar</span>
+              <i data-lucide="image-plus" class="w-4 h-4 text-[#004D7A] shrink-0"></i>
+            </div>
+          </div>
+
+          <!-- Ringkasan Singkat -->
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">Ringkasan Singkat</label>
+            <textarea 
+              id="edu-input-ringkasan" 
+              rows="3" 
+              placeholder="Tulis ringkasan singkat isi kajian atau artikel..." 
+              class="w-full bg-[#DCDCDC] focus:bg-white text-slate-800 placeholder-slate-500 text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A] transition"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN (6 Kolom): KONTEN ANDA -->
+        <div class="lg:col-span-6 space-y-4 font-serif-masjid">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">Konten Anda</h2>
+
+          <div id="admin-edukasi-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Kartu konten edukasi dirender otomatis dari JavaScript -->
+          </div>
+        </div>
+
+      </div>
+
     </section>
 
-    <section id="view-inventaris" class="admin-view hidden bg-white rounded-2xl p-8 shadow-sm text-center">
-      <h2 class="font-serif-masjid text-2xl font-bold text-[#004D7A]">Kelola Inventaris Masjid</h2>
-      <p class="text-sm text-slate-500 mt-1">Panel siap diisi dengan desain halaman Inventaris.</p>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 5: KELOLA INVENTARIS MASJID (SESUAI DESAIN)          -->
+    <!-- ========================================================= -->
+    <section id="view-inventaris" class="admin-view hidden space-y-6">
+      
+      <!-- Header & Tombol Ekspor -->
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 class="font-serif-masjid text-2xl sm:text-3xl font-bold text-[#004D7A]">
+            Inventaris
+          </h1>
+          <p class="font-serif-masjid text-xs sm:text-sm font-bold text-slate-800 mt-1.5 flex items-center gap-2">
+            <span>Kamis, 10 Desember 2026</span>
+            <span>•</span>
+            <span>Ringkasan hari ini</span>
+          </p>
+        </div>
+
+        <button onclick="exportInventoryCSV()" class="bg-[#FAF5E6] hover:bg-[#004D7A] text-[#004D7A] hover:text-white border-2 border-[#004D7A] font-serif-masjid text-xs sm:text-sm font-bold px-8 py-2 rounded-xl shadow-sm transition">
+          Ekspor
+        </button>
+      </div>
+
+      <!-- Grid Utama: Kiri (4 Kartu Statistik + Tabel) | Kanan (Form Tambah Barang) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- KOLOM KIRI (8 Kolom) -->
+        <div class="lg:col-span-8 space-y-6">
+          
+          <!-- Grid 2x2 Kartu Statistik Biru Tua -->
+          <div class="grid grid-cols-2 gap-4 sm:gap-5 max-w-xl">
+            <div class="bg-[#004D7A] text-white rounded-2xl p-4 sm:p-5 text-center shadow-md">
+              <p class="text-xs sm:text-sm font-bold">Jenis Barang</p>
+              <p id="adm-inv-jenis" class="text-2xl sm:text-3xl font-extrabold mt-1">5</p>
+            </div>
+
+            <div class="bg-[#004D7A] text-white rounded-2xl p-4 sm:p-5 text-center shadow-md">
+              <p class="text-xs sm:text-sm font-bold">Perlu Perbaikan</p>
+              <p id="adm-inv-perbaikan" class="text-2xl sm:text-3xl font-extrabold mt-1">3</p>
+            </div>
+
+            <div class="bg-[#004D7A] text-white rounded-2xl p-4 sm:p-5 text-center shadow-md">
+              <p class="text-xs sm:text-sm font-bold">Total Unit</p>
+              <p id="adm-inv-total" class="text-2xl sm:text-3xl font-extrabold mt-1">45</p>
+            </div>
+
+            <div class="bg-[#004D7A] text-white rounded-2xl p-4 sm:p-5 text-center shadow-md">
+              <p class="text-xs sm:text-sm font-bold">Rusak</p>
+              <p id="adm-inv-rusak" class="text-2xl sm:text-3xl font-extrabold text-[#DC2626] mt-1">1</p>
+            </div>
+          </div>
+
+          <!-- Tabel Daftar Inventaris -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/60 overflow-x-auto">
+            <table class="w-full text-center font-serif-masjid text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-3 px-2 font-bold">Kode</th>
+                  <th class="py-3 px-2 font-bold">Nama Barang</th>
+                  <th class="py-3 px-2 font-bold">Tersedia</th>
+                  <th class="py-3 px-2 font-bold">Kondisi</th>
+                  <th class="py-3 px-2 font-bold">Lokasi</th>
+                  <th class="py-3 px-2 font-bold">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-inv-tbody" class="divide-y divide-slate-200">
+                <!-- Baris inventaris dirender otomatis oleh JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- KOLOM KANAN (4 Kolom): FORM TAMBAH / UBAH BARANG -->
+        <div class="lg:col-span-4 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/60 space-y-4 font-serif-masjid">
+          <h2 id="inv-form-title" class="text-xl font-bold text-[#004D7A] text-center">Tambah Barang</h2>
+
+          <div>
+            <label class="block text-xs font-bold text-[#004D7A] mb-1.5">Kode Barang</label>
+            <input type="text" id="inv-input-kode" placeholder="Contoh: 6 atau INV-006" class="w-full bg-[#FAF5E6] text-slate-800 placeholder-slate-400 text-xs px-4 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A]">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#004D7A] mb-1.5">Nama Barang</label>
+            <input type="text" id="inv-input-nama" placeholder="Masukkan nama barang..." class="w-full bg-[#FAF5E6] text-slate-800 placeholder-slate-400 text-xs px-4 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A]">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-[#004D7A] mb-1.5">Jumlah Total</label>
+              <input type="number" id="inv-input-total" min="1" placeholder="0" class="w-full bg-[#FAF5E6] text-slate-800 placeholder-slate-400 text-xs px-3.5 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A]">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#004D7A] mb-1.5">Jumlah Tersedia</label>
+              <input type="number" id="inv-input-tersedia" min="0" placeholder="0" class="w-full bg-[#FAF5E6] text-slate-800 placeholder-slate-400 text-xs px-3.5 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A]">
+            </div>
+          </div>
+
+          <!-- Pilihan Kondisi Pil -->
+          <div>
+            <label class="block text-xs font-bold text-[#004D7A] mb-2">Kondisi</label>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="cond-pill-Baik" onclick="setInvFormCondition('Baik')" class="px-3.5 py-1 rounded-full text-[11px] font-bold bg-[#F0F7EE] text-[#4D7C3E] border-2 border-[#7ED957] transition">
+                Baik
+              </button>
+              <button type="button" id="cond-pill-Perlu perbaikan" onclick="setInvFormCondition('Perlu perbaikan')" class="px-3.5 py-1 rounded-full text-[11px] font-bold bg-[#FEF6E6] text-[#D97706] border-2 border-transparent transition">
+                Perlu perbaikan
+              </button>
+              <button type="button" id="cond-pill-Rusak" onclick="setInvFormCondition('Rusak')" class="px-3.5 py-1 rounded-full text-[11px] font-bold bg-[#F5B7B7] text-[#CC0000] border-2 border-transparent transition">
+                Rusak
+              </button>
+            </div>
+          </div>
+
+          <!-- Lokasi (opsional) -->
+          <div>
+            <label class="block text-xs font-bold text-[#004D7A] mb-1.5">Lokasi (opsional)</label>
+            <textarea id="inv-input-lokasi" rows="2" placeholder="Contoh: Gudang" class="w-full bg-[#FAF5E6] text-slate-800 placeholder-slate-400 text-xs px-4 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A]"></textarea>
+          </div>
+
+          <!-- Tombol Bawah: Batal & Simpan Barang -->
+          <div class="flex items-center justify-end gap-3 pt-3">
+            <button type="button" onclick="resetInvForm()" class="px-5 py-2 rounded-xl bg-white border border-[#004D7A] text-slate-600 hover:bg-slate-50 font-bold text-xs transition">
+              Batal
+            </button>
+            <button type="button" onclick="saveAdminInventory()" class="px-6 py-2 rounded-xl bg-[#486284] hover:bg-[#004D7A] text-white font-bold text-xs shadow transition">
+              Simpan Barang
+            </button>
+          </div>
+        </div>
+
+      </div>
+
     </section>
 
-    <section id="view-dokumentasi" class="admin-view hidden bg-white rounded-2xl p-8 shadow-sm text-center">
-      <h2 class="font-serif-masjid text-2xl font-bold text-[#004D7A]">Kelola Dokumentasi Galeri</h2>
-      <p class="text-sm text-slate-500 mt-1">Panel siap diisi dengan desain halaman Dokumentasi.</p>
+    <!-- ========================================================= -->
+    <!-- VIEW 6: KELOLA DOKUMENTASI GALERI (SESUAI DESAIN)         -->
+    <!-- ========================================================= -->
+    <section id="view-dokumentasi" class="admin-view hidden space-y-6">
+      
+      <!-- Header: Judul Kiri + Kotak Cari & Tombol Unggah Dokumentasi Kanan -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-serif-masjid text-2xl sm:text-3xl font-bold text-[#004D7A]">
+            Dokumentasi
+          </h1>
+          <p class="font-serif-masjid text-xs sm:text-sm font-bold text-slate-800 mt-1.5">
+            Kamis, 10 Desember 2026
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="relative w-full sm:w-72">
+            <input 
+              type="text" 
+              id="dok-search-input" 
+              oninput="renderAdminDokumentasi()" 
+              placeholder="Cari Dokumentasi" 
+              class="w-full bg-transparent text-slate-800 placeholder-slate-700 font-serif-masjid text-xs sm:text-sm font-bold pl-4 pr-10 py-2.5 rounded-xl border border-[#004D7A] focus:outline-none focus:ring-2 focus:ring-[#004D7A]"
+            >
+            <i data-lucide="search" class="w-4 h-4 text-slate-800 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+          </div>
+
+          <button 
+            type="button" 
+            onclick="document.getElementById('dok-input-judul').focus()" 
+            class="bg-[#486284] hover:bg-[#004D7A] text-white font-serif-masjid text-xs sm:text-sm font-bold px-6 py-2.5 rounded-xl shadow transition">
+            Unggah Dokumentasi
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid 2 Kolom: Kartu Unggah Dokumentasi (Kiri) + Dokumentasi Masjid (Kanan) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- KOLOM KIRI (6 Kolom): KARTU PUTIH UNGGAH DOKUMENTASI -->
+        <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/60 space-y-4 font-serif-masjid">
+          <h2 id="dok-form-title" class="text-xl font-bold text-slate-900">Unggah Dokumentasi</h2>
+
+          <!-- Judul Kegiatan -->
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">Judul Kegiatan</label>
+            <input 
+              type="text" 
+              id="dok-input-judul" 
+              placeholder="Contoh: Peringatan Maulid Nabi" 
+              class="w-full bg-[#DCDCDC] focus:bg-white text-slate-800 placeholder-slate-500 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A] transition"
+            >
+          </div>
+
+          <!-- Baris Tanggal Kegiatan & Kategori -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+            <div class="sm:col-span-7">
+              <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">Tanggal Kegiatan</label>
+              <input 
+                type="text" 
+                id="dok-input-tanggal" 
+                placeholder="Contoh: 15 Desember 2026" 
+                class="w-full bg-[#DCDCDC] focus:bg-white text-slate-800 placeholder-slate-500 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A] transition"
+              >
+            </div>
+
+            <div class="sm:col-span-5">
+              <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">Kategori</label>
+              <div class="relative">
+                <select id="dok-input-kategori" class="appearance-none w-full bg-[#DCDCDC] focus:bg-white text-slate-900 text-xs sm:text-sm font-bold pl-3.5 pr-9 py-2.5 rounded-xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#004D7A] transition">
+                  <option value="Kegiatan umum" selected>Kegiatan umum</option>
+                  <option value="Kajian">Kajian</option>
+                  <option value="Sosial">Sosial</option>
+                  <option value="Fasilitas">Fasilitas</option>
+                </select>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-800 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dokumentasi (Upload Gambar / Drag & Drop Area Besar) -->
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">Dokumentasi (Upload Gambar)</label>
+            <input type="file" id="dok-input-file" accept="image/*" onchange="handleDokFileUpload(this)" class="hidden">
+            <div 
+              id="dok-dropzone"
+              onclick="document.getElementById('dok-input-file').click()"
+              ondragover="event.preventDefault(); this.classList.add('ring-2', 'ring-[#004D7A]');"
+              ondragleave="this.classList.remove('ring-2', 'ring-[#004D7A]');"
+              ondrop="handleDokDrop(event)"
+              class="w-full h-36 bg-[#DCDCDC] hover:bg-slate-300/80 rounded-2xl p-4 cursor-pointer transition flex flex-col justify-between">
+              <span id="dok-file-label" class="text-xs sm:text-sm font-bold text-slate-900">Pilih File / Drag & Drop Gambar</span>
+              <span class="text-[11px] text-slate-600 self-end">Format JPG, PNG, WebP (Maks. 5MB)</span>
+            </div>
+          </div>
+
+          <!-- Ringkasan Singkat -->
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">Ringkasan Singkat</label>
+            <input 
+              type="text" 
+              id="dok-input-ringkasan" 
+              placeholder="Tulis deskripsi singkat kegiatan..." 
+              class="w-full bg-[#DCDCDC] focus:bg-white text-slate-800 placeholder-slate-500 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004D7A] transition"
+            >
+          </div>
+
+          <!-- Tombol Bawah: Batal & Unggah -->
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button type="button" onclick="resetDokForm()" class="px-6 py-2 rounded-xl bg-[#FAF5E6] hover:bg-amber-100 text-slate-900 font-bold text-xs transition">
+              Batal
+            </button>
+            <button type="button" id="btn-submit-dok" onclick="saveAdminDokumentasi()" class="px-7 py-2 rounded-xl bg-[#486284] hover:bg-[#004D7A] text-white font-bold text-xs shadow transition">
+              Unggah
+            </button>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN (6 Kolom): DOKUMENTASI MASJID -->
+        <div class="lg:col-span-6 space-y-4 font-serif-masjid">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">Dokumentasi Masjid</h2>
+
+          <div id="admin-dok-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Kartu dokumentasi galeri dirender otomatis oleh JavaScript -->
+          </div>
+        </div>
+
+      </div>
+
     </section>
 
   </main>
@@ -722,8 +1273,752 @@
       setTimeout(() => toast.classList.add('hidden'), 3000);
     }
 
+    // 4. Data & Logika Menu Transaksi Keuangan
+    const adminTransactions = [
+      {
+        tanggal: "14 Juli",
+        bulan: "Juli",
+        keterangan: "Kotak Amal Jumat",
+        jenis: "masuk",
+        nominal: 2500000,
+        notaUrl: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        tanggal: "18 Juli",
+        bulan: "Juli",
+        keterangan: "Kotak Amal Jumat",
+        jenis: "masuk",
+        nominal: 3100000,
+        notaUrl: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        tanggal: "19 Juli",
+        bulan: "Juli",
+        keterangan: "Tagihan Listrik",
+        jenis: "keluar",
+        nominal: 850000,
+        notaUrl: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        tanggal: "22 Juli",
+        bulan: "Juli",
+        keterangan: "Sedekah Jamaah",
+        jenis: "masuk",
+        nominal: 1500000,
+        notaUrl: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        tanggal: "24 Juli",
+        bulan: "Juli",
+        keterangan: "Perbaikan",
+        jenis: "keluar",
+        nominal: 600000,
+        notaUrl: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        tanggal: "27 Juli",
+        bulan: "Juli",
+        keterangan: "Honor Marbot",
+        jenis: "keluar",
+        nominal: 1500000,
+        notaUrl: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        tanggal: "30 Juli",
+        bulan: "Juli",
+        keterangan: "Perbaikan",
+        jenis: "keluar",
+        nominal: 450000,
+        notaUrl: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    let trxFormType = "masuk";
+    let uploadedNotaDataUrl = "";
+
+    function renderAdminTransactions() {
+      const keyword = document.getElementById('trx-search-input').value.toLowerCase().trim();
+      const monthFilter = document.getElementById('trx-month-filter').value;
+      const tbody = document.getElementById('admin-trx-tbody');
+
+      const filtered = adminTransactions.filter(item => {
+        const matchKey = item.keterangan.toLowerCase().includes(keyword) || item.tanggal.toLowerCase().includes(keyword);
+        const matchMonth = (monthFilter === "semua") || (item.bulan === monthFilter);
+        return matchKey && matchMonth;
+      });
+
+      tbody.innerHTML = "";
+
+      filtered.forEach((item, idx) => {
+        const isMasuk = item.jenis === "masuk";
+        const badgeHtml = isMasuk
+          ? `<span class="inline-block px-5 py-1 rounded-xl text-xs font-bold bg-[#F0F7EE] text-slate-500">Masuk</span>`
+          : `<span class="inline-block px-5 py-1 rounded-xl text-xs font-bold bg-[#F5B7B7] text-[#CC0000]">Keluar</span>`;
+
+        const nominalHtml = isMasuk
+          ? `<span class="font-bold text-[#4D7C3E]">+Rp ${item.nominal.toLocaleString('id-ID')}</span>`
+          : `<span class="font-bold text-[#CC0000]">-Rp ${item.nominal.toLocaleString('id-ID')}</span>`;
+
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50 transition";
+        tr.innerHTML = `
+          <td class="py-3.5 px-3 text-left font-bold text-slate-500">${item.tanggal}</td>
+          <td class="py-3.5 px-3 text-left font-bold text-[#004D7A]">${item.keterangan}</td>
+          <td class="py-3.5 px-3">${badgeHtml}</td>
+          <td class="py-3.5 px-3 text-xs sm:text-sm">${nominalHtml}</td>
+          <td class="py-3.5 px-3">
+            <button onclick="openNotaPreview(${idx})" class="text-xs sm:text-sm font-bold text-slate-500 hover:text-[#004D7A] underline">
+              lihat nota
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openTrxModal() {
+      uploadedNotaDataUrl = "";
+      document.getElementById('trx-input-nominal').value = "";
+      document.getElementById('trx-input-kategori').value = "";
+      document.getElementById('trx-input-tanggal').value = "";
+      document.getElementById('trx-input-keterangan').value = "";
+      document.getElementById('nota-upload-label').textContent = "Unggah Nota";
+      document.getElementById('nota-file-sub').textContent = "Klik untuk memilih foto struk/kwitansi (JPG/PNG)";
+      setTrxFormType('masuk');
+      document.getElementById('trx-modal').classList.remove('hidden');
+    }
+
+    function closeTrxModal() {
+      document.getElementById('trx-modal').classList.add('hidden');
+    }
+
+    function setTrxFormType(type) {
+      trxFormType = type;
+      const btnMasuk = document.getElementById('btn-trx-masuk');
+      const btnKeluar = document.getElementById('btn-trx-keluar');
+
+      if (type === 'masuk') {
+        btnMasuk.className = "py-3 px-4 rounded-xl font-bold text-base sm:text-lg text-white bg-[#7ED957] ring-4 ring-[#7ED957]/40 shadow transition";
+        btnKeluar.className = "py-3 px-4 rounded-xl font-bold text-base sm:text-lg text-white bg-[#FF5757] opacity-60 hover:opacity-100 shadow transition";
+      } else {
+        btnKeluar.className = "py-3 px-4 rounded-xl font-bold text-base sm:text-lg text-white bg-[#FF5757] ring-4 ring-[#FF5757]/40 shadow transition";
+        btnMasuk.className = "py-3 px-4 rounded-xl font-bold text-base sm:text-lg text-white bg-[#7ED957] opacity-60 hover:opacity-100 shadow transition";
+      }
+    }
+
+    function handleNotaUpload(input) {
+      const file = input.files[0];
+      if (!file) return;
+      document.getElementById('nota-upload-label').textContent = "Nota Terpilih ✓";
+      document.getElementById('nota-file-sub').textContent = file.name;
+
+      const reader = new FileReader();
+      reader.onload = (e) => { uploadedNotaDataUrl = e.target.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function saveNewTransaction() {
+      const nominal = parseInt(document.getElementById('trx-input-nominal').value, 10);
+      const kategori = document.getElementById('trx-input-kategori').value;
+      const rawTanggal = document.getElementById('trx-input-tanggal').value;
+      const ket = document.getElementById('trx-input-keterangan').value.trim() || kategori || "Transaksi Masjid";
+
+      if (!nominal || nominal <= 0) {
+        showToast("Masukkan nominal transaksi yang valid!");
+        return;
+      }
+
+      // Format tanggal sederhana (misal "10 Desember")
+      let formattedDate = "10 Desember";
+      if (rawTanggal) {
+        const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        const d = new Date(rawTanggal);
+        if (!isNaN(d)) {
+          formattedDate = `${d.getDate()} ${months[d.getMonth()]}`;
+        }
+      }
+
+      adminTransactions.unshift({
+        tanggal: formattedDate,
+        bulan: "Desember",
+        keterangan: ket,
+        jenis: trxFormType,
+        nominal: nominal,
+        notaUrl: uploadedNotaDataUrl || "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80"
+      });
+
+      closeTrxModal();
+      renderAdminTransactions();
+      showToast("Transaksi baru berhasil dicatat!");
+    }
+
+    function openNotaPreview(index) {
+      const item = adminTransactions[index];
+      if (!item) return;
+      document.getElementById('preview-nota-title').textContent = `Nota: ${item.keterangan} (${item.tanggal})`;
+      document.getElementById('preview-nota-img').src = item.notaUrl;
+      document.getElementById('nota-preview-modal').classList.remove('hidden');
+    }
+
+    // Render awal tabel transaksi
+    renderAdminTransactions();
     // Render awal tabel jadwal marbot
     renderMarbotAdminTable();
+
+    // 5. Data & Logika Menu Tulis Konten Edukasi
+    const adminEdukasiList = [
+      {
+        id: 1,
+        kategori: "Fiqih",
+        status: "Publish",
+        judul: "Tata Cara Wudhu",
+        url: "https://masjidku.id/edukasi/tata-cara-wudhu",
+        ringkasan: "Panduan lengkap rukun dan sunnah wudhu sesuai tuntunan.",
+        thumbnail: ""
+      },
+      {
+        id: 2,
+        kategori: "Akhlak",
+        status: "Publish",
+        judul: "Adab Bertetangga",
+        url: "https://masjidku.id/edukasi/adab-bertetangga",
+        ringkasan: "Menjaga kerukunan dan saling memuliakan antartetangga.",
+        thumbnail: ""
+      },
+      {
+        id: 3,
+        kategori: "Fiqih",
+        status: "Draft",
+        judul: "Tata Cara Shalat",
+        url: "https://masjidku.id/edukasi/tata-cara-shalat",
+        ringkasan: "Bacaan dan gerakan shalat berjamaah yang tuma'ninah.",
+        thumbnail: ""
+      },
+      {
+        id: 4,
+        kategori: "Muamalah",
+        status: "Publish",
+        judul: "Zakat Mal",
+        url: "https://masjidku.id/edukasi/zakat-mal",
+        ringkasan: "Ketentuan nisab, haul, dan cara penyaluran zakat harta.",
+        thumbnail: ""
+      }
+    ];
+
+    let editingEdukasiId = null;
+    let uploadedEduThumbUrl = "";
+
+    function renderAdminEdukasi() {
+      const keyword = document.getElementById('edukasi-search-input').value.toLowerCase().trim();
+      const grid = document.getElementById('admin-edukasi-grid');
+
+      const filtered = adminEdukasiList.filter(item =>
+        item.judul.toLowerCase().includes(keyword) ||
+        item.kategori.toLowerCase().includes(keyword) ||
+        item.status.toLowerCase().includes(keyword)
+      );
+
+      grid.innerHTML = "";
+
+      filtered.forEach(item => {
+        // Placeholder ilustrasi langit & bukit hijau persis seperti mockup jika belum upload gambar custom
+        const thumbHtml = item.thumbnail
+          ? `<img src="${item.thumbnail}" alt="${item.judul}" class="w-full h-full object-cover">`
+          : `
+            <div class="w-full h-full bg-gradient-to-b from-[#BCE3FA] to-[#E6F4FD] relative overflow-hidden">
+              <div class="w-7 h-4 bg-white rounded-full absolute top-3 left-4 opacity-90"></div>
+              <div class="w-10 h-5 bg-white rounded-full absolute top-2.5 left-14 opacity-95"></div>
+              <div class="w-32 h-14 bg-[#A8CC45] rounded-full absolute -bottom-6 -left-4"></div>
+              <div class="w-36 h-16 bg-[#7AA31E] rounded-full absolute -bottom-7 -right-4"></div>
+            </div>
+          `;
+
+        const card = document.createElement('div');
+        card.className = "space-y-2";
+        card.innerHTML = `
+          <!-- Kotak Thumbnail -->
+          <div class="h-28 rounded-2xl overflow-hidden shadow-sm border border-slate-200/70">
+            ${thumbHtml}
+          </div>
+
+          <!-- Info Kategori | Status & Judul -->
+          <div class="px-0.5">
+            <p class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+              <span>${item.kategori}</span>
+              <span class="text-slate-500">|</span>
+              <button onclick="toggleEdukasiStatus(${item.id})" title="Klik untuk ubah status Publish/Draft" class="hover:underline ${item.status === 'Publish' ? 'text-slate-900' : 'text-amber-700'}">
+                ${item.status}
+              </button>
+            </p>
+            <h3 class="text-xs sm:text-sm font-bold text-slate-900 truncate mt-0.5">${item.judul}</h3>
+          </div>
+
+          <!-- Tombol Edit (Hijau) & Hapus (Merah) -->
+          <div class="flex items-center gap-2.5 pt-0.5">
+            <button onclick="editAdminEdukasi(${item.id})" class="bg-[#7ED957] hover:brightness-95 text-slate-900 font-bold text-xs px-5 py-1.5 rounded-lg shadow-sm transition">
+              Edit
+            </button>
+            <button onclick="deleteAdminEdukasi(${item.id})" class="bg-[#FF5757] hover:brightness-95 text-slate-900 font-bold text-xs px-4 py-1.5 rounded-lg shadow-sm transition">
+              Hapus
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function handleEduThumbUpload(input) {
+      const file = input.files[0];
+      if (!file) return;
+      document.getElementById('edu-thumb-label').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = (e) => { uploadedEduThumbUrl = e.target.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function handleEduDrop(e) {
+      e.preventDefault();
+      document.getElementById('edu-dropzone').classList.remove('ring-2', 'ring-[#004D7A]');
+      const file = e.dataTransfer.files[0];
+      if (!file) return;
+      document.getElementById('edu-thumb-label').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = (ev) => { uploadedEduThumbUrl = ev.target.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAdminEdukasi() {
+      const judul = document.getElementById('edu-input-judul').value.trim();
+      const url = document.getElementById('edu-input-url').value.trim();
+      const kategori = document.getElementById('edu-input-kategori').value;
+      const ringkasan = document.getElementById('edu-input-ringkasan').value.trim();
+
+      if (!judul) {
+        showToast("Judul konten edukasi wajib diisi!");
+        return;
+      }
+
+      if (editingEdukasiId !== null) {
+        const target = adminEdukasiList.find(i => i.id === editingEdukasiId);
+        if (target) {
+          target.judul = judul;
+          target.url = url;
+          target.kategori = kategori;
+          target.ringkasan = ringkasan;
+          if (uploadedEduThumbUrl) target.thumbnail = uploadedEduThumbUrl;
+        }
+        showToast(`Konten "${judul}" berhasil diperbarui!`);
+      } else {
+        adminEdukasiList.unshift({
+          id: Date.now(),
+          kategori: kategori,
+          status: "Publish",
+          judul: judul,
+          url: url,
+          ringkasan: ringkasan,
+          thumbnail: uploadedEduThumbUrl
+        });
+        showToast(`Konten "${judul}" berhasil diunggah!`);
+      }
+
+      resetEdukasiForm();
+      renderAdminEdukasi();
+    }
+
+    function editAdminEdukasi(id) {
+      const item = adminEdukasiList.find(i => i.id === id);
+      if (!item) return;
+
+      editingEdukasiId = id;
+      uploadedEduThumbUrl = item.thumbnail;
+      document.getElementById('edu-input-judul').value = item.judul;
+      document.getElementById('edu-input-url').value = item.url;
+      document.getElementById('edu-input-kategori').value = item.kategori;
+      document.getElementById('edu-input-ringkasan').value = item.ringkasan;
+      document.getElementById('edu-thumb-label').textContent = item.thumbnail ? "Gambar tersimpan (klik untuk ganti)" : "Pilih File / Drag & Drop Gambar";
+
+      document.getElementById('btn-submit-edukasi').textContent = "Simpan Perubahan";
+      document.getElementById('btn-cancel-edit-edukasi').classList.remove('hidden');
+    }
+
+    function resetEdukasiForm() {
+      editingEdukasiId = null;
+      uploadedEduThumbUrl = "";
+      document.getElementById('edu-input-judul').value = "";
+      document.getElementById('edu-input-url').value = "";
+      document.getElementById('edu-input-kategori').value = "Fiqih";
+      document.getElementById('edu-input-ringkasan').value = "";
+      document.getElementById('edu-thumb-label').textContent = "Pilih File / Drag & Drop Gambar";
+      document.getElementById('btn-submit-edukasi').textContent = "Unggah Konten";
+      document.getElementById('btn-cancel-edit-edukasi').classList.add('hidden');
+    }
+
+    function deleteAdminEdukasi(id) {
+      const idx = adminEdukasiList.findIndex(i => i.id === id);
+      if (idx !== -1) {
+        const deletedTitle = adminEdukasiList[idx].judul;
+        adminEdukasiList.splice(idx, 1);
+        renderAdminEdukasi();
+        showToast(`Konten "${deletedTitle}" dihapus.`);
+      }
+    }
+
+    function toggleEdukasiStatus(id) {
+      const item = adminEdukasiList.find(i => i.id === id);
+      if (item) {
+        item.status = (item.status === "Publish") ? "Draft" : "Publish";
+        renderAdminEdukasi();
+        showToast(`Status "${item.judul}" diubah menjadi ${item.status}.`);
+      }
+    }
+
+    // Render awal daftar edukasi
+    renderAdminEdukasi();
+
+    // 6. Data & Logika Menu Inventaris Admin
+    const adminInventoryList = [
+      { kode: "1", nama: "Karpet Sholat", tersedia: 10, total: 10, kondisi: "Baik", lokasi: "Gudang" },
+      { kode: "2", nama: "Pengeras Suara", tersedia: 3, total: 3, kondisi: "Perlu perbaikan", lokasi: "Gudang" },
+      { kode: "3", nama: "Kipas Angin", tersedia: 1, total: 2, kondisi: "Rusak", lokasi: "Gudang" },
+      { kode: "4", nama: "Mukena", tersedia: 8, total: 12, kondisi: "Baik", lokasi: "Lemari" },
+      { kode: "5", nama: "Kursi Lipat", tersedia: 5, total: 5, kondisi: "Baik", lokasi: "" }
+    ];
+
+    let selectedInvCondition = "Baik";
+    let editingInvIndex = null;
+
+    function updateAdminInvStats() {
+      const jenis = adminInventoryList.length;
+      const totalUnit = adminInventoryList.reduce((acc, i) => acc + i.total, 0);
+      const perbaikan = adminInventoryList.filter(i => i.kondisi === "Perlu perbaikan").length;
+      const rusak = adminInventoryList.filter(i => i.kondisi === "Rusak").length;
+
+      document.getElementById('adm-inv-jenis').textContent = jenis;
+      document.getElementById('adm-inv-total').textContent = totalUnit;
+      document.getElementById('adm-inv-perbaikan').textContent = perbaikan;
+      document.getElementById('adm-inv-rusak').textContent = rusak;
+    }
+
+    function renderAdminInventory() {
+      updateAdminInvStats();
+      const tbody = document.getElementById('admin-inv-tbody');
+      tbody.innerHTML = "";
+
+      adminInventoryList.forEach((item, idx) => {
+        let badgeHtml = "";
+        if (item.kondisi === "Baik") {
+          badgeHtml = `<span class="inline-block px-4 py-1 rounded-full text-[11px] font-bold bg-[#F0F7EE] text-[#4D7C3E]">Baik</span>`;
+        } else if (item.kondisi === "Perlu perbaikan") {
+          badgeHtml = `<span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold bg-[#FEF6E6] text-[#D97706] leading-tight">Perlu<br>perbaikan</span>`;
+        } else {
+          badgeHtml = `<span class="inline-block px-4 py-1 rounded-full text-[11px] font-bold bg-[#F5B7B7] text-[#CC0000]">Rusak</span>`;
+        }
+
+        const lokasiHtml = item.lokasi
+          ? `<span class="font-bold text-slate-600">${item.lokasi}</span>`
+          : `<span class="text-slate-400 italic text-[11px]">Belum diisi</span>`;
+
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50 transition";
+        tr.innerHTML = `
+          <td class="py-3 px-2 font-bold text-slate-500">${item.kode}</td>
+          <td class="py-3 px-2 font-bold text-slate-900">${item.nama}</td>
+          <td class="py-3 px-2 font-bold text-slate-600">${item.tersedia} / ${item.total}</td>
+          <td class="py-3 px-2">${badgeHtml}</td>
+          <td class="py-3 px-2">${lokasiHtml}</td>
+          <td class="py-3 px-2">
+            <div class="flex items-center justify-center gap-1.5">
+              <button onclick="editAdminInv(${idx})" class="px-2.5 py-0.5 rounded-md border border-[#004D7A] text-slate-700 hover:bg-[#004D7A] hover:text-white text-[11px] font-bold transition">
+                Ubah
+              </button>
+              <button onclick="deleteAdminInv(${idx})" class="px-2.5 py-0.5 rounded-md border border-[#CC0000] text-[#CC0000] hover:bg-[#CC0000] hover:text-white text-[11px] font-bold transition">
+                Hapus
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function setInvFormCondition(cond) {
+      selectedInvCondition = cond;
+      const allConds = ["Baik", "Perlu perbaikan", "Rusak"];
+      allConds.forEach(c => {
+        const el = document.getElementById(`cond-pill-${c}`);
+        if (c === cond) {
+          el.classList.add('ring-2', 'ring-[#004D7A]', 'scale-105');
+        } else {
+          el.classList.remove('ring-2', 'ring-[#004D7A]', 'scale-105');
+        }
+      });
+    }
+
+    function saveAdminInventory() {
+      const kode = document.getElementById('inv-input-kode').value.trim() || String(adminInventoryList.length + 1);
+      const nama = document.getElementById('inv-input-nama').value.trim();
+      const total = parseInt(document.getElementById('inv-input-total').value, 10) || 0;
+      const tersedia = parseInt(document.getElementById('inv-input-tersedia').value, 10) || 0;
+      const lokasi = document.getElementById('inv-input-lokasi').value.trim();
+
+      if (!nama || total <= 0) {
+        showToast("Nama barang dan jumlah total wajib diisi!");
+        return;
+      }
+
+      const payload = {
+        kode,
+        nama,
+        total,
+        tersedia: Math.min(tersedia, total),
+        kondisi: selectedInvCondition,
+        lokasi
+      };
+
+      if (editingInvIndex !== null) {
+        adminInventoryList[editingInvIndex] = payload;
+        showToast(`Data "${nama}" berhasil diperbarui!`);
+      } else {
+        adminInventoryList.push(payload);
+        showToast(`Barang "${nama}" ditambahkan ke inventaris!`);
+      }
+
+      resetInvForm();
+      renderAdminInventory();
+    }
+
+    function editAdminInv(idx) {
+      const item = adminInventoryList[idx];
+      if (!item) return;
+      editingInvIndex = idx;
+      document.getElementById('inv-form-title').textContent = "Ubah Barang";
+      document.getElementById('inv-input-kode').value = item.kode;
+      document.getElementById('inv-input-nama').value = item.nama;
+      document.getElementById('inv-input-total').value = item.total;
+      document.getElementById('inv-input-tersedia').value = item.tersedia;
+      document.getElementById('inv-input-lokasi').value = item.lokasi;
+      setInvFormCondition(item.kondisi);
+    }
+
+    function resetInvForm() {
+      editingInvIndex = null;
+      document.getElementById('inv-form-title').textContent = "Tambah Barang";
+      document.getElementById('inv-input-kode').value = "";
+      document.getElementById('inv-input-nama').value = "";
+      document.getElementById('inv-input-total').value = "";
+      document.getElementById('inv-input-tersedia').value = "";
+      document.getElementById('inv-input-lokasi').value = "";
+      setInvFormCondition("Baik");
+    }
+
+    function deleteAdminInv(idx) {
+      const removed = adminInventoryList.splice(idx, 1);
+      renderAdminInventory();
+      if (removed.length) showToast(`Barang "${removed[0].nama}" dihapus.`);
+    }
+
+    function exportInventoryCSV() {
+      let csv = "Kode,Nama Barang,Tersedia,Total,Kondisi,Lokasi\n";
+      adminInventoryList.forEach(i => {
+        csv += `"${i.kode}","${i.nama}",${i.tersedia},${i.total},"${i.kondisi}","${i.lokasi || 'Belum diisi'}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = "Inventaris_Masjidku_2026.csv";
+      link.click();
+      showToast("Data inventaris berhasil diekspor ke CSV!");
+    }
+
+    // 7. Data & Logika Menu Dokumentasi Galeri Admin
+    const adminDokumentasiList = [
+      {
+        id: 1,
+        judul: "Peringatan Isra Miraj",
+        tanggal: "16 Januari 2026",
+        kategori: "Kegiatan umum",
+        ringkasan: "Tabligh akbar peringatan Isra Miraj bersama jamaah.",
+        gambar: ""
+      },
+      {
+        id: 2,
+        judul: "Gotong Royong",
+        tanggal: "10 Februari 2026",
+        kategori: "Fasilitas",
+        ringkasan: "Kerja bakti membersihkan area utama dan tempat wudhu.",
+        gambar: ""
+      },
+      {
+        id: 3,
+        judul: "Itikaf Ramadhan",
+        tanggal: "",
+        kategori: "Kajian",
+        ringkasan: "Kegiatan qiyamul lail dan tadarus 10 malam terakhir.",
+        gambar: ""
+      },
+      {
+        id: 4,
+        judul: "Penyaluran Zakat",
+        tanggal: "20 Maret 2026",
+        kategori: "Sosial",
+        ringkasan: "Distribusi paket zakat fitrah dan sembako untuk mustahik.",
+        gambar: ""
+      }
+    ];
+
+    let editingDokId = null;
+    let uploadedDokImgUrl = "";
+
+    function renderAdminDokumentasi() {
+      const keyword = document.getElementById('dok-search-input').value.toLowerCase().trim();
+      const grid = document.getElementById('admin-dok-grid');
+
+      const filtered = adminDokumentasiList.filter(item =>
+        item.judul.toLowerCase().includes(keyword) ||
+        item.kategori.toLowerCase().includes(keyword) ||
+        item.tanggal.toLowerCase().includes(keyword)
+      );
+
+      grid.innerHTML = "";
+
+      filtered.forEach(item => {
+        const imgHtml = item.gambar
+          ? `<img src="${item.gambar}" alt="${item.judul}" class="w-full h-full object-cover">`
+          : `
+            <div class="w-full h-full bg-gradient-to-b from-[#BCE3FA] to-[#E6F4FD] relative overflow-hidden">
+              <div class="w-7 h-4 bg-white rounded-full absolute top-3 left-4 opacity-90"></div>
+              <div class="w-10 h-5 bg-white rounded-full absolute top-2.5 left-14 opacity-95"></div>
+              <div class="w-32 h-14 bg-[#A8CC45] rounded-full absolute -bottom-6 -left-4"></div>
+              <div class="w-36 h-16 bg-[#7AA31E] rounded-full absolute -bottom-7 -right-4"></div>
+            </div>
+          `;
+
+        const tanggalHtml = item.tanggal
+          ? `<p class="text-xs font-bold text-slate-800 mt-0.5">${item.tanggal}</p>`
+          : `<p class="text-xs font-bold text-slate-400 mt-0.5">Masukan Tanggal</p>`;
+
+        const card = document.createElement('div');
+        card.className = "space-y-2";
+        card.innerHTML = `
+          <div class="h-28 rounded-2xl overflow-hidden shadow-sm border border-slate-200/70">
+            ${imgHtml}
+          </div>
+
+          <div class="px-0.5">
+            <h3 class="text-xs sm:text-sm font-bold text-slate-900 truncate">${item.judul}</h3>
+            ${tanggalHtml}
+          </div>
+
+          <div class="flex items-center gap-2.5 pt-0.5">
+            <button onclick="editAdminDok(${item.id})" class="bg-[#7ED957] hover:brightness-95 text-slate-900 font-bold text-xs px-5 py-1.5 rounded-lg shadow-sm transition">
+              Edit
+            </button>
+            <button onclick="deleteAdminDok(${item.id})" class="bg-[#FF5757] hover:brightness-95 text-slate-900 font-bold text-xs px-4 py-1.5 rounded-lg shadow-sm transition">
+              Hapus
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function handleDokFileUpload(input) {
+      const file = input.files[0];
+      if (!file) return;
+      document.getElementById('dok-file-label').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = (e) => { uploadedDokImgUrl = e.target.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function handleDokDrop(e) {
+      e.preventDefault();
+      document.getElementById('dok-dropzone').classList.remove('ring-2', 'ring-[#004D7A]');
+      const file = e.dataTransfer.files[0];
+      if (!file) return;
+      document.getElementById('dok-file-label').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = (ev) => { uploadedDokImgUrl = ev.target.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAdminDokumentasi() {
+      const judul = document.getElementById('dok-input-judul').value.trim();
+      const tanggal = document.getElementById('dok-input-tanggal').value.trim();
+      const kategori = document.getElementById('dok-input-kategori').value;
+      const ringkasan = document.getElementById('dok-input-ringkasan').value.trim();
+
+      if (!judul) {
+        showToast("Judul kegiatan dokumentasi wajib diisi!");
+        return;
+      }
+
+      if (editingDokId !== null) {
+        const target = adminDokumentasiList.find(d => d.id === editingDokId);
+        if (target) {
+          target.judul = judul;
+          target.tanggal = tanggal;
+          target.kategori = kategori;
+          target.ringkasan = ringkasan;
+          if (uploadedDokImgUrl) target.gambar = uploadedDokImgUrl;
+        }
+        showToast(`Dokumentasi "${judul}" berhasil diperbarui!`);
+      } else {
+        adminDokumentasiList.unshift({
+          id: Date.now(),
+          judul,
+          tanggal,
+          kategori,
+          ringkasan,
+          gambar: uploadedDokImgUrl
+        });
+        showToast(`Dokumentasi "${judul}" berhasil diunggah!`);
+      }
+
+      resetDokForm();
+      renderAdminDokumentasi();
+    }
+
+    function editAdminDok(id) {
+      const item = adminDokumentasiList.find(d => d.id === id);
+      if (!item) return;
+
+      editingDokId = id;
+      uploadedDokImgUrl = item.gambar;
+      document.getElementById('dok-form-title').textContent = "Edit Dokumentasi";
+      document.getElementById('dok-input-judul').value = item.judul;
+      document.getElementById('dok-input-tanggal').value = item.tanggal;
+      document.getElementById('dok-input-kategori').value = item.kategori;
+      document.getElementById('dok-input-ringkasan').value = item.ringkasan;
+      document.getElementById('dok-file-label').textContent = item.gambar ? "Gambar tersimpan (klik untuk ganti)" : "Pilih File / Drag & Drop Gambar";
+      document.getElementById('btn-submit-dok').textContent = "Simpan";
+    }
+
+    function resetDokForm() {
+      editingDokId = null;
+      uploadedDokImgUrl = "";
+      document.getElementById('dok-form-title').textContent = "Unggah Dokumentasi";
+      document.getElementById('dok-input-judul').value = "";
+      document.getElementById('dok-input-tanggal').value = "";
+      document.getElementById('dok-input-kategori').value = "Kegiatan umum";
+      document.getElementById('dok-input-ringkasan').value = "";
+      document.getElementById('dok-file-label').textContent = "Pilih File / Drag & Drop Gambar";
+      document.getElementById('btn-submit-dok').textContent = "Unggah";
+    }
+
+    function deleteAdminDok(id) {
+      const idx = adminDokumentasiList.findIndex(d => d.id === id);
+      if (idx !== -1) {
+        const deleted = adminDokumentasiList[idx].judul;
+        adminDokumentasiList.splice(idx, 1);
+        renderAdminDokumentasi();
+        showToast(`Dokumentasi "${deleted}" dihapus.`);
+      }
+    }
+
+    // Inisialisasi awal Inventaris & Dokumentasi
+    renderAdminInventory();
+    renderAdminDokumentasi();
   </script>
 </body>
 </html>
