@@ -2019,6 +2019,430 @@
     // Inisialisasi awal Inventaris & Dokumentasi
     renderAdminInventory();
     renderAdminDokumentasi();
+    // =========================================================================
+    // PENGHUBUNG DATABASE LENGKAP (admin-dashboard.html <-> folder MasjidKu/)
+    // =========================================================================
+    const API_DIR = 'MasjidKu';
+    let droppedEduFile = null;
+    let droppedDokFile = null;
+
+    async function sendToPhp(endpoint, options = {}) {
+      const res = await fetch(`${API_DIR}/${endpoint}`, options);
+      const text = await res.text();
+      let json = {};
+      try {
+        json = JSON.parse(text);
+      } catch (_) {
+        console.error(`Respons non-JSON dari ${endpoint}:`, text);
+        throw new Error(`Error server pada ${endpoint} (cek Console F12)`);
+      }
+      if (!res.ok || json.status === 'error') {
+        throw new Error(json.message || `Gagal memproses ${endpoint}`);
+      }
+      return json;
+    }
+
+    // 0. TAMPILKAN NAMA ADMIN & LOGOUT KE BERANDA (index.html)
+    (function initSessionAdmin() {
+      const rawUser = localStorage.getItem('masjidku_user');
+      if (rawUser) {
+        try {
+          const user = JSON.parse(rawUser);
+          const sapaanEl = document.querySelector('#view-dashboard h1');
+          if (sapaanEl && user.nama) {
+            sapaanEl.textContent = `Assalamualaikum, ${user.nama}`;
+          }
+        } catch (_) {}
+      }
+      const logoutBtn = Array.from(document.querySelectorAll('aside a, aside button')).find(
+        (el) => /log\s*out/i.test(el.textContent || '')
+      );
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          localStorage.removeItem('masjidku_user');
+          sessionStorage.clear();
+          window.location.replace('index.html');
+        });
+      }
+    })();
+
+    // 1. KEUANGAN & UPLOAD FOTO NOTA (MasjidKu/keuangan.php)
+    async function loadKeuanganDB() {
+      try {
+        const json = await sendToPhp('keuangan.php', { method: 'GET' });
+        const rows = Array.isArray(json.data) ? json.data : [];
+        let totalMasuk = 0;
+        let totalKeluar = 0;
+        adminTransactions.length = 0;
+
+        rows.forEach((r) => {
+          const nom = Number(r.nominal ?? r.jumlah ?? 0);
+          const jenisStr = String(r.jenis ?? r.tipe ?? '').toLowerCase();
+          const isMasuk = jenisStr.includes('masuk') || jenisStr.includes('pemasukan');
+          if (isMasuk) totalMasuk += nom;
+          else totalKeluar += nom;
+
+          const tglStr = String(r.tanggal ?? r.tgl_transaksi ?? '-');
+          adminTransactions.push({
+            id: r.id,
+            tanggal: tglStr,
+            bulan: tglStr.includes('-07-') ? 'Juli' : 'Desember',
+            keterangan: r.keterangan || r.deskripsi || r.kategori || '-',
+            jenis: isMasuk ? 'masuk' : 'keluar',
+            nominal: nom,
+            notaUrl: r.bukti || r.nota || r.gambar || 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80'
+          });
+        });
+
+        const kartu = document.querySelectorAll('#view-dashboard .grid.lg\\:grid-cols-12 p.font-serif-masjid');
+        if (kartu[0]) kartu[0].textContent = 'Rp ' + (totalMasuk - totalKeluar).toLocaleString('id-ID');
+        if (kartu[1]) kartu[1].textContent = 'Rp ' + totalMasuk.toLocaleString('id-ID');
+        if (kartu[3]) kartu[3].textContent = 'Rp ' + totalKeluar.toLocaleString('id-ID');
+
+        renderAdminTransactions();
+      } catch (err) {
+        console.warn('Load keuangan.php:', err.message);
+      }
+    }
+
+    window.saveNewTransaction = async function () {
+      const nominal = parseInt(document.getElementById('trx-input-nominal').value, 10);
+      const kategori = document.getElementById('trx-input-kategori').value || 'Umum';
+      const tanggal = document.getElementById('trx-input-tanggal').value || new Date().toISOString().slice(0, 10);
+      const keterangan = document.getElementById('trx-input-keterangan').value.trim() || kategori;
+      const fileInput = document.getElementById('trx-input-nota');
+
+      if (!nominal || nominal <= 0) {
+        showToast('Masukkan nominal transaksi yang valid!');
+        return;
+      }
+
+      const fd = new FormData();
+      fd.append('jenis', trxFormType);
+      fd.append('nominal', nominal);
+      fd.append('kategori', kategori);
+      fd.append('tanggal', tanggal);
+      fd.append('keterangan', keterangan);
+      if (fileInput.files && fileInput.files[0]) {
+        fd.append('bukti_file', fileInput.files[0]);
+      }
+
+      try {
+        await sendToPhp('keuangan.php', { method: 'POST', body: fd });
+        fileInput.value = '';
+        closeTrxModal();
+        await loadKeuanganDB();
+        showToast('Transaksi & nota tersimpan ke database!');
+      } catch (err) {
+        showToast(err.message);
+      }
+    };
+
+    // 2. INVENTARIS MASJID (MasjidKu/inventaris.php)
+    async function loadInventarisDB() {
+      try {
+        const json = await sendToPhp('inventaris.php', { method: 'GET' });
+        const rows = Array.isArray(json.data) ? json.data : [];
+        adminInventoryList.length = 0;
+
+        rows.forEach((r, idx) => {
+          adminInventoryList.push({
+            id: r.id,
+            kode: r.kode || r.kode_barang || String(r.id || idx + 1),
+            nama: r.nama_barang || r.nama || '-',
+            total: Number(r.jumlah ?? r.total ?? 0),
+            tersedia: Number(r.tersedia ?? r.jumlah_tersedia ?? r.jumlah ?? 0),
+            kondisi: r.kondisi || r.status || 'Baik',
+            lokasi: r.lokasi || r.keterangan || ''
+          });
+        });
+        renderAdminInventory();
+      } catch (err) {
+        console.warn('Load inventaris.php:', err.message);
+      }
+    }
+
+    window.saveAdminInventory = async function () {
+      const kode = document.getElementById('inv-input-kode').value.trim() || String(adminInventoryList.length + 1);
+      const nama = document.getElementById('inv-input-nama').value.trim();
+      const total = parseInt(document.getElementById('inv-input-total').value, 10) || 0;
+      const tersedia = parseInt(document.getElementById('inv-input-tersedia').value, 10) || 0;
+      const lokasi = document.getElementById('inv-input-lokasi').value.trim();
+      const existingId = editingInvIndex !== null ? adminInventoryList[editingInvIndex]?.id : null;
+
+      if (!nama || total <= 0) {
+        showToast('Nama barang dan jumlah total wajib diisi!');
+        return;
+      }
+
+      try {
+        await sendToPhp('inventaris.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: existingId ? 'update' : 'create',
+            id: existingId || 0,
+            kode,
+            nama_barang: nama,
+            jumlah: total,
+            tersedia: Math.min(tersedia, total),
+            kondisi: selectedInvCondition,
+            lokasi
+          })
+        });
+        resetInvForm();
+        await loadInventarisDB();
+        showToast('Inventaris tersimpan ke database!');
+      } catch (err) {
+        showToast(err.message);
+      }
+    };
+
+    window.deleteAdminInv = async function (idx) {
+      const item = adminInventoryList[idx];
+      if (!item) return;
+      try {
+        if (item.id) {
+          await sendToPhp('inventaris.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'delete', id: item.id })
+          });
+        }
+        await loadInventarisDB();
+        showToast(`Barang "${item.nama}" dihapus dari database.`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    };
+
+    // 3. KONTEN EDUKASI & THUMBNAIL (MasjidKu/edukasi.php)
+    const origHandleEduDrop = window.handleEduDrop;
+    window.handleEduDrop = function (e) {
+      origHandleEduDrop(e);
+      if (e.dataTransfer && e.dataTransfer.files[0]) droppedEduFile = e.dataTransfer.files[0];
+    };
+
+    async function loadEdukasiDB() {
+      try {
+        const json = await sendToPhp('edukasi.php', { method: 'GET' });
+        const rows = Array.isArray(json.data) ? json.data : [];
+        adminEdukasiList.length = 0;
+
+        rows.forEach((r, idx) => {
+          adminEdukasiList.push({
+            id: r.id || idx + 1,
+            kategori: r.kategori || 'Fiqih',
+            status: 'Publish',
+            judul: r.judul || '-',
+            url: r.url || '',
+            ringkasan: r.ringkasan || r.konten || '',
+            thumbnail: r.gambar || ''
+          });
+        });
+        renderAdminEdukasi();
+      } catch (err) {
+        console.warn('Load edukasi.php:', err.message);
+      }
+    }
+
+    window.saveAdminEdukasi = async function () {
+      const judul = document.getElementById('edu-input-judul').value.trim();
+      const url = document.getElementById('edu-input-url').value.trim();
+      const kategori = document.getElementById('edu-input-kategori').value;
+      const ringkasan = document.getElementById('edu-input-ringkasan').value.trim();
+      const thumbInput = document.getElementById('edu-input-thumb');
+      const fileObj = (thumbInput.files && thumbInput.files[0]) || droppedEduFile;
+
+      if (!judul) {
+        showToast('Judul konten edukasi wajib diisi!');
+        return;
+      }
+
+      const fd = new FormData();
+      fd.append('action', editingEdukasiId ? 'update' : 'create');
+      fd.append('id', editingEdukasiId || 0);
+      fd.append('judul', judul);
+      fd.append('url', url);
+      fd.append('kategori', kategori);
+      fd.append('ringkasan', ringkasan);
+      fd.append('konten', ringkasan);
+      if (fileObj) fd.append('thumbnail_file', fileObj);
+
+      try {
+        await sendToPhp('edukasi.php', { method: 'POST', body: fd });
+        thumbInput.value = '';
+        droppedEduFile = null;
+        resetEdukasiForm();
+        await loadEdukasiDB();
+        showToast('Konten edukasi & gambar tersimpan ke database!');
+      } catch (err) {
+        showToast(err.message);
+      }
+    };
+
+    window.deleteAdminEdukasi = async function (id) {
+      try {
+        await sendToPhp('edukasi.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'delete', id })
+        });
+        await loadEdukasiDB();
+        showToast('Konten edukasi dihapus dari database.');
+      } catch (err) {
+        showToast(err.message);
+      }
+    };
+
+  // 4. DOKUMENTASI GALERI & UPLOAD FOTO (MasjidKu/galeri.php)
+    const origHandleDokDrop = window.handleDokDrop;
+    window.handleDokDrop = function (e) {
+      origHandleDokDrop(e);
+      if (e.dataTransfer && e.dataTransfer.files[0]) droppedDokFile = e.dataTransfer.files[0];
+    };
+
+    async function loadGaleriDB() {
+      try {
+        const json = await sendToPhp('galeri.php', { method: 'GET' });
+        const rows = Array.isArray(json.data) ? json.data : [];
+        adminDokumentasiList.length = 0;
+
+        rows.forEach((r, idx) => {
+          adminDokumentasiList.push({
+            id: r.id || idx + 1,
+            judul: r.judul || r.nama_kegiatan || '-',
+            tanggal: r.tanggal || r.tgl_kegiatan || '',
+            kategori: r.kategori || 'Kegiatan umum',
+            ringkasan: r.keterangan || r.deskripsi || r.ringkasan || '',
+            gambar: r.gambar || r.foto || r.image || ''
+          });
+        });
+        renderAdminDokumentasi();
+      } catch (err) {
+        console.warn('Load galeri.php:', err.message);
+      }
+    }
+
+    window.saveAdminDokumentasi = async function () {
+      const judul = document.getElementById('dok-input-judul').value.trim();
+      const tanggal = document.getElementById('dok-input-tanggal').value.trim() || new Date().toISOString().slice(0, 10);
+      const kategori = document.getElementById('dok-input-kategori').value;
+      const ringkasan = document.getElementById('dok-input-ringkasan').value.trim();
+      const fileInput = document.getElementById('dok-input-file');
+      const fileObj = (fileInput.files && fileInput.files[0]) || droppedDokFile;
+
+      if (!judul) {
+        showToast('Judul kegiatan dokumentasi wajib diisi!');
+        return;
+      }
+
+      const fd = new FormData();
+      fd.append('action', editingDokId ? 'update' : 'create');
+      fd.append('id', editingDokId || 0);
+      fd.append('judul', judul);
+      fd.append('tanggal', tanggal);
+      fd.append('kategori', kategori);
+      fd.append('keterangan', ringkasan);
+      if (fileObj) fd.append('gambar_file', fileObj);
+
+      try {
+        await sendToPhp('galeri.php', { method: 'POST', body: fd });
+        fileInput.value = '';
+        droppedDokFile = null;
+        resetDokForm();
+        await loadGaleriDB();
+        showToast('Foto dokumentasi tersimpan ke database!');
+      } catch (err) {
+        showToast(err.message);
+      }
+    };
+
+    window.deleteAdminDok = async function (id) {
+      try {
+        await sendToPhp('galeri.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'delete', id })
+        });
+        await loadGaleriDB();
+        showToast('Dokumentasi dihapus dari database.');
+      } catch (err) {
+        showToast(err.message);
+      }
+    };
+    // 5. JADWAL MARBOT & JADWAL SHOLAT
+    async function loadJadwalMarbotDB() {
+      try {
+        const json = await sendToPhp('jadwal_marbot.php', { method: 'GET' });
+        const rows = Array.isArray(json.data) ? json.data : [];
+        if (!rows.length) return;
+        rows.forEach((r) => {
+          const target = marbotSchedule.find(m => m.hari.toLowerCase() === String(r.hari || '').toLowerCase());
+          if (target) {
+            target.subuh = r.subuh ?? '';
+            target.siang = r.siang ?? '';
+            target.malam = r.malam ?? '';
+          }
+        });
+        renderMarbotAdminTable();
+      } catch (err) {
+        console.warn('Load jadwal_marbot.php:', err.message);
+      }
+    }
+
+    async function simpanSemuaMarbotKeDB() {
+      try {
+        await sendToPhp('jadwal_marbot.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jadwal: marbotSchedule })
+        });
+        showToast('Jadwal marbot tersimpan ke database!');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    const origSaveQuickPopover = window.saveQuickPopover;
+    window.saveQuickPopover = async function () {
+      origSaveQuickPopover();
+      await simpanSemuaMarbotKeDB();
+    };
+
+    const origApplySideForm = window.applySideFormSchedule;
+    window.applySideFormSchedule = async function () {
+      origApplySideForm();
+      await simpanSemuaMarbotKeDB();
+    };
+
+    async function loadJadwalSholatHariIniDB() {
+      const now = new Date();
+      try {
+        const json = await sendToPhp(`jadwal_sholat.php?kota=Bandung&bulan=${now.getMonth() + 1}&tahun=${now.getFullYear()}`, { method: 'GET' });
+        if (json.status === 'success' && json.jadwal) {
+          const jam = [json.jadwal.subuh, json.jadwal.dzuhur, json.jadwal.ashar, json.jadwal.maghrib, json.jadwal.isya];
+          const rows = document.querySelectorAll('#view-dashboard .divide-y > div');
+          rows.forEach((row, i) => {
+            const spans = row.querySelectorAll('span');
+            if (spans[1] && jam[i]) spans[1].textContent = String(jam[i]).slice(0, 5);
+          });
+        }
+      } catch (err) {
+        console.warn('Load jadwal_sholat.php:', err.message);
+      }
+    }
+
+    window.addEventListener('load', () => {
+      loadKeuanganDB();
+      loadInventarisDB();
+      loadEdukasiDB();
+      loadGaleriDB();
+      loadJadwalMarbotDB();
+      loadJadwalSholatHariIniDB();
+    });
   </script>
 </body>
 </html>
+      
