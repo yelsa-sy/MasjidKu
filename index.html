@@ -163,11 +163,12 @@
 
             window.addEventListener('click', function(e) {
                 const wrapper = document.getElementById('dropdown-wrapper');
-                if (!wrapper.contains(e.target)) {
+                if (wrapper && !wrapper.contains(e.target)) {
                     document.getElementById('dropdown-menu').classList.add('hidden');
                 }
             });
-            
+
+            // Slider Foto Beranda
             const images = [
                 "bg-masjid-1.jpg",
                 "bg-masjid-2.jpg",
@@ -176,12 +177,15 @@
             let currentIndex = 0;
 
             function updateSlider() {
-                document.getElementById('slider-img').src = images[currentIndex];
+                const imgEl = document.getElementById('slider-img');
+                if (imgEl) {
+                    imgEl.src = images[currentIndex];
+                }
                 const dots = document.querySelectorAll('.dot');
                 dots.forEach((dot, idx) => {
                     dot.className = idx === currentIndex
-                    ? "dot w-2.5 h-2.5 rounded-full bg-white cursor-pointer"
-                    : "dot w-2.5 h-2.5 rounded-full bg-white/50 cursor-pointer";
+                        ? "dot w-2.5 h-2.5 rounded-full bg-white cursor-pointer"
+                        : "dot w-2.5 h-2.5 rounded-full bg-white/50 cursor-pointer";
                 });
             }
 
@@ -194,6 +198,142 @@
                 currentIndex = (currentIndex - 1 + images.length) % images.length;
                 updateSlider();
             }
+
+            function setSlide(index) {
+                if (index >= 0 && index < images.length) {
+                    currentIndex = index;
+                    updateSlider();
+                }
+            }
+
+            // Sinkronisasi Jadwal Sholat & Countdown dari Backend (jadwal_sholat.php)
+            const ENDPOINT_JADWAL_SHOLAT = 'MasjidKu/jadwal_sholat.php';
+            const KOTA_DEFAULT = 'Bandung';
+
+            let jadwalHariIniCache = null;
+            let countdownInterval = null;
+
+            function formatJamSingkat(jamStr) {
+                if (!jamStr) return '--:--';
+                return String(jamStr).slice(0, 5);
+            }
+
+            function hitungSholatBerikutnya(jadwal) {
+                if (!jadwal) return null;
+
+                const sekarang = new Date();
+                const jamNowStr = [
+                    String(sekarang.getHours()).padStart(2, '0'),
+                    String(sekarang.getMinutes()).padStart(2, '0'),
+                    String(sekarang.getSeconds()).padStart(2, '0')
+                ].join(':');
+
+                const daftarWaktu = [
+                    { key: 'subuh',   label: 'Subuh',   val: jadwal.subuh },
+                    { key: 'dzuhur',  label: 'Dzuhur',  val: jadwal.dzuhur },
+                    { key: 'ashar',   label: 'Ashar',   val: jadwal.ashar },
+                    { key: 'maghrib', label: 'Maghrib', val: jadwal.maghrib },
+                    { key: 'isya',    label: 'Isya',    val: jadwal.isya }
+                ];
+
+                let target = null;
+                let besok = false;
+
+                for (const item of daftarWaktu) {
+                    if (!item.val) continue;
+                    const jamPenuh = item.val.length === 5 ? `${item.val}:00` : item.val;
+                    if (jamPenuh > jamNowStr) {
+                        target = { ...item, jamPenuh };
+                        break;
+                    }
+                }
+
+                if (!target && jadwal.subuh) {
+                    const jamSubuh = jadwal.subuh.length === 5 ? `${jadwal.subuh}:00` : jadwal.subuh;
+                    target = { key: 'subuh', label: 'Subuh', val: jadwal.subuh, jamPenuh: jamSubuh };
+                    besok = true;
+                }
+
+                if (!target) return null;
+
+                const [hh, mm, ss = 0] = target.jamPenuh.split(':').map(Number);
+                const targetDate = new Date(sekarang);
+                targetDate.setHours(hh || 0, mm || 0, ss || 0, 0);
+                if (besok) {
+                    targetDate.setDate(targetDate.getDate() + 1);
+                }
+
+                const selisihDetik = Math.max(0, Math.floor((targetDate.getTime() - sekarang.getTime()) / 1000));
+                const sJam = String(Math.floor(selisihDetik / 3600)).padStart(2, '0');
+                const sMenit = String(Math.floor((selisihDetik % 3600) / 60)).padStart(2, '0');
+                const sDetik = String(selisihDetik % 60).padStart(2, '0');
+
+                return {
+                    nama: target.label,
+                    jamSingkat: formatJamSingkat(target.val).replace(':', '.'),
+                    countdown: `${sJam}:${sMenit}:${sDetik}`
+                };
+            }
+
+            function updateTampilanCountdown() {
+                if (!jadwalHariIniCache) return;
+                const info = hitungSholatBerikutnya(jadwalHariIniCache);
+                if (!info) return;
+
+                const judulNext = document.querySelector('section.bg-\\[\\#F6F1E3\\] h2');
+                const cdEl = document.getElementById('countdown');
+
+                if (judulNext) {
+                    judulNext.textContent = `${info.nama} ${info.jamSingkat}`;
+                }
+                if (cdEl) {
+                    cdEl.textContent = info.countdown;
+                }
+            }
+
+            async function muatJadwalBeranda() {
+                const now = new Date();
+                const bulan = now.getMonth() + 1;
+                const tahun = now.getFullYear();
+
+                try {
+                    const params = new URLSearchParams({
+                        kota: KOTA_DEFAULT,
+                        bulan: String(bulan),
+                        tahun: String(tahun)
+                    });
+
+                    const res = await fetch(`${ENDPOINT_JADWAL_SHOLAT}?${params.toString()}`);
+                    const json = await res.json();
+
+                    if (json.status !== 'success' || !json.jadwal) return;
+
+                    jadwalHariIniCache = json.jadwal;
+
+                    const kotakWaktu = document.querySelectorAll('section.bg-\\[\\#F6F1E3\\] .grid-cols-2.sm\\:grid-cols-5 > div');
+                    const urutanKolom = ['subuh', 'dzuhur', 'ashar', 'maghrib', 'isya'];
+
+                    kotakWaktu.forEach((box, idx) => {
+                        const spans = box.querySelectorAll('span');
+                        const key = urutanKolom[idx];
+                        if (spans[1] && key && json.jadwal[key]) {
+                            spans[1].textContent = formatJamSingkat(json.jadwal[key]);
+                        }
+                    });
+
+                    updateTampilanCountdown();
+
+                    if (countdownInterval) clearInterval(countdownInterval);
+                    countdownInterval = setInterval(updateTampilanCountdown, 1000);
+                } catch (err) {
+                    console.error('Gagal memuat jadwal sholat di beranda:', err);
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                updateSlider();
+                muatJadwalBeranda();
+            });
         </script>
 
     </body>
