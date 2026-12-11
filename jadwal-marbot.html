@@ -193,7 +193,7 @@
   </footer>
 
   <!-- JAVASCRIPT DATA MARBOT & DETEKSI SHIFT OTOMATIS -->
-  <script>
+ <script>
     lucide.createIcons();
 
     function toggleDropdown() {
@@ -214,48 +214,11 @@
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
-    // 1. Database Profil Marbot (Nanti bisa ditarik dari API Backend temanmu)
-    const marbotProfiles = {
-      "Hasan": {
-        nama: "Bapak Hasan Basri",
-        wa: "6281211112222",
-        foto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
-      },
-      "Rizki": {
-        nama: "Kang Rizki Ramadhan",
-        wa: "6281233334444",
-        foto: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80"
-      },
-      "Dedi": {
-        nama: "Pak Dedi Kurniawan",
-        wa: "6281255556666",
-        foto: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80"
-      },
-      "Fauzi": {
-        nama: "Ustadz Ahmad Fauzi",
-        wa: "6281277778888",
-        foto: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80"
-      }
-    };
+    const ENDPOINT_MARBOT = 'MasjidKu/jadwal_marbot.php';
+    const DEFAULT_FOTO = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80';
+    const DEFAULT_WA = '6281234567890';
 
-    // 2. Jadwal Mingguan (Senin - Minggu)
-    const jadwalMingguan = [
-      { hari: "Senin",  subuh: "Hasan", siang: "Rizki", malam: "Dedi" },
-      { hari: "Selasa", subuh: "Rizki", siang: "Dedi",  malam: "Fauzi" },
-      { hari: "Rabu",   subuh: "Dedi",  siang: "Hasan", malam: "Rizki" },
-      { hari: "Kamis",  subuh: "Fauzi", siang: "Hasan", malam: "Dedi" },
-      { hari: "Jumat",  subuh: "Hasan", siang: "Fauzi", malam: "Rizki" },
-      { hari: "Sabtu",  subuh: "Rizki", siang: "Dedi",  malam: "Hasan" },
-      { hari: "Minggu", subuh: "Dedi",  siang: "Fauzi", malam: "Hasan" }
-    ];
-
-    const jamShift = {
-      subuh: "Shift subuh . 03:30 sampai 11:00",
-      siang: "Shift siang . 11:00 sampai 17:00",
-      malam: "Shift malam . 17:00 sampai 22:00"
-    };
-
-    // Deteksi Hari & Shift Saat Ini secara Otomatis
+    const daftarHari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
     const namaHariList = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
     const now = new Date();
     const hariIni = namaHariList[now.getDay()];
@@ -270,17 +233,69 @@
       shiftAktif = "malam";
     }
 
-    // Fungsi Update Kartu Profil di Sebelah Kiri
-    function selectMarbot(shortName, hari, shiftKey, isCurrentActive = false) {
-      const profil = marbotProfiles[shortName];
-      if (!profil) return;
+    const defaultJamShift = {
+      subuh: "Shift subuh . 03:30 sampai 11:00",
+      siang: "Shift siang . 11:00 sampai 17:00",
+      malam: "Shift malam . 17:00 sampai 22:00"
+    };
 
-      document.getElementById('marbot-name').textContent = profil.nama;
-      document.getElementById('marbot-photo').src = profil.foto;
-      document.getElementById('marbot-shift').textContent = jamShift[shiftKey];
+    // Menyimpan detail objek tiap sel: jadwalMap[hari][shiftKey] = itemDb
+    let jadwalMap = {};
 
-      const pesanWA = encodeURIComponent(`Assalamu'alaikum ${profil.nama}, saya jamaah Masjidku ingin menghubungi terkait jadwal piket hari ${hari} (${jamShift[shiftKey]}).`);
-      document.getElementById('marbot-wa-link').href = `https://wa.me/${profil.wa}?text=${pesanWA}`;
+  function deteksiShiftKey(item) {
+  const rawShift = String(item.nama_shift ?? item.shift ?? item.tugas ?? '').toLowerCase();
+  if (rawShift.includes('subuh') || rawShift.includes('pagi')) return 'subuh';
+  if (rawShift.includes('siang')) return 'siang';
+  if (rawShift.includes('malam')) return 'malam';
+
+  const jamMulai = String(item.jam_mulai ?? '');
+  const jamAngka = parseInt(jamMulai.split(':')[0], 10);
+  if (!isNaN(jamAngka)) {
+    if (jamAngka < 11) return 'subuh';
+    if (jamAngka < 17) return 'siang';
+    return 'malam';
+  }
+  return 'subuh';
+}
+
+    function namaPendek(namaLengkap) {
+      const bersih = String(namaLengkap ?? '-').trim();
+      const parts = bersih.split(/\s+/);
+      // Ambil nama panggilan (misal "Ustadz Ahmad Fauzi" -> "Fauzi" atau kata kedua jika ada gelar)
+      const gelar = ['ustadz', 'ust.', 'bapak', 'pak', 'kang', 'mas', 'bang'];
+      if (parts.length > 1 && gelar.includes(parts[0].toLowerCase())) {
+        return parts[1];
+      }
+      return parts[0] || '-';
+    }
+
+    function formatNomorWA(rawWa) {
+      let digits = String(rawWa ?? '').replace(/[^0-9]/g, '');
+      if (!digits) return DEFAULT_WA;
+      if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+      return digits;
+    }
+
+    function selectMarbotFromCell(hari, shiftKey, isCurrentActive = false) {
+      const item = jadwalMap[hari]?.[shiftKey];
+      const namaLengkap = item?.nama_petugas || 'Belum Dijadwalkan';
+      const foto = item?.foto && item.foto.trim() !== '' ? item.foto : DEFAULT_FOTO;
+      const wa = formatNomorWA(item?.no_wa ?? item?.telepon);
+
+      let teksShift = defaultJamShift[shiftKey];
+      if (item?.jam_mulai && item?.jam_selesai) {
+        const labelShift = shiftKey.charAt(0).toUpperCase() + shiftKey.slice(1);
+        teksShift = `Shift ${labelShift.toLowerCase()} . ${String(item.jam_mulai).slice(0, 5)} sampai ${String(item.jam_selesai).slice(0, 5)}`;
+      }
+
+      document.getElementById('marbot-name').textContent = namaLengkap;
+      document.getElementById('marbot-photo').src = foto;
+      document.getElementById('marbot-shift').textContent = teksShift;
+
+      const pesanWA = encodeURIComponent(
+        `Assalamu'alaikum ${namaLengkap}, saya jamaah Masjidku ingin menghubungi terkait jadwal piket hari ${hari} (${teksShift}).`
+      );
+      document.getElementById('marbot-wa-link').href = `https://wa.me/${wa}?text=${pesanWA}`;
 
       const badge = document.getElementById('badge-status');
       const heading = document.getElementById('card-heading');
@@ -295,45 +310,90 @@
       }
     }
 
-    // Render Tabel Jadwal Mingguan
-    function renderTable() {
+    function renderTableFromDb() {
       const tbody = document.getElementById('marbot-table-body');
       tbody.innerHTML = '';
+      let adaAktifTerpilih = false;
 
-      jadwalMingguan.forEach(row => {
-        const isToday = (row.hari === hariIni);
+      daftarHari.forEach((hari) => {
+        const isToday = (hari === hariIni);
         const tr = document.createElement('tr');
 
-        // Kolom Hari (disorot biru tua jika hari ini, sesuai desain)
-        const tdHariClass = isToday 
-          ? "border-2 border-slate-800 py-4 px-4 font-extrabold bg-[#004D7A] text-white" 
+        const tdHariClass = isToday
+          ? "border-2 border-slate-800 py-4 px-4 font-extrabold bg-[#004D7A] text-white"
           : "border-2 border-slate-800 py-4 px-4 font-extrabold text-slate-900";
 
-        // Fungsi pembentuk sel shift
-        const createShiftCell = (shiftKey, petugasName) => {
+        const createShiftCell = (shiftKey) => {
+          const item = jadwalMap[hari]?.[shiftKey];
+          const labelNama = item ? namaPendek(item.nama_petugas) : '-';
           const isActiveCell = isToday && (shiftKey === shiftAktif);
-          if (isActiveCell) {
-            selectMarbot(petugasName, row.hari, shiftKey, true);
+
+          if (isActiveCell && item) {
+            selectMarbotFromCell(hari, shiftKey, true);
+            adaAktifTerpilih = true;
           }
+
           const cellClass = isActiveCell
             ? "border-2 border-slate-800 py-4 px-4 bg-[#004D7A] text-white font-bold cursor-pointer transition"
             : "border-2 border-slate-800 py-4 px-4 hover:bg-[#004D7A]/15 cursor-pointer transition";
 
-          return `<td onclick="selectMarbot('${petugasName}', '${row.hari}', '${shiftKey}', ${isActiveCell})" class="${cellClass}">${petugasName}</td>`;
+          return `<td onclick="selectMarbotFromCell('${hari}', '${shiftKey}', ${isActiveCell})" class="${cellClass}" title="${item ? item.nama_petugas : 'Kosong'}">${labelNama}</td>`;
         };
 
         tr.innerHTML = `
-          <td class="${tdHariClass}">${row.hari}</td>
-          ${createShiftCell('subuh', row.subuh)}
-          ${createShiftCell('siang', row.siang)}
-          ${createShiftCell('malam', row.malam)}
+          <td class="${tdHariClass}">${hari}</td>
+          ${createShiftCell('subuh')}
+          ${createShiftCell('siang')}
+          ${createShiftCell('malam')}
         `;
-
         tbody.appendChild(tr);
       });
+
+      // Jika slot jam sekarang kebetulan kosong, pilih petugas pertama yang tersedia di DB
+      if (!adaAktifTerpilih) {
+        for (const hari of daftarHari) {
+          for (const s of ['subuh', 'siang', 'malam']) {
+            if (jadwalMap[hari]?.[s]) {
+              selectMarbotFromCell(hari, s, hari === hariIni && s === shiftAktif);
+              return;
+            }
+          }
+        }
+      }
     }
 
-    renderTable();
+    async function muatJadwalMarbot() {
+      const tbody = document.getElementById('marbot-table-body');
+      tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-600">Memuat jadwal marbot dari database...</td></tr>`;
+
+      try {
+        const res = await fetch(ENDPOINT_MARBOT);
+        const json = await res.json();
+
+        if (json.status !== 'success' || !Array.isArray(json.data)) {
+          tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-red-700">Gagal memuat data jadwal marbot.</td></tr>`;
+          return;
+        }
+
+        jadwalMap = {};
+        json.data.forEach((item) => {
+          const hariRaw = String(item.hari ?? '').trim();
+          const hariNorm = daftarHari.find(h => h.toLowerCase() === hariRaw.toLowerCase());
+          if (!hariNorm) return;
+
+          const shiftKey = deteksiShiftKey(item);
+          if (!jadwalMap[hariNorm]) jadwalMap[hariNorm] = {};
+          jadwalMap[hariNorm][shiftKey] = item;
+        });
+
+        renderTableFromDb();
+      } catch (err) {
+        console.error('Error fetch jadwal marbot:', err);
+        tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-red-700">Gagal terhubung ke backend PHP.</td></tr>`;
+      }
+    }
+
+    muatJadwalMarbot();
   </script>
 </body>
 </html>
