@@ -109,7 +109,7 @@
             </div>
         </main>
 
-        <script>
+       <script>
             lucide.createIcons();
 
             function togglePassword() {
@@ -125,24 +125,52 @@
                 lucide.createIcons();
             }
 
-            function handleLogin(event) {
+            async function handleLogin(event) {
                 event.preventDefault();
                 const username = document.getElementById('username').value.trim();
                 const password = document.getElementById('password').value.trim();
                 const alertBox = document.getElementById('login-alert');
+                const submitBtn = event.target.querySelector('button[type="submit"]');
 
-                if (username === 'admin' && password === 'admin123') {
-                    alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-medium text-center bg-emerald-100 text-emerald-800 border border-emerald-300';
-                    alertBox.textContent = 'Login berhasil! Mengalihkan ke Dashboard DKM...';
-                    alertBox.classList.remove('hidden');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Memproses...';
 
-                    setTimeout(() => {
-                        window.location.href = 'admin-dashboard.html';
-                    }, 1000);
-                } else {
-                    alertBox.className = 'mb-4 p-3 rounded-xl test-xs font-medium text-center bg-rose-100 text-rose-800 border border-rose-300'
-                    alertBox.textContent = 'username atau password salah! (Coba: admin / admin123)';
+                try {
+                    const res = await fetch('MasjidKu/login.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            username: username,
+                            identifier: username,
+                            password: password
+                        })
+                    });
+
+                    const json = await res.json();
+
+                    if (json.status === 'success') {
+                        localStorage.setItem('masjidku_user', JSON.stringify(json.user || { nama: username }));
+                        alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-medium text-center bg-emerald-100 text-emerald-800 border border-emerald-300';
+                        alertBox.textContent = 'Login berhasil! Mengalihkan ke Dashboard DKM...';
+                        alertBox.classList.remove('hidden');
+
+                        setTimeout(() => {
+                            window.location.href = 'admin-dashboard.html';
+                        }, 800);
+                    } else {
+                        alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-medium text-center bg-rose-100 text-rose-800 border border-rose-300';
+                        alertBox.textContent = json.message || 'Username atau password salah!';
+                        alertBox.classList.remove('hidden');
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Log In';
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-medium text-center bg-rose-100 text-rose-800 border border-rose-300';
+                    alertBox.textContent = 'Gagal terhubung ke MasjidKu/login.php (pastikan Apache XAMPP menyala).';
                     alertBox.classList.remove('hidden');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Log In';
                 }
             }
         </script>
