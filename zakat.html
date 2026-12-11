@@ -204,7 +204,7 @@
     &copy; 2026 MASJIDKU - Manajemen Sistem Informasi & Jadwal Masjid Terpadu
   </footer>
 
-  <!-- JAVASCRIPT PERHITUNGAN ZAKAT FITRAH -->
+ <!-- JAVASCRIPT PERHITUNGAN ZAKAT FITRAH -->
   <script>
     lucide.createIcons();
 
@@ -226,9 +226,12 @@
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
-    // Konfigurasi Standar Zakat Fitrah per Jiwa
-    const BERAS_PER_JIWA = 2.5;     // 2,5 kg beras per orang
-    const UANG_PER_JIWA = 40000;    // Rp 40.000 per orang (standar BAZNAS Jawa Barat)
+    // Sesuaikan path jika zakat.html dan zakat.php berada di folder yang sama ('zakat.php')
+    const ENDPOINT_ZAKAT = 'MasjidKu/zakat_fitrah.php';
+
+    // Konfigurasi Standar Zakat Fitrah per Jiwa (bisa diperbarui dari database lewat zakat.php)
+    let BERAS_PER_JIWA = 2.5;     // 2,5 kg beras per orang
+    let UANG_PER_JIWA = 40000;    // Rp 40.000 per orang (standar BAZNAS Jawa Barat)
 
     let paymentType = 'beras';
     let jumlahJiwa = 4;
@@ -256,34 +259,69 @@
       calculateZakat(false);
     }
 
+    async function kirimLogZakat() {
+      const totalBerasKg = paymentType === 'beras' ? Number((jumlahJiwa * BERAS_PER_JIWA).toFixed(2)) : 0;
+      const totalUang = paymentType === 'uang' ? jumlahJiwa * UANG_PER_JIWA : 0;
+
+      try {
+        await fetch(ENDPOINT_ZAKAT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            jenis_pembayaran: paymentType,
+            jumlah_jiwa: jumlahJiwa,
+            total_beras_kg: totalBerasKg,
+            total_uang: totalUang
+          })
+        });
+      } catch (err) {
+        console.error('Gagal menyimpan data zakat ke backend:', err);
+      }
+    }
+
     function calculateZakat(animate = false) {
       const resultEl = document.getElementById('zakat-result');
       const noteEl = document.getElementById('zakat-note');
       const boxEl = document.getElementById('result-box');
 
       if (paymentType === 'beras') {
-        const totalKg = jumlahJiwa * BERAS_PER_JIWA;
-        // Format koma Indonesia jika desimal (misal 2,5 kg atau 10 kg)
+        const totalKg = Number((jumlahJiwa * BERAS_PER_JIWA).toFixed(2));
         const formattedKg = Number.isInteger(totalKg) ? totalKg : totalKg.toString().replace('.', ',');
         resultEl.textContent = `${formattedKg} kg beras`;
-        noteEl.textContent = "Ukuran per jiwa 2,5 kg beras mengikuti ketetapan BAZNAS / Kemenag setempat";
+        noteEl.textContent = `Ukuran per jiwa ${BERAS_PER_JIWA.toString().replace('.', ',')} kg beras mengikuti ketetapan BAZNAS / Kemenag setempat`;
       } else {
         const totalUang = jumlahJiwa * UANG_PER_JIWA;
         resultEl.textContent = `Rp ${totalUang.toLocaleString('id-ID')}`;
-        noteEl.textContent = "Setara Rp 40.000 / jiwa mengikuti ketetapan BAZNAS Wilayah Bandung & Jawa Barat";
+        noteEl.textContent = `Setara Rp ${UANG_PER_JIWA.toLocaleString('id-ID')} / jiwa mengikuti ketetapan BAZNAS Wilayah Bandung & Jawa Barat`;
       }
 
-      // Efek sorot singkat saat tombol "Hitung Zakat" diklik
       if (animate) {
         boxEl.classList.add('ring-4', 'ring-amber-400', 'scale-[1.01]');
         setTimeout(() => {
           boxEl.classList.remove('ring-4', 'ring-amber-400', 'scale-[1.01]');
         }, 350);
+        kirimLogZakat();
       }
     }
 
-    // Hitung otomatis saat halaman dibuka
-    calculateZakat(false);
+    async function muatTarifZakat() {
+      document.getElementById('jiwa-count').textContent = jumlahJiwa;
+      try {
+        const res = await fetch(ENDPOINT_ZAKAT);
+        const json = await res.json();
+        if (json.status === 'success') {
+          if (Number(json.beras_per_jiwa) > 0) BERAS_PER_JIWA = Number(json.beras_per_jiwa);
+          if (Number(json.uang_per_jiwa) > 0) UANG_PER_JIWA = Number(json.uang_per_jiwa);
+        }
+      } catch (err) {
+        console.error('Gagal memuat tarif zakat:', err);
+      }
+      calculateZakat(false);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      muatTarifZakat();
+    });
   </script>
 </body>
 </html>
