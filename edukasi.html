@@ -232,7 +232,7 @@
   </footer>
 
   <!-- JAVASCRIPT DATA ARTIKEL, SLIDER & FILTER -->
-  <script>
+ <script>
     lucide.createIcons();
 
     function toggleDropdown() {
@@ -253,74 +253,92 @@
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
-    // 1. Database Artikel Edukasi (Nanti terhubung ke Admin DKM / Backend)
-    const articlesData = [
-      {
-        id: 1,
-        kategori: "Fiqih",
-        judul: "Tata Cara Sholat Berjamaah & Keutamaan Shaf Pertama",
-        ringkasan: "Penjelasan lengkap mengenai adab menghadiri sholat berjamaah di masjid, meluruskan shaf, serta pahala berlipat bagi jamaah yang datang lebih awal.",
-        penulis: "Ustadz Ahmad Fauzi",
-        tanggal: "8 Desember 2026",
-        gambar: "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=80",
-        isi: [
-          "Sholat berjamaah memiliki keutamaan dua puluh tujuh derajat dibandingkan sholat sendirian. Selain mempererat ukhuwah Islamiyah antarwarga sekitar masjid, sholat berjamaah melatih kedisiplinan waktu.",
-          "Sebelum takbiratul ihram dimulai, imam dianjurkan mengingatkan jamaah untuk meluruskan dan merapatkan shaf (barisan), karena lurusnya shaf merupakan bagian dari kesempurnaan sholat berjamaah.",
-          "Jamaah yang datang lebih awal juga mendapatkan keutamaan doa dari para malaikat selama ia menunggu waktu iqamah dengan berdzikir atau membaca Al-Qur'an."
-        ]
-      },
-      {
-        id: 2,
-        kategori: "Akhlak",
-        judul: "Menjaga Adab dan Kebersihan di Lingkungan Masjid",
-        ringkasan: "Panduan praktis memakmurkan rumah Allah dengan menjaga ketenangan, merapikan sandal, serta memelihara fasilitas wudhu dan tempat ibadah.",
-        penulis: "KH. Hasan Basri",
-        tanggal: "6 Desember 2026",
-        gambar: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80",
-        isi: [
-          "Masjid adalah rumah Allah yang wajib dimuliakan oleh setiap muslim yang memasukinya. Salah satu bentuk memuliakan masjid adalah masuk dengan mendahulukan kaki kanan sambil membaca doa masuk masjid.",
-          "Menjaga kebersihan area tempat wudhu, tidak membuang sampah sembarangan, serta memastikan alat sholat seperti mukena dan sarung terlipat rapi setelah digunakan adalah wujud nyata akhlak mulia.",
-          "Selain itu, jamaah hendaknya menonaktifkan nada dering ponsel agar kekhusyukan ibadah jamaah lain tidak terganggu."
-        ]
-      },
-      {
-        id: 3,
-        kategori: "Muamalah",
-        judul: "Keutamaan Zakat Mal dan Sedekah Jariyah untuk Umat",
-        ringkasan: "Memahami perbedaan zakat mal, infak, dan sedekah jariyah serta dampak nyatanya dalam membantu kesejahteraan masyarakat sekitar masjid.",
-        penulis: "Ustadz Ridwan Kamil, Lc.",
-        tanggal: "4 Desember 2026",
-        gambar: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=900&q=80",
-        isi: [
-          "Dalam Islam, harta yang kita miliki mengandung hak bagi saudara-saudara kita yang membutuhkan. Zakat mal wajib ditunaikan apabila harta telah mencapai nisab dan haul selama satu tahun hijriah.",
-          "Berbeda dengan zakat yang memiliki ketentuan kadar 2,5%, infak dan sedekah dapat dikeluarkan kapan saja tanpa batasan minimal, dan pahalanya terus mengalir apabila disalurkan untuk fasilitas ibadah dan pendidikan.",
-          "Anda dapat menghitung kewajiban zakat penghasilan maupun zakat mal secara mudah melalui fitur Kalkulator Zakat di website MASJIDKU."
-        ]
-      },
-      {
-        id: 4,
-        kategori: "Aqidah",
-        judul: "Memperkuat Tauhid dan Ketawakalan di Era Modern",
-        ringkasan: "Kajian tematik mengenai bagaimana menjaga ketenangan hati dengan menyandarkan setiap ikhtiar harian hanya kepada Allah SWT.",
-        penulis: "Ustadz Ahmad Fauzi",
-        tanggal: "1 Desember 2026",
-        gambar: "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80",
-        isi: [
-          "Tauhid merupakan pondasi utama seluruh amal ibadah seorang mukmin. Tanpa keyakinan yang lurus kepada Allah SWT, amal perbuatan tidak akan bernilai di sisi-Nya.",
-          "Tawakal bukan berarti berdiam diri tanpa usaha, melainkan mengerahkan ikhtiar terbaik secara maksimal lalu menyerahkan hasil akhirnya sepenuhnya kepada ketetapan Allah SWT.",
-          "Dengan tawakal yang benar, seorang muslim akan terhindar dari rasa cemas berlebihan saat menghadapi ujian hidup."
-        ]
-      }
-    ];
+    // Sesuaikan path jika edukasi.html dan edukasi.php ada di folder yang sama ('edukasi.php')
+    const ENDPOINT_EDUKASI = 'MasjidKu/edukasi.php';
+    const DEFAULT_GAMBAR = 'https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=80';
 
+    let articlesData = [];
     let activeCategory = "semua";
     let currentSlide = 0;
 
-    // 2. Kontrol Slider Artikel Unggulan (3 Item Pertama)
+    function escapeHtml(text) {
+      return String(text ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function ambilNilai(item, kandidat, fallback = '') {
+      for (const col of kandidat) {
+        if (item[col] !== undefined && item[col] !== null && String(item[col]).trim() !== '') {
+          return item[col];
+        }
+      }
+      return fallback;
+    }
+
+    function pecahParagraf(rawKonten, fallbackRingkasan = '') {
+      if (Array.isArray(rawKonten)) {
+        return rawKonten.map(p => String(p).trim()).filter(Boolean);
+      }
+
+      const str = String(rawKonten ?? '').trim();
+      if (str.startsWith('[') && str.endsWith(']')) {
+        try {
+          const parsed = JSON.parse(str);
+          if (Array.isArray(parsed)) {
+            return parsed.map(p => String(p).trim()).filter(Boolean);
+          }
+        } catch (_) {}
+      }
+
+      if (str) {
+        const parts = str.split(/\r?\n\r?\n|\r?\n/).map(p => p.trim()).filter(Boolean);
+        if (parts.length > 0) return parts;
+      }
+
+      return fallbackRingkasan ? [fallbackRingkasan] : [];
+    }
+
+    function normalisasiArtikel(item, idx) {
+      const judul = String(ambilNilai(item, ['judul', 'title', 'judul_artikel'], 'Artikel Tanpa Judul'));
+      const kontenMentah = ambilNilai(item, ['isi', 'konten', 'content', 'deskripsi', 'artikel'], '');
+      const ringkasanMentah = ambilNilai(item, ['ringkasan', 'excerpt', 'subjudul'], '');
+
+      let ringkasan = String(ringkasanMentah).trim();
+      if (!ringkasan) {
+        const teksBersih = String(kontenMentah).replace(/\s+/g, ' ').trim();
+        ringkasan = teksBersih.length > 150 ? teksBersih.slice(0, 150) + '...' : teksBersih;
+      }
+
+      const gambarMentah = String(ambilNilai(item, ['gambar', 'thumbnail', 'foto', 'image'], '')).trim();
+      const gambar = gambarMentah || DEFAULT_GAMBAR;
+
+      return {
+        id: Number(ambilNilai(item, ['id'], idx + 1)),
+        kategori: String(ambilNilai(item, ['kategori', 'category', 'topik'], 'Fiqih')),
+        judul,
+        ringkasan,
+        penulis: String(ambilNilai(item, ['penulis', 'author', 'ustadz', 'created_by'], 'Admin DKM')),
+        tanggal: String(ambilNilai(item, ['tanggal', 'tgl_publish', 'created_at'], '')).slice(0, 10) || 'MASJIDKU',
+        gambar,
+        isi: pecahParagraf(kontenMentah, ringkasan)
+      };
+    }
+
     function setFeaturedSlide(index) {
-      currentSlide = index;
-      const item = articlesData[index];
-      if (!item) return;
+      const featuredSection = document.getElementById('featured-section');
+      const pool = articlesData.slice(0, 3);
+      if (pool.length === 0) {
+        featuredSection.classList.add('hidden');
+        return;
+      }
+
+      featuredSection.classList.remove('hidden');
+      currentSlide = index % pool.length;
+      const item = pool[currentSlide];
 
       document.getElementById('feat-img').src = item.gambar;
       document.getElementById('feat-cat').textContent = item.kategori;
@@ -330,7 +348,13 @@
 
       [0, 1, 2].forEach(i => {
         const dot = document.getElementById(`dot-${i}`);
-        if (i === index) {
+        if (!dot) return;
+        if (i >= pool.length) {
+          dot.classList.add('hidden');
+          return;
+        }
+        dot.classList.remove('hidden');
+        if (i === currentSlide) {
           dot.className = "w-3 h-3 rounded-full bg-slate-800 scale-110 transition";
         } else {
           dot.className = "w-3 h-3 rounded-full bg-slate-400 hover:bg-slate-600 transition";
@@ -338,21 +362,24 @@
       });
     }
 
-    // Auto-slide setiap 6 detik
     setInterval(() => {
-      currentSlide = (currentSlide + 1) % 3;
-      setFeaturedSlide(currentSlide);
+      const poolLen = Math.min(articlesData.length, 3);
+      if (poolLen > 1) {
+        setFeaturedSlide((currentSlide + 1) % poolLen);
+      }
     }, 6000);
 
-    // 3. Render Grid Artikel Bawah Sesuai Kategori & Pencarian
     function renderArticles() {
       const keyword = document.getElementById('search-edukasi').value.toLowerCase().trim();
       const grid = document.getElementById('articles-grid');
       const emptyBox = document.getElementById('empty-edukasi');
 
       const filtered = articlesData.filter(item => {
-        const matchCat = (activeCategory === "semua") || (item.kategori === activeCategory);
-        const matchKey = item.judul.toLowerCase().includes(keyword) || item.ringkasan.toLowerCase().includes(keyword) || item.kategori.toLowerCase().includes(keyword);
+        const matchCat = (activeCategory === "semua") || (item.kategori.toLowerCase() === activeCategory.toLowerCase());
+        const matchKey =
+          item.judul.toLowerCase().includes(keyword) ||
+          item.ringkasan.toLowerCase().includes(keyword) ||
+          item.kategori.toLowerCase().includes(keyword);
         return matchCat && matchKey;
       });
 
@@ -371,27 +398,23 @@
 
         card.innerHTML = `
           <div>
-            <!-- Badge Kategori Mengambang di Pojok Kiri Atas (Sesuai Desain) -->
             <span class="absolute top-3 left-3 z-10 bg-[#004D7A] text-white text-xs sm:text-sm font-bold px-6 py-1.5 rounded-full border-2 border-white shadow-md">
-              ${item.kategori}
+              ${escapeHtml(item.kategori)}
             </span>
 
-            <!-- Gambar dengan Overlay Gelap & Judul di Dalamnya -->
             <div class="relative h-48 sm:h-52 rounded-2xl overflow-hidden bg-[#004D7A] shadow-inner">
-              <img src="${item.gambar}" alt="${item.judul}" class="w-full h-full object-cover">
+              <img src="${escapeHtml(item.gambar)}" alt="${escapeHtml(item.judul)}" class="w-full h-full object-cover">
               <div class="absolute inset-0 bg-gradient-to-t from-[#003352]/95 via-[#004D7A]/40 to-transparent"></div>
               <h3 class="absolute bottom-4 left-5 right-5 text-xl sm:text-2xl font-extrabold text-white leading-snug line-clamp-2">
-                ${item.judul}
+                ${escapeHtml(item.judul)}
               </h3>
             </div>
 
-            <!-- Ringkasan Artikel -->
             <p class="font-serif-masjid text-sm sm:text-base text-slate-700 mt-4 px-1 leading-relaxed line-clamp-2">
-              ${item.ringkasan}
+              ${escapeHtml(item.ringkasan)}
             </p>
           </div>
 
-          <!-- Tombol Baca Selengkapnya di Kanan Bawah -->
           <div class="flex justify-end mt-5">
             <button onclick="openModalById(${item.id})" class="bg-white hover:bg-sky-50 text-[#004D7A] font-serif-masjid text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow border border-[#004D7A]/15 transition">
               Baca Selengkapnya
@@ -403,13 +426,13 @@
       });
     }
 
-    // 4. Filter Kategori Pil
     function setCategory(category) {
       activeCategory = category;
       const categories = ["semua", "Fiqih", "Aqidah", "Akhlak", "Muamalah"];
 
       categories.forEach(cat => {
         const btn = document.getElementById(`cat-${cat}`);
+        if (!btn) return;
         if (cat === category) {
           btn.className = "px-6 py-2 rounded-full font-semibold text-sm sm:text-base transition shadow-md bg-[#004D7A] text-white ring-2 ring-[#F6F1E3]";
         } else {
@@ -420,7 +443,6 @@
       renderArticles();
     }
 
-    // 5. Modal Baca Artikel Lengkap
     function openModalById(id) {
       const article = articlesData.find(a => a.id === id);
       if (!article) return;
@@ -430,7 +452,7 @@
       document.getElementById('modal-author').textContent = `Oleh: ${article.penulis}`;
       document.getElementById('modal-date').textContent = article.tanggal;
       document.getElementById('modal-title').textContent = article.judul;
-      document.getElementById('modal-content').innerHTML = article.isi.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('modal-content').innerHTML = article.isi.map(p => `<p>${escapeHtml(p)}</p>`).join('');
 
       document.getElementById('article-modal').classList.remove('hidden');
     }
@@ -439,14 +461,35 @@
       document.getElementById('article-modal').classList.add('hidden');
     }
 
-    // Tutup modal jika klik area gelap di luar kotak
     document.getElementById('article-modal').addEventListener('click', function(e) {
       if (e.target === this) closeModal();
     });
 
-    // Inisialisasi Awal
-    setFeaturedSlide(0);
-    renderArticles();
+    async function muatEdukasi() {
+      const grid = document.getElementById('articles-grid');
+      grid.innerHTML = `<div class="md:col-span-2 bg-[#F6F1E3] rounded-2xl p-6 text-center text-slate-600 shadow-xl">Memuat artikel edukasi dari database...</div>`;
+
+      try {
+        const res = await fetch(ENDPOINT_EDUKASI);
+        const json = await res.json();
+
+        if (json.status === 'success' && Array.isArray(json.data)) {
+          articlesData = json.data.map((item, idx) => normalisasiArtikel(item, idx));
+        } else {
+          articlesData = [];
+        }
+
+        setFeaturedSlide(0);
+        renderArticles();
+      } catch (err) {
+        console.error('Gagal memuat artikel edukasi:', err);
+        grid.innerHTML = `<div class="md:col-span-2 bg-[#F6F1E3] rounded-2xl p-6 text-center text-red-700 font-semibold shadow-xl">Gagal terhubung ke backend edukasi.</div>`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      muatEdukasi();
+    });
   </script>
 </body>
 </html>
