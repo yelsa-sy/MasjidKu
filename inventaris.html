@@ -192,21 +192,55 @@
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
-    // 1. Data Inventaris Masjid (Bisa langsung diganti endpoint API Backend nanti)
-    const inventoryData = [
-      { id: 1, kode: "INV-001", nama: "Karpet Sholat", tersedia: 10, total: 10, lokasi: "Gudang Belakang", kondisi: "Baik" },
-      { id: 2, kode: "INV-002", nama: "Pengeras Suara", tersedia: 3, total: 3, lokasi: "Gudang Belakang", kondisi: "Perbaikan" },
-      { id: 3, kode: "INV-003", nama: "Kipas Angin", tersedia: 1, total: 2, lokasi: "Gudang Belakang", kondisi: "Rusak" },
-      { id: 4, kode: "INV-004", nama: "Mukena", tersedia: 8, total: 15, lokasi: "Lemari Akhwat", kondisi: "Baik" },
-      { id: 5, kode: "INV-005", nama: "Al-Qur'an", tersedia: 12, total: 12, lokasi: "Rak Utama Masjid", kondisi: "Baik" },
-      { id: 6, kode: "INV-006", nama: "Mic Wireless Imam", tersedia: 2, total: 3, lokasi: "Lemari Sound System", kondisi: "Perbaikan" }
-    ];
+    // Sesuaikan path jika inventaris.html dan inventaris.php ada di folder yang sama ('inventaris.php')
+    const ENDPOINT_INVENTARIS = 'MasjidKu/inventaris.php';
 
+    let inventoryData = [];
     let activeCondition = "semua";
 
-    // Hitung total ringkasan atas secara otomatis dari data
+    function escapeHtml(text) {
+      return String(text ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function ambilNilai(item, kandidat, fallback = '') {
+      for (const col of kandidat) {
+        if (item[col] !== undefined && item[col] !== null && String(item[col]).trim() !== '') {
+          return item[col];
+        }
+      }
+      return fallback;
+    }
+
+    function normalisasiKondisi(rawKondisi) {
+      const val = String(rawKondisi ?? 'Baik').trim().toLowerCase();
+      if (val.includes('rusak')) return 'Rusak';
+      if (val.includes('perbaikan') || val.includes('renovasi') || val.includes('servis')) return 'Perbaikan';
+      return 'Baik';
+    }
+
+    function normalisasiItem(item, idx) {
+      const totalVal = Number(ambilNilai(item, ['jumlah_total', 'total', 'jumlah', 'stok', 'kuantitas', 'qty'], 0));
+      const tersediaRaw = ambilNilai(item, ['jumlah_tersedia', 'tersedia', 'stok_tersedia', 'baik', 'jumlah'], '');
+      const tersediaVal = tersediaRaw !== '' ? Number(tersediaRaw) : totalVal;
+
+      return {
+        id: Number(ambilNilai(item, ['id'], idx + 1)),
+        kode: String(ambilNilai(item, ['kode_barang', 'kode', 'kode_inventaris'], `INV-${String(idx + 1).padStart(3, '0')}`)),
+        nama: String(ambilNilai(item, ['nama_barang', 'nama_inventaris', 'nama', 'barang'], 'Barang Tanpa Nama')),
+        tersedia: isNaN(tersediaVal) ? 0 : tersediaVal,
+        total: isNaN(totalVal) ? 0 : totalVal,
+        lokasi: String(ambilNilai(item, ['lokasi_barang', 'lokasi', 'letak', 'tempat'], 'Masjid')),
+        kondisi: normalisasiKondisi(ambilNilai(item, ['kondisi_barang', 'kondisi', 'status_kondisi', 'status'], 'Baik'))
+      };
+    }
+
     function updateSummaryStats() {
-      const totalUnit = inventoryData.reduce((sum, item) => sum + item.total, 0);
+      const totalUnit = inventoryData.reduce((sum, item) => sum + Number(item.total || 0), 0);
       const countPerbaikan = inventoryData.filter(item => item.kondisi === "Perbaikan").length;
       const countRusak = inventoryData.filter(item => item.kondisi === "Rusak").length;
 
@@ -215,21 +249,19 @@
       document.getElementById('stat-rusak').textContent = countRusak;
     }
 
-    // Styling badge kondisi di kanan atas tiap kartu
     function getConditionBadge(kondisi) {
       if (kondisi === "Baik") {
-        return `<span class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#FAF6EC] text-[#004D7A] shadow-sm border border-[#004D7A]/10">Baik</span>`;
+        return `<span class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#FAF6EC] text-[#004D7A] shadow-sm border border-[#004D7A]/10">${escapeHtml(kondisi)}</span>`;
       }
       if (kondisi === "Perbaikan") {
-        return `<span class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#F5B763] text-[#004D7A] shadow-sm">Perbaikan</span>`;
+        return `<span class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#F5B763] text-[#004D7A] shadow-sm">${escapeHtml(kondisi)}</span>`;
       }
       if (kondisi === "Rusak") {
-        return `<span class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#FF4B4B] text-[#7A0000] shadow-sm">Rusak</span>`;
+        return `<span class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#FF4B4B] text-[#7A0000] shadow-sm">${escapeHtml(kondisi)}</span>`;
       }
       return "";
     }
 
-    // Render kartu inventaris sesuai filter pencarian & kondisi
     function filterInventory() {
       const keyword = document.getElementById('search-input').value.toLowerCase().trim();
       const grid = document.getElementById('inventory-grid');
@@ -237,7 +269,10 @@
 
       const filtered = inventoryData.filter(item => {
         const matchCondition = (activeCondition === "semua") || (item.kondisi === activeCondition);
-        const matchKeyword = item.nama.toLowerCase().includes(keyword) || item.kode.toLowerCase().includes(keyword) || item.lokasi.toLowerCase().includes(keyword);
+        const matchKeyword =
+          item.nama.toLowerCase().includes(keyword) ||
+          item.kode.toLowerCase().includes(keyword) ||
+          item.lokasi.toLowerCase().includes(keyword);
         return matchCondition && matchKeyword;
       });
 
@@ -250,32 +285,29 @@
 
       emptyState.classList.add('hidden');
 
-      filtered.forEach(item => {
+      filtered.forEach((item, index) => {
         const card = document.createElement('div');
         card.className = "bg-[#F6F1E3] rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition";
 
         card.innerHTML = `
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-4">
-              <!-- Nomor Urut Bulat Putih -->
               <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white flex items-center justify-center shadow-sm shrink-0">
-                <span class="text-xl sm:text-2xl font-extrabold text-[#6192B5]">${item.id}</span>
+                <span class="text-xl sm:text-2xl font-extrabold text-[#6192B5]">${index + 1}</span>
               </div>
               <div>
-                <h3 class="text-lg sm:text-xl font-bold text-[#004D7A] leading-snug">${item.nama}</h3>
-                <span class="text-xs font-medium text-slate-500">${item.kode}</span>
+                <h3 class="text-lg sm:text-xl font-bold text-[#004D7A] leading-snug">${escapeHtml(item.nama)}</h3>
+                <span class="text-xs font-medium text-slate-500">${escapeHtml(item.kode)}</span>
               </div>
             </div>
 
-            <!-- Badge Status Kondisi -->
             ${getConditionBadge(item.kondisi)}
           </div>
 
-          <!-- Info Ketersediaan & Lokasi -->
           <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-bold text-[#004D7A] pt-1 pl-1">
-            <span>Tersedia ${item.tersedia} dari ${item.total}</span>
+            <span>Tersedia ${escapeHtml(item.tersedia)} dari ${escapeHtml(item.total)}</span>
             <span class="text-[#004D7A]">•</span>
-            <span>${item.lokasi}</span>
+            <span>${escapeHtml(item.lokasi)}</span>
           </div>
         `;
 
@@ -283,7 +315,6 @@
       });
     }
 
-    // Sinkronisasi Tombol Pil Kondisi & Dropdown
     function setConditionFilter(condition) {
       activeCondition = condition;
       document.getElementById('condition-select').value = condition;
@@ -306,9 +337,31 @@
       setConditionFilter(selected);
     }
 
-    // Jalankan pertama kali
-    updateSummaryStats();
-    setConditionFilter('semua');
+    async function muatInventaris() {
+      const grid = document.getElementById('inventory-grid');
+      grid.innerHTML = `<div class="md:col-span-2 bg-[#F6F1E3] rounded-2xl p-6 text-center text-slate-600 shadow-xl">Memuat data inventaris dari database...</div>`;
+
+      try {
+        const res = await fetch(ENDPOINT_INVENTARIS);
+        const json = await res.json();
+
+        if (json.status !== 'success' || !Array.isArray(json.data)) {
+          inventoryData = [];
+        } else {
+          inventoryData = json.data.map((item, idx) => normalisasiItem(item, idx));
+        }
+
+        updateSummaryStats();
+        setConditionFilter(activeCondition);
+      } catch (err) {
+        console.error('Gagal memuat inventaris:', err);
+        grid.innerHTML = `<div class="md:col-span-2 bg-[#F6F1E3] rounded-2xl p-6 text-center text-red-700 font-semibold shadow-xl">Gagal terhubung ke backend inventaris.</div>`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      muatInventaris();
+    });
   </script>
 </body>
 </html>
