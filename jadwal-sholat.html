@@ -249,84 +249,27 @@
 
     document.getElementById('select-month').value = currentMonth;
     document.getElementById('select-year').value = currentYear;
-    document.getElementById('current-date-label').textContent = 
+    document.getElementById('current-date-label').textContent =
       `${namaHari[today.getDay()]}, ${currentDay} ${namaBulan[currentMonth]} ${currentYear} • Wilayah Bandung & Sekitarnya`;
 
     let todayTimings = null;
 
-    function cleanTime(str) {
-      return str.split(' ')[0];
+    function formatJam(str) {
+      if (!str || typeof str !== 'string') return '--:--';
+      return str.trim().split(' ')[0].slice(0, 5);
     }
 
-    async function fetchMonthlySchedule() {
-      const month = document.getElementById('select-month').value;
-      const year = document.getElementById('select-year').value;
-      const tbody = document.getElementById('monthly-table-body');
-      
-      document.getElementById('table-month-title').textContent = `Jadwal Sholat & Imsakiyah - ${namaBulan[month]} ${year}`;
-      tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-600">Sedang mengambil data jadwal...</td></tr>`;
-
-      try {
-        const response = await fetch(`https://api.aladhan.com/v1/calendarByCity/${year}/${month}?city=Bandung&country=Indonesia&method=20`);
-        const result = await response.json();
-
-        if (result.code === 200) {
-          tbody.innerHTML = '';
-          result.data.forEach((item, index) => {
-            const dayNum = index + 1;
-            const t = item.timings;
-            const dateReadable = `${dayNum} ${namaBulan[month]} ${year}`;
-            const isToday = (dayNum === currentDay && parseInt(month) === currentMonth && parseInt(year) === currentYear);
-
-            if (isToday) {
-              todayTimings = {
-                Subuh: cleanTime(t.Fajr),
-                Dzuhur: cleanTime(t.Dhuhr),
-                Ashar: cleanTime(t.Asr),
-                Maghrib: cleanTime(t.Maghrib),
-                Isya: cleanTime(t.Isha)
-              };
-              updateTopCards(todayTimings);
-            }
-
-            const tr = document.createElement('tr');
-            if (isToday) {
-              tr.id = 'today-row';
-              tr.className = 'bg-[#004D7A] text-white font-bold';
-            } else {
-              tr.className = 'hover:bg-[#004D7A]/10 transition';
-            }
-
-            tr.innerHTML = `
-              <td class="border border-slate-800 py-3 px-4 text-left sm:text-center whitespace-nowrap">
-                ${dateReadable} ${isToday ? '<span class="ml-1.5 text-xs bg-[#F6F1E3] text-[#004D7A] px-2 py-0.5 rounded font-bold">Hari Ini</span>' : ''}
-              </td>
-              <td class="border border-slate-800 py-3 px-4">${cleanTime(t.Imsak)}</td>
-              <td class="border border-slate-800 py-3 px-4">${cleanTime(t.Fajr)}</td>
-              <td class="border border-slate-800 py-3 px-4">${cleanTime(t.Dhuhr)}</td>
-              <td class="border border-slate-800 py-3 px-4">${cleanTime(t.Asr)}</td>
-              <td class="border border-slate-800 py-3 px-4">${cleanTime(t.Maghrib)}</td>
-              <td class="border border-slate-800 py-3 px-4">${cleanTime(t.Isha)}</td>
-            `;
-            tbody.appendChild(tr);
-          });
-        }
-      } catch (error) {
-        tbody.innerHTML = `
-          <tr class="bg-[#004D7A] text-white font-bold">
-            <td class="border border-slate-800 py-3 px-4">${currentDay} ${namaBulan[month]} ${year} (Offline Mode)</td>
-            <td class="border border-slate-800 py-3 px-4">03:51</td>
-            <td class="border border-slate-800 py-3 px-4">04:01</td>
-            <td class="border border-slate-800 py-3 px-4">11:41</td>
-            <td class="border border-slate-800 py-3 px-4">15:08</td>
-            <td class="border border-slate-800 py-3 px-4">17:57</td>
-            <td class="border border-slate-800 py-3 px-4">19:13</td>
-          </tr>
-        `;
-      }
+    function hitungImsak(subuhJam) {
+      if (!subuhJam || !subuhJam.includes(':')) return '--:--';
+      const [hh, mm] = subuhJam.split(':').map(Number);
+      const totalMenit = (hh * 60 + mm - 10 + 1440) % 1440;
+      const ih = String(Math.floor(totalMenit / 60)).padStart(2, '0');
+      const im = String(totalMenit % 60).padStart(2, '0');
+      return `${ih}:${im}`;
     }
 
     function updateTopCards(timings) {
+      if (!timings) return;
       document.getElementById('time-Subuh').textContent = timings.Subuh;
       document.getElementById('time-Dzuhur').textContent = timings.Dzuhur;
       document.getElementById('time-Ashar').textContent = timings.Ashar;
@@ -366,6 +309,7 @@
 
       prayerOrder.forEach(p => {
         const card = document.getElementById(`card-${p}`);
+        if (!card) return;
         if (p === nextPrayer) {
           card.classList.add('ring-4', 'ring-amber-400', 'scale-[1.03]');
         } else {
@@ -382,8 +326,112 @@
       document.getElementById('countdown-timer').textContent = `${hrs}:${mins}:${secs}`;
     }
 
+    async function fetchMonthlySchedule() {
+      const month = parseInt(document.getElementById('select-month').value, 10);
+      const year = parseInt(document.getElementById('select-year').value, 10);
+      const tbody = document.getElementById('monthly-table-body');
+
+      document.getElementById('table-month-title').textContent =
+        `Jadwal Sholat & Imsakiyah - ${namaBulan[month]} ${year}`;
+      tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-600">Sedang mengambil data jadwal dari database...</td></tr>`;
+
+      try {
+        const url = `MasjidKu/jadwal_sholat.php?kota=Bandung&bulan=${encodeURIComponent(month)}&tahun=${encodeURIComponent(year)}`;
+        const response = await fetch(url);
+        const result = await response.json();
+
+        if (result.status !== 'success') {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7" class="py-8 text-center text-slate-600">
+                ${result.message || `Jadwal sholat untuk ${namaBulan[month]} ${year} belum tersedia di database.`}
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        // Dukung baik response berbentuk array (result.data) maupun objek tunggal (result.jadwal)
+        let rows = [];
+        if (Array.isArray(result.data)) {
+          rows = result.data;
+        } else if (result.jadwal && typeof result.jadwal === 'object') {
+          rows = [result.jadwal];
+        }
+
+        if (rows.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7" class="py-8 text-center text-slate-600">
+                Jadwal sholat untuk ${namaBulan[month]} ${year} belum tersedia di database.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = '';
+        rows.forEach((item) => {
+          const [yStr, mStr, dStr] = String(item.tanggal).split('-');
+          const dayNum = parseInt(dStr, 10);
+          const mNum = parseInt(mStr, 10);
+          const yNum = parseInt(yStr, 10);
+
+          const subuh = formatJam(item.subuh);
+          const dzuhur = formatJam(item.dzuhur);
+          const ashar = formatJam(item.ashar);
+          const maghrib = formatJam(item.maghrib);
+          const isya = formatJam(item.isya);
+          const imsakJam = item.imsak && item.imsak !== '--:--' ? formatJam(item.imsak) : hitungImsak(subuh);
+
+          const dateReadable = `${dayNum} ${namaBulan[mNum] || ''} ${yNum}`;
+          const isToday = (dayNum === currentDay && mNum === currentMonth && yNum === currentYear);
+
+          if (isToday || rows.length === 1) {
+            todayTimings = {
+              Subuh: subuh,
+              Dzuhur: dzuhur,
+              Ashar: ashar,
+              Maghrib: maghrib,
+              Isya: isya
+            };
+            updateTopCards(todayTimings);
+            updateCountdown();
+          }
+
+          const tr = document.createElement('tr');
+          if (isToday) {
+            tr.id = 'today-row';
+            tr.className = 'bg-[#004D7A] text-white font-bold';
+          } else {
+            tr.className = 'hover:bg-[#004D7A]/10 transition';
+          }
+
+          tr.innerHTML = `
+            <td class="border border-slate-800 py-3 px-4 text-left sm:text-center whitespace-nowrap">
+              ${dateReadable} ${isToday ? '<span class="ml-1.5 text-xs bg-[#F6F1E3] text-[#004D7A] px-2 py-0.5 rounded font-bold">Hari Ini</span>' : ''}
+            </td>
+            <td class="border border-slate-800 py-3 px-4">${imsakJam}</td>
+            <td class="border border-slate-800 py-3 px-4">${subuh}</td>
+            <td class="border border-slate-800 py-3 px-4">${dzuhur}</td>
+            <td class="border border-slate-800 py-3 px-4">${ashar}</td>
+            <td class="border border-slate-800 py-3 px-4">${maghrib}</td>
+            <td class="border border-slate-800 py-3 px-4">${isya}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (error) {
+        console.error(error);
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 text-center text-red-700 font-semibold">
+              Gagal terhubung ke server backend. Pastikan buka halaman lewat localhost dan Apache & MySQL aktif.
+            </td>
+          </tr>
+        `;
+      }
+    }
+
     fetchMonthlySchedule();
     setInterval(updateCountdown, 1000);
   </script>
-</body>
-</html>
